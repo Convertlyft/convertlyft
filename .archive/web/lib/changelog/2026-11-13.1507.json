@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-13.1507",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "tools/list and the OpenAPI document: a free write's preview (cvl_seo_track_keywords, cvl_seo_set_competitor_state and the other free tools that take dry_run) no longer describes today, fits_today or estimated_credits_max, which it never returned. Only tools that take confirm_cost describe them. No answer changed.",
+    "Pricing v2: only the owner's own price keys keep their dollar value (priceUsdMonthly, priceUsdYearly, price_usd_monthly, price_usd_yearly, pack_usd, packUsd, planPriceUsd, monthly_cap_usd). Any other key that starts with price or pack and names dollars, and any key with an upper-case USD, now reads null like every other dollar key. Names and types are kept."
+  ],
+  "note": "CVL-446 follow-ups (#1507). No PAT route moved, so the fingerprint is unchanged."
+}

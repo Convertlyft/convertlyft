@@ -1,0 +1,11 @@
+# CVL-770: what never goes into the jobs image. No secret is in the build context (CI checks out the tree; variables
+# live in Railway), and these keep it so even on a dirty checkout.
+.git
+**/node_modules
+**/.env*
+.vercel
+.mcp.json
+.claude/settings.local.json
+tests/e2e/.auth
+tests/e2e/test-results
+tests/e2e/playwright-report

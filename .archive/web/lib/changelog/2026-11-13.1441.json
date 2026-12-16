@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1441",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_track_keywords and cvl_seo_set_competitor_state: dry_run (new, boolean). true changes nothing and answers {ok: true, tracked: 0 (tracking) or previous and dismissUntil: null (competitor), dry_run: true, tool, allowance, would_refuse, note}: allowance is the plan allowance it would use, the same object as the paid dry runs (kind keywords: only the searches not yet tracked in that market; kind competitors: 1 for a new pin, 0 for a hide, a clear, or a competitor already used), null when nothing gates it; would_refuse is {code, reason} when the real call would be refused (the month's allowance, the swap cap, or a plan's keyword cap, which also carries its limit object), else null. A dry_run that is not a boolean is refused (invalid_argument). Without dry_run both write as before."
+  ],
+  "note": "CVL-446 #7b (#1441). No PAT route moved, so the fingerprint is unchanged."
+}

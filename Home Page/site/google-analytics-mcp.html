@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Analytics MCP Server: What It Reads, How to Connect</title>
+<meta name="description" content="Google’s own MCP server for Google Analytics, summed up from Google’s guide: the nine read-only tools, what you need to run it, and the AI apps it covers.">
+<link rel="canonical" href="https://convertlyft.example/google-analytics-mcp">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Google Analytics MCP Server: What It Reads, How to Connect">
+<meta property="og:description" content="Google’s own MCP server for Google Analytics, summed up from Google’s guide: the nine read-only tools, what you need to run it, and the AI apps it covers.">
+<meta property="og:site_name" content="Convertlyft">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://convertlyft.example/assets/og/google-analytics-mcp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Convertlyft — Google Analytics MCP server: what it is and what it can read">
+<meta property="og:url" content="https://convertlyft.example/google-analytics-mcp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Analytics MCP Server: What It Reads, How to Connect">
+<meta name="twitter:description" content="Google’s own MCP server for Google Analytics, summed up from Google’s guide: the nine read-only tools, what you need to run it, and the AI apps it covers.">
+<meta name="twitter:image" content="https://convertlyft.example/assets/og/google-analytics-mcp.png">
+<meta name="twitter:image:alt" content="Convertlyft — Google Analytics MCP server: what it is and what it can read">
+<link rel="preload" href="/fonts/SchibstedGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/global.css">
+<link rel="stylesheet" href="/hand.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Google Analytics MCP server: what it is and what it can read",
+  "url": "https://convertlyft.example/google-analytics-mcp",
+  "description": "Google’s own MCP server for Google Analytics, summed up from Google’s guide: the nine read-only tools, what you need to run it, and the AI apps it covers.",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://convertlyft.example/#org",
+    "name": "Convertlyft",
+    "url": "https://convertlyft.example",
+    "sameAs": [
+      "https://wordpress.org/plugins/convertlyft/",
+      "https://apps.shopify.com/convertlyft",
+      "https://github.com/Convertlyft",
+      "https://www.instagram.com/convertlyft/",
+      "https://www.npmjs.com/package/convertlyft",
+      "https://glama.ai/mcp/connectors/com.convertlyft/convertlyft",
+      "https://www.crunchbase.com/organization/convertlyft",
+      "https://www.producthunt.com/products/convertlyft",
+      "https://www.saashub.com/convertlyft",
+      "https://sourceforge.net/software/product/Convertlyft/",
+      "https://www.reddit.com/user/Convertlyft/",
+      "https://www.linkedin.com/company/convertlyft/",
+      "https://www.g2.com/sellers/convertlyft"
+    ]
+  },
+  "isPartOf": {
+    "@id": "https://convertlyft.example/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://convertlyft.example/google-analytics-mcp#article",
+  "headline": "Google Analytics MCP server: what it is and what it can read",
+  "description": "Google’s own MCP server for Google Analytics, summed up from Google’s guide: the nine read-only tools, what you need to run it, and the AI apps it covers.",
+  "url": "https://convertlyft.example/google-analytics-mcp",
+  "mainEntityOfPage": "https://convertlyft.example/google-analytics-mcp",
+  "image": "https://convertlyft.example/assets/og/google-analytics-mcp.png",
+  "datePublished": "2026-11-12",
+  "dateModified": "2026-11-24",
+  "inLanguage": "en-US",
+  "author": {
+    "@id": "https://convertlyft.example/#org"
+  },
+  "publisher": {
+    "@id": "https://convertlyft.example/#org"
+  },
+  "isPartOf": {
+    "@id": "https://convertlyft.example/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://convertlyft.example/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Google Analytics MCP server: what it is and what it can read",
+      "item": "https://convertlyft.example/google-analytics-mcp"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there an official Google Analytics MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Google publishes one and documents it on Google for Developers. It is for read requests only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the Google Analytics MCP server change my settings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Google’s guide says it “can't create, modify, or delete your Google Analytics configuration or settings”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Google Analytics MCP server work with Claude?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Google’s guide gives the steps for Claude Desktop and for Claude Code, and both are on this page under Connect it to Claude."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this Convertlyft’s MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is Google’s. Convertlyft has its own, for what Convertlyft records on your site; the developers page has the steps."
+      }
+    }
+  ]
+}
+</script>
+<script src="/webmcp-trial.js"></script>
+<script src="/site-webmcp.js" defer></script>
+<script src="/signed-in.js" defer></script>
+<script src="/nav-menu.js" defer></script>
+</head>
+<body data-page="/google-analytics-mcp" data-segment="guides">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewbox="0 0 16 16"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="chev" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="menu" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></symbol><symbol id="mark" viewbox="0 0 24 24"><path d="M17.75 16.82 A7.5 7.5 0 1 1 17.75 7.18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M19.34 3.29 L21.64 3.29 L21.64 5.59" fill="none" stroke="#0B7A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="logo-wp" viewbox="0 0 24 24"><path fill="currentColor" d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"></path></symbol><symbol id="logo-shopify" viewbox="0 0 24 24"><path fill="currentColor" d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"></path></symbol></svg><a class="skip" href="#main">Skip to main content</a><header class="nav">
+<a class="wordmark" href="/"><svg class="markicon" aria-hidden="true"><use href="#mark"></use></svg>convertlyft</a>
+<details class="nav-toggle"><summary aria-label="Menu"><svg class="i24" aria-hidden="true"><use href="#menu"></use></svg></summary></details>
+<nav class="nav-links" aria-label="Main">
+<details class="drop" name="site-nav"><summary>Product <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/product">Product overview</a><a href="/how-it-works">How it works</a><a href="/session-replay">Visit recordings</a><a href="/heatmaps">Heatmaps</a><a href="/funnel-analysis">Funnel analysis</a><a href="/error-tracking">Error tracking</a><a href="/page-speed">Page speed</a><a href="/pricing#seo-reports">SEO reports</a><a href="/rank-tracking">Rank tracking</a><a href="/search-console">Search Console</a><a href="/seo-content-brief">SEO content briefs</a>
+</div></details>
+<a href="/seo-audit">Free SEO audit</a>
+<details class="drop" name="site-nav"><summary>Free tools <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/agent-readiness">AI agent readiness check</a><a href="/webmcp">WebMCP checker</a><a href="/free-tools">All free SEO tools</a>
+</div></details>
+<a href="/plugins">Plugins</a>
+<a href="/developers">Developers</a>
+<details class="drop" name="site-nav"><summary>Resources <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/blog">Blog</a><a href="/conversion-rate-optimization-tools">CRO tools</a><a href="/what-is-an-seo-audit">What is an SEO audit?</a><a href="/web-analytics-platforms">Web analytics platforms</a><a href="/product-analytics-tools">Product analytics tools</a><a href="/free-website-analytics">Free website analytics</a><a href="/ga4-terms">GA4 terms</a><a href="/research/platform-seo-benchmark">Platform SEO benchmark</a>
+</div></details>
+<a href="/pricing">Pricing</a>
+<a href="/try">Demo</a>
+<form class="signin" action="/app" method="get"><button type="submit">Sign in</button></form>
+<a class="btn brand small" href="/start">Start free</a>
+</nav>
+</header>
+
+<!-- ============ HEADER ============ -->
+
+<main id="main"><section class="wrap replay-head hiw-hero guide-hero">
+<div class="replay-act">
+<h1>Google Analytics MCP server: what it is and what it can read</h1>
+<p class="lede">Google publishes an MCP server for Google Analytics. Its guide says the server “lets you connect your Google Analytics data to large language models (LLMs) and AI agents, such as Gemini”.<a class="src" href="#s1">[1]</a> It is Google’s server, not Convertlyft’s. This page sums up Google’s guide: what the server reads, what you need to run it, and where it stops.</p>
+<p class="byline">By the <a class="tlink" href="/about">Convertlyft Team</a> · Published <time datetime="2026-11-12">12 November 2026</time> · Updated <time datetime="2026-11-24">24 November 2026</time></p>
+<div class="mt24 cta-row">
+<a class="btn brand" href="/start">Start free</a>
+<a class="btn ghost" href="/try">Open the demo</a>
+</div>
+<p class="risk">Start free. No card needed. Plans and limits are on the <a href="/pricing">pricing page</a>.</p>
+</div>
+<aside class="guide-ask">
+<p>Check your site free first: an SEO audit of up to 25 pages, no account.</p>
+<form action="/seo-audit" class="inputrow center" method="get" tooldescription="Runs a free SEO audit of one website: a real crawl of up to 25 pages that reads robots.txt and the sitemap and audits each page it opens. Opens the audit page, which gives a link where the result appears when the scan finishes. The person presses the button to start it." toolname="run_free_seo_audit" tooltitle="Run a free SEO audit">
+<input aria-label="Your website address" autocapitalize="none" autocomplete="url" class="field" inputmode="url" name="url" placeholder="yoursite.com" required toolparamdescription="The website address to audit, for example example.com" type="text">
+<button class="btn ghost" type="submit">Audit my site</button>
+</form>
+</aside>
+</section>
+<div class="wrap read-grid guide-read">
+<nav class="rail" aria-label="On this page">
+<p>On this page</p>
+<a href="#what-it-is">What Google’s server is</a>
+<a href="#tools">The nine tools</a>
+<a href="#before">What you need</a>
+<a href="#connect">How it connects</a>
+<a href="#claude">Connect it to Claude</a>
+<a href="#prompts">What you can ask it</a>
+<a href="#trouble">When it does not start</a>
+<a href="#convertlyft">Google’s server and Convertlyft’s</a>
+<a href="#faq">Questions</a>
+<a href="#sources-h">Sources</a>
+</nav>
+<div class="read">
+<h2 id="what-it-is">What Google’s server is</h2>
+<p class="body">Google’s guide says you can use the server “to query reports in natural language, inspect property configurations, and build custom analytics agents”.<a class="src" href="#s1">[1]</a></p>
+<p class="body">It only reads. Google’s note: “The MCP server is available for read requests only. It can&#x27;t create, modify, or delete your Google Analytics configuration or settings.”<a class="src" href="#s1">[1]</a></p>
+<h2 id="tools">The nine tools it gives your AI</h2>
+<p class="body">Google lists nine read-only tools. Four find your accounts and properties, and five run reports or read what a property defines.<a class="src" href="#s1">[1]</a></p>
+<div class="cmp-wrap" tabindex="0"><table class="cmp">
+<thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>get_account_summaries</code></th><td data-col="What it does">Lists the Google Analytics accounts and properties you can reach.<a class="src" href="#s1">[1]</a></td></tr>
+<tr><th scope="row"><code>get_property_details</code></th><td data-col="What it does">Returns the configuration details of one property.<a class="src" href="#s1">[1]</a></td></tr>
+<tr><th scope="row"><code>list_google_ads_links</code></th><td data-col="What it does">Lists a property’s links to Google Ads accounts.<a class="src" href="#s1">[1]</a></td></tr>
+<tr><th scope="row"><code>list_property_annotations</code></th><td data-col="What it does">Lists the annotations set on a property.<a class="src" href="#s1">[1]</a></td></tr>
+<tr><th scope="row"><code>get_custom_dimensions_and_metrics</code></th><td data-col="What it does">Reads the custom dimensions and custom metrics defined for a property.<a class="src" href="#s1">[1]</a></td></tr>
+<tr><th scope="row"><code>run_report</code></th><td data-col="What it does">Runs a standard Google Analytics report.<a class="src" href="#s1">[1]</a></td></tr>
+<tr><th scope="row"><code>run_realtime_report</code></th><td data-col="What it does">Runs a realtime report.<a class="src" href="#s1">[1]</a></td></tr>
+<tr><th scope="row"><code>run_funnel_report</code></th><td data-col="What it does">Runs a funnel exploration report.<a class="src" href="#s1">[1]</a></td></tr>
+<tr><th scope="row"><code>run_conversions_report</code></th><td data-col="What it does">Runs a report on how key actions perform (Google’s word for them: conversions).<a class="src" href="#s1">[1]</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="before">What you need before you connect</h2>
+<ul class="pts">
+<li>Python 3.10 or higher, and pipx or uv to run the server.<a class="src" href="#s1">[1]</a></li>
+<li>A Google Cloud project with the Google Analytics Admin API and the Google Analytics Data API enabled.<a class="src" href="#s1">[1]</a></li>
+<li>At least the Viewer role on the Google Analytics property, for your own account or for a service account.<a class="src" href="#s1">[1]</a></li>
+<li>Google credentials that carry the read-only Analytics scope.<a class="src" href="#s1">[1]</a></li>
+</ul>
+<h2 id="connect">How it connects</h2>
+<p class="body">The server runs on your own computer: your AI app starts it with pipx or uvx. It is published on PyPI as <code>analytics-mcp</code>.<a class="src" href="#s1">[1]</a></p>
+<p class="body">Google’s guide gives the configuration for Antigravity CLI and Antigravity IDE, Claude Desktop, Claude Code and Cursor, and notes that Gemini CLI is deprecated.<a class="src" href="#s1">[1]</a></p>
+<p class="body nofact">The lines for Claude are in the next section. For the other apps, copy the configuration from the guide itself, so that it is the current one.</p>
+<h2 id="claude">Connect it to Claude</h2>
+<p class="body">Google’s guide has a part for Claude Desktop and Claude Code.<a class="src" href="#s1">[1]</a> First do what is listed under <a class="tlink" href="#before">What you need before you connect</a>.</p>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<p class="body">Google’s step for Claude Desktop: “add the server to your claude_desktop_config.json file”.<a class="src" href="#s1">[1]</a> The guide says where that file is: <code>~/Library/<wbr>Application Support/<wbr>Claude/<wbr>claude_desktop_config.json</code> on macOS, or <code>%APPDATA%\<wbr>Claude\<wbr>claude_desktop_config.json</code> on Windows.<a class="src" href="#s1">[1]</a> The lines to add, as the guide has them:<a class="src" href="#s1">[1]</a></p>
+<pre class="code-box"><code>{
+  "mcpServers": {
+    "analytics-mcp": {
+      "command": "pipx",
+      "args": ["run", "analytics-mcp"],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "PATH_TO_CREDENTIALS_JSON",
+        "GOOGLE_CLOUD_PROJECT": "YOUR_PROJECT_ID"
+      }
+    }
+  }
+}</code></pre>
+<h3 id="claude-code">Claude Code</h3>
+<p class="body">Google’s step for Claude Code: “register the server using the command-line tool”.<a class="src" href="#s1">[1]</a> The command, as the guide has it:<a class="src" href="#s1">[1]</a></p>
+<pre class="code-box"><code>claude mcp add analytics-mcp \
+  --scope user \
+  -e GOOGLE_APPLICATION_CREDENTIALS="PATH_TO_CREDENTIALS_JSON" \
+  -e GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID" \
+  -- pipx run analytics-mcp</code></pre>
+<p class="body">In both, the guide says to replace <code>PATH_TO_CREDENTIALS_JSON</code> “with the absolute path to your ADC or service account JSON file” and <code>YOUR_PROJECT_ID</code> “with the project ID where you enabled the Google Analytics APIs”.<a class="src" href="#s1">[1]</a> ADC is the guide’s short name for Application Default Credentials.<a class="src" href="#s1">[1]</a></p>
+<p class="body nofact">These lines are copied from Google’s guide as it stood on 24 November 2026. If one of them does not work, read the guide itself: Google may have changed it since.</p>
+<h2 id="prompts">What you can ask it</h2>
+<p class="body">Three of the sample prompts in Google’s guide:<a class="src" href="#s1">[1]</a></p>
+<ul class="pts">
+<li>“How many users did I have yesterday?”</li>
+<li>“What were my top selling products yesterday?”</li>
+<li>“What custom dimensions and custom metrics are configured in my property?”</li>
+</ul>
+<h2 id="trouble">When it does not start</h2>
+<p class="body">Google’s troubleshooting list, in short:<a class="src" href="#s1">[1]</a></p>
+<ul class="pts">
+<li><strong>403 PERMISSION_DENIED.</strong> Both APIs must be enabled in the project, and the account needs at least the Viewer role on the property.</li>
+<li><strong>401 UNAUTHENTICATED, or the credentials file is not found.</strong> Give the full path to the credentials file, and sign in again if your credentials have expired.</li>
+<li><strong>The server fails to launch.</strong> Check that Python 3.10 or higher is installed. Desktop apps often do not inherit your shell’s PATH, so give the full path to pipx or uvx.</li>
+</ul>
+<h2 id="convertlyft">Google’s server and Convertlyft’s</h2>
+<p class="body nofact">Convertlyft has an MCP server of its own, for a different set of numbers: it answers from what the Convertlyft tag records on your site, the rank checks it runs, and the Search Console property you connect. Any MCP client can read your site&#x27;s numbers, visits, errors and SEO.</p>
+<p class="body nofact">To connect it, paste one address into Claude, ChatGPT, Cursor or VS Code and get answers about your visits, errors and SEO. The steps for each app are on the <a class="tlink" href="/developers">developers page</a>, and <a class="tlink" href="/google-search-console-mcp">Search Console in your AI tools</a> covers the Search Console part.</p>
+</div>
+</div>
+<section class="faq wrap" id="faq">
+<h2>Questions</h2>
+<div class="faq-acc">
+<details open><summary>Is there an official Google Analytics MCP server?<svg class="i16" aria-hidden="true"><use href="#chev"></use></svg></summary><p class="body">Yes. Google publishes one and documents it on Google for Developers. It is for read requests only.<a class="src" href="#s1">[1]</a></p></details>
+<details><summary>Can the Google Analytics MCP server change my settings?<svg class="i16" aria-hidden="true"><use href="#chev"></use></svg></summary><p class="body">No. Google’s guide says it “can&#x27;t create, modify, or delete your Google Analytics configuration or settings”.<a class="src" href="#s1">[1]</a></p></details>
+<details><summary>Does the Google Analytics MCP server work with Claude?<svg class="i16" aria-hidden="true"><use href="#chev"></use></svg></summary><p class="body">Yes. Google’s guide gives the steps for Claude Desktop and for Claude Code, and both are on this page under Connect it to Claude.<a class="src" href="#s1">[1]</a></p></details>
+<details><summary>Is this Convertlyft’s MCP server?<svg class="i16" aria-hidden="true"><use href="#chev"></use></svg></summary><p class="body nofact">No. It is Google’s. Convertlyft has its own, for what Convertlyft records on your site; the developers page has the steps.</p></details>
+</div>
+</section>
+<section class="wrap sources-sec">
+<h2 id="sources-h">Sources</h2>
+<ol id="sources">
+<li id="s1">Google for Developers, “Try the Google Analytics MCP server”, last updated 10 November 2026, <a href="https://developers.google.com/analytics/devguides/MCP">developers.google.com/analytics/devguides/MCP</a>, checked 24 November 2026.</li>
+</ol>
+</section>
+<section class="close" id="start-end">
+<div class="wrap">
+<h2>Start on Pro, free for 14 days</h2>
+<p>Your new account gets 10,000 visits a month, no card needed. After 14 days it moves to Free, up to 5,000 visits a month with every feature, unless you choose Pro.</p>
+<div class="cta-row"><a class="btn brand" href="/start">Start free</a></div>
+</div>
+</section>
+
+<div class="stick-cta" hidden id="stick-cta" data-after="main > section"><span>Start free. No card needed.</span><a class="btn brand" href="/start">Start free</a></div>
+<script defer src="/compare-cta.js"></script>
+</main><footer class="foot wrap">
+<div class="foot-cols">
+<div><h2>Product</h2><a href="/product">Product</a><a href="/session-replay">Visit recordings</a><a href="/heatmaps">Heatmaps</a><a href="/funnel-analysis">Funnel analysis</a><a href="/error-tracking">Error tracking</a><a href="/page-speed">Page speed</a><a href="/rank-tracking">Rank tracking</a><a href="/search-console">Search Console</a><a href="/seo-content-brief">SEO content briefs</a><a href="/pricing#seo-reports">SEO reports</a><a href="/how-it-works">How it works</a><a href="/plugins">Plugins</a><a href="/pricing">Pricing</a><a href="/try">Demo</a><a href="/developers">Developers</a></div>
+<div><h2>Free tools</h2><a href="/seo-audit">Free SEO audit</a><a href="/agent-readiness">AI agent readiness check</a><a href="/webmcp">WebMCP checker</a><a href="/roas-calculator">ROAS calculator</a><a href="/free-tools">All free SEO tools</a></div>
+<div><h2>Compare</h2><a href="/hotjar-alternative">Hotjar alternative</a><a href="/google-analytics-alternative">Google Analytics alternative</a><a href="/microsoft-clarity-alternative">Microsoft Clarity alternative</a><a href="/mixpanel-alternative">Mixpanel alternative</a><a href="/posthog-alternative">PostHog alternative</a><a href="/mouseflow-alternative">Mouseflow alternative</a><a href="/amplitude-alternative">Amplitude alternative</a><a href="/hotjar-vs-microsoft-clarity">Hotjar vs Microsoft Clarity</a><a href="/cro-consultant-alternative">CRO consultant alternative</a></div>
+<div><h2>Resources</h2><a href="/blog">Blog</a><a href="/conversion-rate-optimization-tools">CRO tools</a><a href="/what-is-an-seo-audit">What is an SEO audit?</a><a href="/web-analytics-platforms">Web analytics platforms</a><a href="/product-analytics-tools">Product analytics tools</a><a href="/free-website-analytics">Free website analytics</a><a href="/ga4-terms">GA4 terms</a><a href="/research/platform-seo-benchmark">Platform SEO benchmark</a></div>
+<div><h2>Company and legal</h2><a href="/about">About</a><a href="/affiliates">Affiliates</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/subprocessors">Subprocessors</a><a href="/featured">Featured on</a><a href="mailto:support@convertlyft.example">support@convertlyft.example</a></div>
+</div>
+<p class="foot-ai">For AI tools: <a href="/llms.txt">llms.txt</a> · <a href="/bot">ConvertlyftBot</a> · <a href="https://www.google.com/preferences/source?q=convertlyft.example" target="_blank" rel="noopener">Add us on Google (preferred source)</a></p>
+<div class="foot-base"><a class="wordmark" href="/"><svg aria-hidden="true" class="markicon"><use href="#mark"></use></svg>convertlyft</a><span>© 2026 Convertlyft</span><span>Convertlyft LLC · Dubai, UAE</span><a href="/subprocessors">Hosted on Vercel (application servers in Germany); database on Supabase (Germany)</a></div>
+</footer>
+<!-- ============ FOOTER ============ -->
+</body>
+</html>

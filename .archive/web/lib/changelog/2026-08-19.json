@@ -1,0 +1,9 @@
+{
+  "version": "2026-08-19",
+  "fingerprint": "d0ab752579fe207a",
+  "changes": [
+    "llms.txt, llms-full.txt and /.well-known/convertlyft-capabilities.json are served, unauthenticated.",
+    "Those three documents carry Convertlyft-API-Version; the report endpoints do not.",
+    "GET /api/funnels is new: it lists the funnels on this site and their ids. Until it existed, funnel_id was required by three endpoints and produced by none of them, so a token holder could not reach any funnel report without opening the dashboard. Scopes reports:read, no time range."
+  ]
+}

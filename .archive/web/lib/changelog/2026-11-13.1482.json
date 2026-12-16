@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-13.1482",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_issue_not_a_problem (MCP, POST /api/tools/cvl_seo_issue_not_a_problem): page (new, optional) marks a Site audit issue not a problem on that one page only; the issue still counts on its other pages. Omitted, it marks the whole site, as before. The answer carries page (new: the page marked, or null for the whole site); undo names the same page. A mark is saved only where it counts: page_not_listed when the page is not one of that issue's pages on the latest crawl (use the address exactly as cvl_seo_audit lists it), page_marks_unavailable when this site's pages are not sorted by type yet; a page that is not one full http(s) address is bad_arguments. Undo (not_a_problem: false) is never refused.",
+    "cvl_seo_audit: a page marked not a problem is not counted for that issue: it leaves the issue's page count, counts and lanes the way pages where an issue is expected do, and is counted in expected. not_a_problem_pages (new) lists them: [{ id, pages }]. An issue whose every page is marked is not counted."
+  ],
+  "note": "CVL-398 (#1482), migration 0459. No PAT route moved, so the fingerprint is unchanged."
+}

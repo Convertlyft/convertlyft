@@ -1,0 +1,19 @@
+/* Self-hosted: Schibsted Grotesk + JetBrains Mono, latin subsets (Google Fonts, OFL).
+   Variable fonts — one file carries the whole weight range (the 7 per-weight files were md5-identical). */
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url('fonts/JetBrainsMono-400.woff2') format('woff2');}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/SchibstedGrotesk-400.woff2') format('woff2');}
+/* Metric-matched stand-ins, used until the web fonts arrive, so the swap does not rewrap text and move
+   the page (the speed budget's CLS <= 0.02, scripts/perf-budget.mjs). Arial on Windows/macOS, Liberation
+   Sans on Linux (metric-identical to Arial). size-adjust = Schibsted's width / Arial's over the site's own
+   copy, ascent/descent = Schibsted's line box at that scale, per weight the site uses — measured in
+   Chromium on 2026-10-14. JetBrains Mono and Courier New / Liberation Mono are both 0.6 em per glyph,
+   so the mono stand-in only takes JetBrains' line box. Text measures on Schibsted are in em, not ch:
+   ch is the width of "0", 9-14% narrower in Arial, so a ch max-width rewraps on the swap (the
+   homepage h1 lost a line, CLS 0.022); each em value is that ch at the element's weight. */
+@font-face{font-family:'Schibsted Grotesk Fallback';font-weight:400;src:local('Arial'),local('Liberation Sans'),local('ArialMT');size-adjust:103.92%;ascent-override:94.31%;descent-override:25.02%;line-gap-override:0%;}
+@font-face{font-family:'Schibsted Grotesk Fallback';font-weight:500;src:local('Arial'),local('Liberation Sans'),local('ArialMT');size-adjust:105.31%;ascent-override:93.06%;descent-override:24.69%;line-gap-override:0%;}
+@font-face{font-family:'Schibsted Grotesk Fallback';font-weight:600;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Arial-BoldMT');size-adjust:99.45%;ascent-override:98.54%;descent-override:26.14%;line-gap-override:0%;}
+@font-face{font-family:'Schibsted Grotesk Fallback';font-weight:650;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Arial-BoldMT');size-adjust:100.38%;ascent-override:97.63%;descent-override:25.9%;line-gap-override:0%;}
+@font-face{font-family:'Schibsted Grotesk Fallback';font-weight:700;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Arial-BoldMT');size-adjust:101.29%;ascent-override:96.75%;descent-override:25.67%;line-gap-override:0%;}
+@font-face{font-family:'JetBrains Mono Fallback';font-weight:400;src:local('Courier New'),local('Liberation Mono'),local('CourierNewPSMT');size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%;}
+@font-face{font-family:'JetBrains Mono Fallback';font-weight:600;src:local('Courier New Bold'),local('Liberation Mono Bold'),local('CourierNewPS-BoldMT');size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%;}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cstyle%3E.c%7Bstroke%3Ahsl(220%2C30%25%2C10%25)%7D%40media(prefers-color-scheme%3Adark)%7B.c%7Bstroke%3Ahsl(220%2C15%25%2C92%25)%7D%7D%3C%2Fstyle%3E%3Cpath%20class%3D%22c%22%20d%3D%22M17.75%2016.82%20A7.5%207.5%200%201%201%2017.75%207.18%22%20fill%3D%22none%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M19.34%203.29%20L21.64%203.29%20L21.64%205.59%22%20fill%3D%22none%22%20stroke%3D%22%230B7A55%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <script>try { const t = localStorage.getItem('wb-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* follows the device */ }</script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171f" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="fonts/SchibstedGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="side.css">
+  <link rel="stylesheet" href="seo.css">
+</head>
+<body>
+  <button class="btn skip" id="skip" type="button">Skip to results</button>
+  <svg hidden>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M12 5v14M7 14l5 5 5-5"/></symbol>
+    <symbol id="i-only" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5L4 5z"/></symbol>
+    <symbol id="i-not" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  </svg>
+
+  <div class="note-wrap" id="note">
+  <details class="note">
+    <summary>
+      <span class="note-line" id="note-line">The operator workbench.</span>
+      <span class="note-more">How it works <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></span>
+    </summary>
+    <div class="note-body">
+      <div>
+        <h2>How it works</h2>
+        <ol>
+          <li><strong>Events are rolled up to users.</strong> The raw events are rolled up to one row per user for the dates you pick. Every number on this screen is a count over those rows.</li>
+          <li><strong>One definition file.</strong> Every field and every number is written down once. The field list, the query and the data dictionary all read from it.</li>
+          <li><strong>Any number opens its users.</strong> Click an underlined count to see the users behind it, then open a user to see what they did, event by event.</li>
+          <li><strong>The question lives in the link.</strong> “Copy link” reopens it anywhere; “Save this analysis” in the Notebook keeps it with its numbers. Back (Alt+←) undoes one cut.</li>
+          <li><strong>Keys.</strong> <kbd>/</kbd> find a field or value, <kbd>r</kbd> the results, <kbd>[</kbd> <kbd>]</kbd> a shorter or longer range, <kbd>1</kbd>–<kbd>6</kbd> a measure, <kbd>c</kbd> compare, <kbd>?</kbd> this note, <kbd>Esc</kbd> closes the users.</li>
+          <li><strong>Key tips</strong>, as in Excel: tap <kbd>Alt</kbd> and a letter appears on each part of the screen; press it. <kbd>S</kbd> site, <kbd>R</kbd> date range and <kbd>G</kbd> group by open a numbered list, then a key picks one. <kbd>F</kbd> fields, <kbd>W</kbd> work area, <kbd>B</kbd> question bar and <kbd>P</kbd> side pane put a number on everything in that part; what a number opens (a value's menu, the users, one user) gets numbers next, so you drill down key by key. Tapping <kbd>Alt</kbd> while typing in a box (after <kbd>/</kbd>) numbers that part at once, and inside an open sheet or menu it numbers that. <kbd>Esc</kbd> goes back, <kbd>Alt</kbd> or a click leaves; <kbd>Alt</kbd> with the letter held together does the same. In the terminal a tap of <kbd>Alt</kbd> still works (the way out); held with a letter it stays the terminal's. The letters: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Users, Pages, SEO · <kbd>A</kbd> Ask, <kbd>T</kbd> Terminal, <kbd>N</kbd> Notebook, <kbd>X</kbd> Edits · <kbd>/</kbd> find a field · <kbd>L</kbd> live or sample, <kbd>C</kbd> compare, <kbd>M</kbd> theme, <kbd>V</kbd> client view, <kbd>K</kbd> this note.</li>
+          <li><strong>Ask, or use a terminal.</strong> Ask answers from the workbench and can move this screen; it cannot change data, only preview a change. The Terminal tab starts the same locked Claude, or a plain shell with no AI.</li>
+        </ol>
+        <p class="note-foot internal">Nothing here is decided yet, and the definitions shown are drafts for you to rule on.</p>
+      </div>
+      <div>
+        <h2>Try a question</h2>
+        <ul class="presets">
+          <li><a href="#/workbench?g=first_channel&amp;m=rate&amp;sort=converted.desc">Which first channel brings users who convert?</a></li>
+          <li><a href="#/workbench?g=step&amp;g=device">How far do users get, by device?</a></li>
+          <li><a href="#/workbench?range=7d&amp;f=site:is:fernhill-bikes.example&amp;g=browser&amp;m=converted&amp;cmp=1">What changed at Fernhill Bikes this week?</a></li>
+          <li><a id="preset-open" href="#/workbench">Open the Safari users who hit an error there</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+  <button class="iconbtn note-x" id="note-x" type="button" aria-label="Put this note away. “How it works” in the bar brings it back."><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="appbar" id="appbar">
+    <h1 class="appbar-title">Workbench</h1>
+    <div class="seg view-seg" role="group" aria-label="What the workbench shows">
+      <button type="button" data-view="users" aria-pressed="true">Users</button>
+      <button type="button" data-view="pages" aria-pressed="false">Pages</button>
+      <button type="button" class="internal" data-view="seo" aria-pressed="false">SEO</button>
+    </div>
+    <span class="pill-sample" id="pill">Sample data</span>
+    <span class="readstate num" id="readstate"></span>
+    <div class="appbar-right">
+      <button class="btn" id="theme-btn" type="button" title="Theme: follow the device, dark or light">Theme: Auto</button>
+      <button class="iconbtn help-btn" id="help-btn" type="button" hidden aria-label="How it works" title="How it works">?</button>
+      <button class="btn link-btn internal" id="link-btn" type="button" popovertarget="link-pop" hidden><span class="link-dot"></span><span id="link-label">Connect a terminal</span></button>
+      <button class="btn" id="client-btn" type="button" aria-pressed="false" title="Hide the parts of the workbench a client should not see: the SEO room, the terminal, draft marks and database names">Client view</button>
+      <button class="btn" type="button" data-side="ask" aria-pressed="false">Ask</button>
+      <button class="btn internal" type="button" data-side="term" aria-pressed="false">Terminal</button>
+      <button class="btn" type="button" data-side="notes" aria-pressed="false">Notebook</button>
+      <button class="btn internal" type="button" data-side="edits" aria-pressed="false">Edits</button>
+      <label class="zone"><span>Show times in</span>
+        <select class="ctl" id="zone">
+          <option value="UTC">UTC</option>
+          <option value="Asia/Dubai">Dubai</option>
+          <option value="Europe/London">London</option>
+          <option value="America/New_York">New York</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="wb" id="main">
+    <section class="qbar" id="qbar" aria-label="The question"></section>
+    <div class="work">
+      <aside class="fields" aria-label="Fields">
+        <div class="fields-head">
+          <div class="fields-title"><h2>User fields</h2><span id="field-count"></span></div>
+          <label class="search">
+            <span class="vh">Find a field or value</span>
+            <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="field-search" type="search" placeholder="Find a field or value" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <div id="field-list"></div>
+        <p class="field-none" id="field-none" hidden>No field or value has that name. Try “channel”, “device” or “mobile”.</p>
+      </aside>
+      <div class="results" id="results"></div>
+    </div>
+    <footer class="status" id="status" aria-label="Data status"></footer>
+  </main>
+
+  <main class="seo" id="pages" hidden aria-label="Pages: clicks, scroll, rage and dead clicks, outbound"></main>
+  <main class="seo" id="seo" hidden aria-label="SEO"></main>
+
+  <aside class="side" id="side" hidden aria-label="Ask, terminal, notebook and edits">
+    <div class="side-grip" id="side-grip" role="separator" aria-orientation="vertical" aria-label="Drag to resize"></div>
+    <div class="side-head">
+      <div class="seg" role="group" aria-label="Side pane">
+        <button type="button" data-side="ask" aria-pressed="false">Ask</button>
+        <button type="button" class="internal" data-side="term" aria-pressed="false">Terminal</button>
+        <button type="button" data-side="notes" aria-pressed="false">Notebook</button>
+        <button type="button" class="internal" data-side="edits" aria-pressed="false">Edits</button>
+      </div>
+      <span class="spacer"></span>
+      <button class="btn btn-quiet" id="side-pop" type="button" title="Open the terminal in its own window. The session keeps running.">Own window</button>
+      <button class="iconbtn" id="side-x" type="button" aria-label="Close the side pane"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="side-body" id="side-ask" hidden></div>
+    <div class="side-body" id="side-term" hidden></div>
+    <div class="side-body" id="side-notes" hidden></div>
+    <div class="side-body" id="side-edits" hidden></div>
+  </aside>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title"><div id="sheet-body"></div></dialog>
+  <div class="vmenu" id="vmenu" popover role="menu" aria-label="Cuts for this value"></div>
+  <div class="linkpop" id="link-pop" popover aria-label="Terminal link"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

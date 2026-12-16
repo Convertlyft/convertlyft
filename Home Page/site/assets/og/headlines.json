@@ -1,0 +1,414 @@
+{
+  "affiliates": {
+    "headline": "Affiliates: earn 30% of every payment for a year",
+    "description": "Send people to Convertlyft and earn 30% of every payment they make for 12 months. Anyone can apply; every affiliate is approved by hand."
+  },
+  "affiliates-kit": {
+    "headline": "Affiliate kit",
+    "description": "Banners, screenshots of the demo, logo files and words you can use when you tell people about Convertlyft, for Convertlyft affiliates."
+  },
+  "agent-readiness": {
+    "headline": "Free AI agent readiness and MCP check",
+    "description": "Free AI agent readiness and MCP check: see what AI agents can reach and read on your site, and the next changes to make. No account."
+  },
+  "blog": {
+    "headline": "Convertlyft blog",
+    "description": "Articles on what turns visitors into sales, enquiries and sign-ups. Every figure links to a dated source, and the limits are stated beside it."
+  },
+  "blog-landing-page-optimization": {
+    "headline": "Landing page optimization: what the evidence supports",
+    "description": "Five landing page changes with a published study behind each, how strong each study is, and where the evidence runs out. Every figure links to its source."
+  },
+  "blog-what-is-a-good-conversion-rate": {
+    "headline": "What is a good conversion rate?",
+    "description": "A good conversion rate depends on what you count and where visitors come from. Published benchmarks, each with its source, sample and dates."
+  },
+  "blog-ecommerce-conversion-rate": {
+    "headline": "What is a good ecommerce conversion rate?",
+    "description": "The median online store turns 1.4% of visits into an order, across 436 Shopify stores. See the spread, phones against computers, and how to read your own."
+  },
+  "blog-when-to-hire-a-cro-consultant": {
+    "headline": "When to hire a CRO consultant",
+    "description": "Hire a CRO consultant for strategy, research with your customers and redesigns. Use software to read your numbers every day. A plain guide to choosing."
+  },
+  "bot": {
+    "headline": "ConvertlyftBot",
+    "description": "ConvertlyftBot is the Convertlyft crawler. What it fetches, how fast it crawls, its robots.txt rules and how to slow it down or block it."
+  },
+  "conversion-rate-optimization-tools": {
+    "headline": "Conversion rate optimization tools: choose by the job you need done",
+    "description": "Conversion rate optimization tools do different jobs. See which job to start with, and which ones Convertlyft does, from funnels to fixes that held."
+  },
+  "cro-consultant-alternative": {
+    "headline": "CRO consultant alternative: what to change, not just the problem",
+    "description": "Weighing a CRO consultant? Convertlyft reads your numbers daily and says what to change. Start free. No card needed."
+  },
+  "developers": {
+    "headline": "A Google Analytics MCP alternative: web analytics in your AI",
+    "description": "Convertlyft is a remote MCP server for web analytics. Paste one address into Claude, ChatGPT, Cursor or VS Code to read visits, errors and SEO."
+  },
+  "dpa": {
+    "headline": "Data Processing Agreement (DPA)",
+    "description": "The data processing agreement between Convertlyft LLC and its customers — roles, subprocessors, breach notice, SCCs, and deletion on termination."
+  },
+  "featured": {
+    "headline": "As featured on",
+    "description": "Directory badges Convertlyft shows for listings that ask for one, and plain links to places the product is already listed."
+  },
+  "free-tools": {
+    "headline": "Free SEO tools",
+    "description": "Three free checks for any website, no account needed: an SEO audit of up to 25 pages, an AI agent readiness check, and a WebMCP checker."
+  },
+  "funnel-analysis": {
+    "headline": "Funnel analysis: find the step that loses the most people, and why",
+    "description": "What funnel analysis is, how to run one in five steps, and a worked example on a real Convertlyft screen: the leaking step, then the visits behind it."
+  },
+  "funnel-audit": {
+    "headline": "See what a funnel report looks like",
+    "description": "A sample funnel report on demo data from a fictional shop, and what Convertlyft measures once its snippet is on your site. Not a read of your site."
+  },
+  "google-analytics-alternative": {
+    "headline": "Google Analytics alternative: see why people leave, not only how many",
+    "description": "Keep GA4 for ads. Convertlyft adds what GA4 does not show: heatmaps, visit recordings, rage clicks and errors, each with what to change. Start free."
+  },
+  "heatmaps": {
+    "headline": "Website heatmap tool: where people click and how far they scroll",
+    "description": "See where people click and tap, how far down they scroll, and which taps did nothing, drawn from every visit. Free up to 5,000 visits a month."
+  },
+  "hotjar-alternative": {
+    "headline": "Hotjar alternatives: recordings, heatmaps and what to change",
+    "description": "Hotjar is now part of Contentsquare. Convertlyft gives you heatmaps, visit recordings, funnels and error tracking, and says what to change. Start free."
+  },
+  "how-it-works": {
+    "headline": "How Convertlyft works: from the tag to what to do",
+    "description": "Add one line of code. Convertlyft counts every visit, ranks what is leaking and sends a Monday report with what to change. No card needed."
+  },
+  "home": {
+    "headline": "Find out why visitors don't buy, and what to change",
+    "description": "Web analytics that shows why visitors don't buy and what to change: funnels, replays, heatmaps, errors, speed and SEO. Start free. No card needed."
+  },
+  "microsoft-clarity-alternative": {
+    "headline": "Microsoft Clarity alternatives: from what people did to what to change",
+    "description": "Microsoft Clarity is free and has funnels. See when Convertlyft fits better: funnel steps linked to replays, errors grouped into issues, 90-day replays."
+  },
+  "mixpanel-alternative": {
+    "headline": "Mixpanel alternative: see why visitors leave your website",
+    "description": "Looking for a Mixpanel alternative for a website? Visits recorded on every plan, up to 50,000 new recordings per site per day. Start free."
+  },
+  "mouseflow-alternative": {
+    "headline": "Mouseflow alternative: recordings, heatmaps and what to change",
+    "description": "Mouseflow shows recordings, heatmaps, funnels and form analytics. Visits recorded on every plan, up to 50,000 new recordings per site per day. Start free."
+  },
+  "page-speed": {
+    "headline": "Page speed: Core Web Vitals from real visits, page by page",
+    "description": "Page speed from real visits: Core Web Vitals for every page, the slowest pages first, and a to-do when a page gets slower. Free up to 5,000 visits a month."
+  },
+  "plugins": {
+    "headline": "Plugins: Convertlyft for WordPress, Shopify and Chrome",
+    "description": "The Convertlyft plugin for WordPress, app for Shopify and extension for Chrome: what each does, how to install it in three steps, and what it records."
+  },
+  "posthog-alternative": {
+    "headline": "PostHog alternative: see why visitors leave your website",
+    "description": "Looking for a PostHog alternative for one website? Visits recorded on every plan, up to 50,000 new recordings per site per day. Start free."
+  },
+  "privacy": {
+    "headline": "Privacy Policy",
+    "description": "How Convertlyft LLC handles personal information on convertlyft.example and in the Convertlyft service — what is collected, retention limits, and your rights."
+  },
+  "product": {
+    "headline": "Heatmaps and recordings (session replays) that show what to change",
+    "description": "Website heatmaps, funnel analytics and visit recordings (session replays), plus errors and page speed. Each to-do says what to change. Start free."
+  },
+  "rank-tracking": {
+    "headline": "Rank tracking: where your site ranks on Google, and who ranks above",
+    "description": "Track where your site ranks on Google for the searches you choose, and see who ranks above you. 50 keywords checked weekly on Free; daily on Pro."
+  },
+  "search-console": {
+    "headline": "Search Console report: your Google searches beside your visits",
+    "description": "See which searches bring people to your site: clicks, times shown and position from Google, beside the visits and sales they led to. Start free."
+  },
+  "seo-audit": {
+    "headline": "Free SEO checker and audit tool",
+    "description": "Free SEO audit and SEO checker: a real crawl of up to 25 of your pages, a score out of 100, the issues to fix first and a link to your result. No account."
+  },
+  "seo-content-brief": {
+    "headline": "SEO content brief: what goes in one, and a template to copy",
+    "description": "What an SEO content brief is, what goes in one, a template you can copy, and how Convertlyft writes one from the live Google results for your search."
+  },
+  "session-replay": {
+    "headline": "Session replay: watch what visitors did, and where they got stuck",
+    "description": "Compare session replay tools on which visits are kept, for how long, and what each replay links to. Free up to 5,000 visits a month."
+  },
+  "site-review-sample": {
+    "headline": "A site review, page by page",
+    "description": "See a Convertlyft site review page by page: a fictional store's October review, made from made-up visits by the same code that makes every review."
+  },
+  "start": {
+    "headline": "Start free",
+    "description": "Create your Convertlyft account with email, Google or GitHub. Free up to 5,000 visits a month. No card needed."
+  },
+  "subprocessors": {
+    "headline": "Subprocessors",
+    "description": "The third parties Convertlyft LLC engages to process personal data on behalf of customers — what each one does and what data it sees."
+  },
+  "terms": {
+    "headline": "Terms of Service",
+    "description": "The binding terms for using the Convertlyft website, tag, dashboard, digest, and APIs — Convertlyft LLC, Dubai, United Arab Emirates."
+  },
+  "try": {
+    "headline": "Try the Convertlyft dashboard, no account",
+    "description": "Walk through a Convertlyft dashboard on demo data from a fictional store: funnels, visit recordings, heatmaps and what to do. No account needed."
+  },
+  "webmcp": {
+    "headline": "Free WebMCP checker: test your site’s WebMCP tools",
+    "description": "Free WebMCP checker: a real crawl finds the WebMCP tool forms in your HTML and what is wrong with them, plus a plain-English guide to WebMCP vs MCP."
+  },
+  "product-analytics-tools": {
+    "headline": "Product analytics tools compared: PostHog, Mixpanel, Amplitude",
+    "description": "Product analytics tools measure what people do inside an app. Compare PostHog, Mixpanel and Amplitude, and see when website analytics is the better fit."
+  },
+  "what-is-an-seo-audit": {
+    "headline": "What is an SEO audit?",
+    "description": "An SEO audit checks whether search engines can reach, read and show your pages, and lists what to fix first. What it covers, its limits, and a free one."
+  },
+  "free-website-analytics": {
+    "headline": "Free website analytics: nine free tools, and what each one shows you",
+    "description": "Free website analytics and web analytics tools, compared on what free really covers: Google Analytics, Clarity, Cloudflare, Matomo, Mixpanel and more."
+  },
+  "web-analytics-platforms": {
+    "headline": "Web analytics tools and platforms: which kind answers your question",
+    "description": "Web analytics tools and platforms answer different questions: traffic, privacy-first counts, behaviour, product use, or why visitors leave. Compare them."
+  },
+  "error-tracking": {
+    "headline": "Website error tracking: what broke and who it hit",
+    "description": "JavaScript errors, files that didn’t load and failed requests from real visits, grouped into issues by who fixes them. Free up to 5,000 visits a month."
+  },
+  "research-platform-seo-benchmark": {
+    "headline": "Website Builder SEO Benchmark: 743 sites on seven platforms",
+    "description": "A random sample of public websites on seven platforms, crawled for common technical SEO problems: 743 sites that count, out of 892 crawled. v1, 7 Nov 2026."
+  },
+  "blog-what-is-a-good-bounce-rate": {
+    "headline": "What is a good bounce rate?",
+    "description": "In GA4, bounce rate is the share of visits that were not engaged, by Google’s own rule. Why that makes one good number meaningless, and what to read."
+  },
+  "blog-common-technical-seo-issues": {
+    "headline": "We Crawled 7,000 Sites: Most Flagged Problems Repeat Across a Layout",
+    "description": "We crawled 7,000 sites on 7 platforms for technical SEO problems. On the median site, 75.3% of flagged page problems sit on 90%+ of one layout’s pages."
+  },
+  "ga4-terms": {
+    "headline": "Google Analytics 4 terms, in plain words",
+    "description": "Fifteen GA4 terms in plain words: event, key event, bounce rate, active users, direct, Unassigned, (not set) and more, from Google’s help pages."
+  },
+  "ga4-terms-cross-network": {
+    "headline": "What is Cross-network in GA4?",
+    "description": "Cross-network is the GA4 channel for Google ads that show on more than one network, such as Performance Max and Demand Gen. What lands there and why."
+  },
+  "ga4-terms-direct-traffic": {
+    "headline": "What is direct traffic in Google Analytics?",
+    "description": "In GA4, direct is traffic it could not trace to a source: typed addresses, bookmarks and untagged links. What causes it, from Google, and how to lower it."
+  },
+  "ga4-terms-event-count": {
+    "headline": "What is event count in Google Analytics?",
+    "description": "Event count in GA4 is how many times something was triggered, not how many people did it. How it differs from key events and total users."
+  },
+  "ga4-terms-not-set": {
+    "headline": "What does (not set) mean in Google Analytics?",
+    "description": "(not set) is the placeholder GA4 shows when it received nothing for a field. Its causes by report, from Google’s help page, and what to change."
+  },
+  "ga4-terms-unassigned": {
+    "headline": "What does Unassigned traffic mean in Google Analytics (GA4)?",
+    "description": "Unassigned is the GA4 channel for traffic that matched no channel rule. Why traffic lands there, how to fix it, and how it differs from (other)."
+  },
+  "how-to-add-a-user-to-google-search-console": {
+    "headline": "How to add a user to Google Search Console",
+    "description": "Add a user to Google Search Console in five steps, from Google’s own help: who can do it, the four permission levels, and the limits on users."
+  },
+  "how-to-add-google-analytics-to-shopify": {
+    "headline": "How to add Google Analytics to Shopify",
+    "description": "Add Google Analytics 4 to a Shopify store through the Google & YouTube channel, with no code: the steps from Shopify’s help, and what blocks it."
+  },
+  "how-to-check-if-google-indexed-your-site": {
+    "headline": "How to check if Google has indexed your site",
+    "description": "Three ways to check if Google has indexed a page, from Google’s own help: a site: search, URL Inspection in Search Console, and the Page indexing report."
+  },
+  "how-to-fix-404-errors-in-search-console": {
+    "headline": "How to fix 404 errors in Google Search Console",
+    "description": "Most 404s in Search Console need no fix: Google says they don’t harm indexing or ranking. Which ones to fix, how, and what never to do."
+  },
+  "how-to-see-where-your-site-ranks-on-google": {
+    "headline": "How to see where your site ranks on Google",
+    "description": "Search Console’s Performance report shows your average position on Google for each search, free. How Google works out that number, and its limits."
+  },
+  "search-console-vs-google-analytics": {
+    "headline": "Google Search Console vs Google Analytics",
+    "description": "Search Console counts what happens on Google before a visit; Google Analytics counts what visitors do after. Why their numbers never match, from Google."
+  },
+  "microsoft-clarity-vs-google-analytics": {
+    "headline": "Microsoft Clarity vs Google Analytics",
+    "description": "Microsoft Clarity records visits and draws heatmaps. Google Analytics counts traffic and reports on Google ads. What each does, from their own pages."
+  },
+  "what-are-rage-clicks": {
+    "headline": "What are rage clicks?",
+    "description": "A rage click is a burst of clicks on one spot: three within a second, in Convertlyft. How it differs from a dead click, and how to find and fix them."
+  },
+  "google-analytics-funnel": {
+    "headline": "Google Analytics funnel: how to build one in GA4",
+    "description": "How to build a funnel in Google Analytics 4, from Google’s own help: a funnel exploration of up to 10 steps, open or closed, then saved as a report."
+  },
+  "best-website-builder-for-seo": {
+    "headline": "Which website builder is best for SEO? What 743 sites get wrong",
+    "description": "We crawled 743 sites built with seven website builders and counted technical SEO problems. What is common on each, and what the study cannot say."
+  },
+  "is-squarespace-good-for-seo": {
+    "headline": "Is Squarespace good for SEO? What 113 Squarespace sites show",
+    "description": "We crawled 113 Squarespace sites and counted technical SEO problems. What is common, where Squarespace differs from six other platforms, and the limits."
+  },
+  "shopify-seo-audit": {
+    "headline": "Shopify SEO audit and checklist: what 114 Shopify sites get wrong",
+    "description": "We crawled 114 Shopify sites and counted technical SEO problems. What is common, a checklist from it, where Shopify sites differ, and the limits."
+  },
+  "wordpress-seo-audit": {
+    "headline": "WordPress SEO audit and checklist: what 107 WordPress sites get wrong",
+    "description": "We crawled 107 WordPress sites and 109 WooCommerce sites and counted technical SEO problems. What is common, a checklist from it, and the limits."
+  },
+  "is-webflow-good-for-seo": {
+    "headline": "Is Webflow good for SEO? What 116 Webflow sites show",
+    "description": "We crawled 116 Webflow sites and counted technical SEO problems. What is common, a checklist from it, where Webflow sites differ, and the limits."
+  },
+  "duplicate-without-user-selected-canonical": {
+    "headline": "Duplicate without user-selected canonical: what it means, and the fix",
+    "description": "A Page indexing status in Search Console: the page copies another, names no canonical, and Google chose the other. What it means and when to fix it."
+  },
+  "discovered-currently-not-indexed": {
+    "headline": "Discovered - currently not indexed: what it means and what to do",
+    "description": "A Page indexing status in Search Console: Google knows the address and has not crawled it yet. What it means, how long it lasts, and what to do."
+  },
+  "bounce-rate-vs-exit-rate": {
+    "headline": "Bounce rate vs exit rate: what each one counts",
+    "description": "Bounce rate is counted over visits, exit rate over the views of one page. Google’s definitions for GA4 and Universal Analytics, and its own worked example."
+  },
+  "hotjar-vs-microsoft-clarity": {
+    "headline": "Hotjar vs Microsoft Clarity",
+    "description": "Hotjar is now part of Contentsquare. Contentsquare Free and Microsoft Clarity side by side: limits, how long data is kept, surveys and apps, with sources."
+  },
+  "google-search-console-mcp": {
+    "headline": "Google Search Console in your AI tools",
+    "description": "Read your Search Console searches and pages from Claude, ChatGPT, Cursor or VS Code, through Convertlyft’s MCP server. How it connects, and what stays off."
+  },
+  "conversion-rate-optimization-audit": {
+    "headline": "How to run a conversion rate optimization audit",
+    "description": "A conversion rate optimization audit in five steps: choose the action, find the step that loses the most people, find out why, change one thing, check."
+  },
+  "google-analytics-mcp": {
+    "headline": "Google Analytics MCP server: what it is and what it can read",
+    "description": "Google’s own MCP server for Google Analytics, summed up from Google’s guide: the nine read-only tools, what you need to run it, and the AI apps it covers."
+  },
+  "amplitude-alternative": {
+    "headline": "Amplitude alternatives: see why visitors leave your website",
+    "description": "Looking at Amplitude alternatives for a website? Visits recorded on every plan, up to 50,000 new recordings per site per day. Start free."
+  },
+  "about": {
+    "headline": "About Convertlyft",
+    "description": "Convertlyft is web analytics that shows why visitors don’t buy and what to change. Who makes it, where to find it, and how to reach us."
+  },
+  "seo-audit-report-sample": {
+    "headline": "SEO audit report sample: a real report of our own site",
+    "description": "A real SEO audit report of convertlyft.example from our free checker, 12 November 2026: the score, all five issues with their fixes, and what was not checked."
+  },
+  "ga4-terms-ai-assistant": {
+    "headline": "What is the AI Assistant channel in GA4?",
+    "description": "AI Assistant is the GA4 channel for visits from ChatGPT, Gemini, Deepseek, Copilot or Grok. How GA4 sets it, and why AI Overviews are not in it."
+  },
+  "ga4-terms-organic-search": {
+    "headline": "What does Organic Search mean in GA4?",
+    "description": "Organic Search is the GA4 channel for visits from non-ad search results, Google’s AI Overviews and AI Mode included. The rule, and what is left out."
+  },
+  "ga4-terms-organic-social": {
+    "headline": "What does Organic Social mean in GA4?",
+    "description": "Organic Social is the GA4 channel for visits from non-ad links on social sites. The rule GA4 uses, why YouTube and TikTok are not in it, and how to tag posts."
+  },
+  "ga4-terms-referral": {
+    "headline": "What does Referral mean in GA4?",
+    "description": "Referral is the GA4 channel for visits from links on other websites. What counts, why your own checkout can show up as a referral, and how to stop it."
+  },
+  "roas-calculator": {
+    "headline": "ROAS calculator, with your break-even ROAS",
+    "description": "Free ROAS calculator: enter ad spend and the sales it brought for return on ad spend, then your margin for the break-even ROAS. The math is shown."
+  },
+  "ga4-terms-active-users": {
+    "headline": "What are active users in Google Analytics?",
+    "description": "Active users in Google Analytics 4 is the number of people who engaged with your site or app in the date range. It is the number GA4 reports show as Users."
+  },
+  "ga4-terms-bounce-rate": {
+    "headline": "What is bounce rate in Google Analytics?",
+    "description": "Bounce rate in Google Analytics 4 is the share of visits that were not engaged. What counts as engaged, and how to add bounce rate to a report."
+  },
+  "ga4-terms-engagement-rate": {
+    "headline": "What is engagement rate in Google Analytics?",
+    "description": "Engagement rate in Google Analytics 4 is the share of visits that were engaged: over 10 seconds, a key event, or 2 or more page views."
+  },
+  "ga4-terms-event": {
+    "headline": "What is an event in Google Analytics?",
+    "description": "An event in Google Analytics measures one thing that happened on your site or app: a page load, a link click, a purchase. The four types, with examples."
+  },
+  "ga4-terms-key-event": {
+    "headline": "What is a key event in Google Analytics?",
+    "description": "A key event in Google Analytics 4 is an event you mark as important to your business, such as a purchase or a sign-up. Where key events show up in reports."
+  },
+  "ga4-terms-session": {
+    "headline": "What is a session in Google Analytics?",
+    "description": "A session in Google Analytics is a period during which someone uses your site or app. By default it ends after 30 minutes with no activity."
+  },
+  "cpa-calculator": {
+    "headline": "CPA calculator, with your break-even CPA",
+    "description": "Free CPA calculator: enter ad spend and the sales it brought for cost per acquisition, then what a sale is worth and your margin for break-even CPA."
+  },
+  "ctr-calculator": {
+    "headline": "Click-through rate (CTR) calculator",
+    "description": "Free CTR calculator: enter clicks and impressions for your click-through rate, then the clicks you want for the impressions that takes. The math is shown."
+  },
+  "conversion-rate-calculator": {
+    "headline": "Conversion rate calculator",
+    "description": "Free conversion rate calculator: enter visits and sales or enquiries for your rate, then what one is worth for the value of a visit. The math is shown."
+  },
+  "heatmap-tools": {
+    "headline": "Website heatmap tools compared, in each vendor’s own words",
+    "description": "Six website heatmap tools side by side: what each one gives for free and the kinds of map it draws, quoted from each vendor’s own page, with the date."
+  },
+  "google-analytics-heatmap": {
+    "headline": "Does Google Analytics have a heatmap?",
+    "description": "Google Analytics 4 has no heatmap of your page. See what GA4 records about clicks and scrolls, in Google’s own words, and how to add a heatmap."
+  },
+  "alternate-page-with-proper-canonical-tag": {
+    "headline": "Alternate page with proper canonical tag: what it means, when to act",
+    "description": "A Page indexing status in Search Console: the page points to its canonical, and that canonical is indexed. Why Google says there is nothing to do."
+  },
+  "crawled-currently-not-indexed": {
+    "headline": "Crawled - currently not indexed: what it means and what to do",
+    "description": "A Page indexing status in Search Console: Google crawled the page and did not index it. What Google says it means, when to leave it and what to check."
+  },
+  "soft-404": {
+    "headline": "Soft 404: what it means, and how to fix it",
+    "description": "A soft 404 is a page that tells people it does not exist but answers with a success code. What Google says causes one, and the fixes Google gives."
+  },
+  "duplicate-google-chose-different-canonical-than-user": {
+    "headline": "Duplicate, Google chose different canonical than user: what to do",
+    "description": "A Page indexing status in Search Console: you marked a page as canonical and Google indexed another one. What it means and how to compare the two."
+  },
+  "blocked-by-robots-txt": {
+    "headline": "Blocked by robots.txt in Search Console: what it means, and the fix",
+    "description": "A Page indexing reason in Search Console: your robots.txt file told Google not to crawl the page. When that is fine, and how to unblock a page you want."
+  },
+  "excluded-by-noindex-tag": {
+    "headline": "Excluded by ‘noindex’ tag: what it means, and when to fix it",
+    "description": "A Page indexing reason in Search Console: Google found a noindex rule on the page and left it out of its index. When that is right, and how to remove it."
+  },
+  "search-console-statuses": {
+    "headline": "Search Console’s Page indexing statuses: what each one means",
+    "description": "Every reason a page is not indexed in Search Console’s Page indexing report, in one line each from Google’s own help, with a guide for the common ones."
+  },
+  "technical-seo-audit-checklist": {
+    "headline": "Technical SEO audit checklist: 24 checks, most common problem first",
+    "description": "A technical SEO audit checklist of 24 checks, in order of how many of 5,860 counted sites had each problem. Each comes with Google's own words."
+  }
+}

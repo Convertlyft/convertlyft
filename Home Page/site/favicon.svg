@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Mark seeded from .archive/web/public/logo.svg; colors mapped to site.css tokens:
+       arc = ink hsl(220,30%,10%), tick = brand green #0B7A55 (the app mark, CustomIcons.jsx). Arc lightens on dark tab bars. -->
+  <style>.c{stroke:hsl(220,30%,10%)}@media(prefers-color-scheme:dark){.c{stroke:hsl(220,15%,92%)}}</style>
+  <path class="c" d="M17.75 16.82 A7.5 7.5 0 1 1 17.75 7.18" fill="none" stroke-width="4" stroke-linecap="round"/>
+  <path d="M19.34 3.29 L21.64 3.29 L21.64 5.59" fill="none" stroke="#0B7A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

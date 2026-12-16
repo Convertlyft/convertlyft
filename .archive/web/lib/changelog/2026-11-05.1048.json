@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-05.1048",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_funnel_report: its title and description say what it counts, visits (“how many visits did step 1…”, “most visits were lost”, a median from fewer than 30 visits is null). The answer is unchanged; people stays beside visits for older clients."
+  ],
+  "note": "CVL-388 QA-102 (#1048). Versioned date.PR (append-only rule, #1032). No route moved."
+}

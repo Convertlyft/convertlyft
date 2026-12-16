@@ -1,0 +1,51 @@
+/* Public funnel share page (/f/[token]), ported onto the binding design
+   draft's tokens (docs/design/page-draft/styles.css) — the last outward-facing
+   surface that still rendered on the legacy globals.css layer alone.
+
+   Scoped under .cvl-share; tokens and the brand lockup come from
+   app/draft-tokens.css (shared with .cvl-auth / .cvl-app / .cvl-home). The
+   funnel-bar DOM keeps its globals.css class names — this file re-grounds the
+   page (paper, card, ink/muted) and re-pins the one token the draft scope
+   would repaint wrongly (see the leak-ring note below). */
+
+.cvl-share {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 40px 20px 70px;
+}
+.cvl-share h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.01em; line-height: 1.18; text-wrap: balance; }
+.cvl-share p { margin: 0; }
+.cvl-share a { color: var(--green); text-decoration: none; }
+.cvl-share a:hover { color: var(--green-hover); text-decoration: underline; }
+.cvl-share .muted { color: var(--muted); }
+
+/* ---------- live funnel column ---------- */
+.cvl-share .sharecol { max-width: 42rem; margin: 0 auto; }
+.cvl-share .sharecol .brand { margin-bottom: 30px; }
+.cvl-share .intro { margin-top: 8px; }
+.cvl-share .caveat { margin-top: 6px; font-size: 14px; }
+.cvl-share .sharecol .card {
+  margin-top: 24px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: var(--shadow); padding: 24px;
+}
+.cvl-share .foot { margin-top: 32px; }
+
+/* The leak ring is amber's large-graphic-fill role (#f59e0b — BRAND.md
+   §Color); the draft scope's --amber is a text value and would repaint the
+   ring wrongly. Same re-pin dashboard-draft.css carries, and it holds on both
+   themes — the binding draft defines no dark fill value, and #f59e0b reads
+   on dark paper. */
+.cvl-share .funnel-bar-leak { --amber: #f59e0b; }
+
+/* ---------- dead / revoked link state ---------- */
+.cvl-share .deadcard {
+  max-width: 26rem; margin: 14vh auto 0; text-align: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow); padding: 32px 28px;
+}
+.cvl-share .deadcard .brand { margin-bottom: 18px; }
+.cvl-share .deadcard .deadline { font-size: 18px; font-weight: 500; }
+.cvl-share .deadcard .muted { margin-top: 8px; font-size: 14px; }

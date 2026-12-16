@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-16.2597",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Four retiring tools keep answering 14 more days, as they do now (the three deprecated ones say deprecated: true, with Deprecation and Sunset headers; cvl_seo_write_fix still answers not_offered). cvl_seo_write_fix leaves tools/list on 2026-12-01 (was 2026-11-17). cvl_board_list, cvl_recommendations and cvl_seo_issue_on_purpose leave it on 2026-12-02 (was 2026-11-18). Their successors are unchanged: cvl_todos_list for the board and recommendations, cvl_seo_issue_not_a_problem for issue_on_purpose."
+  ],
+  "note": "CVL-388 (#2597), owner Q-388-sunset option B. Dates only: no tool, route or answer shape changed, so the fingerprint is unchanged."
+}

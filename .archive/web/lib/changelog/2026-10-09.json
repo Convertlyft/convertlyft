@@ -1,0 +1,15 @@
+{
+  "version": "2026-10-09",
+  "fingerprint": "84cfc21885eee1c6",
+  "changes": [
+    "Errors are application/problem+json (RFC 9457): type, title, status and detail, and code and error are kept. The OAuth endpoints keep RFC 6749 application/json.",
+    "A tool refusal caused by the input (bad_request, invalid_arguments, window_invalid, …) is now a 400; it was a 409. GET /api/tools/<name> checks its arguments against the tool’s inputSchema, like the MCP door.",
+    "A date alone (2026-08-01) is accepted wherever from/to are taken, as the whole UTC day. It was a 400.",
+    "A 401 from GET or POST /api/tools/<name>, POST /api/crawl, GET /api/crawl/<id>, POST /api/ask and POST /api/memory now carries WWW-Authenticate.",
+    "Every charged response carries RateLimit and RateLimit-Policy (draft-ietf-httpapi-ratelimit-headers) and X-RateLimit-Requests-Limit/-Remaining/-Reset, on the MCP door too.",
+    "The capabilities manifest, llms.txt and llms-full.txt carry an ETag and answer 304 to a matching If-None-Match. /openapi.json is new, generated from the tool registry.",
+    "POST /api/crawl takes an Idempotency-Key: the same key and body within 24 hours answer the first 202 again; a different body with the same key is a 422.",
+    "POST /api/tools/<name> runs only the seo:write writes it publishes; cvl_crawl_start and cvl_error_fix_shipped are refused there (405) — use POST /api/crawl and the MCP door."
+  ],
+  "note": "Agent Surface S12 (D25 / P9, D32). S12 did not move the route table; the fingerprint had already moved on master after 2026-10-06 (363 is not in the CI include list, so nothing said so) and is recorded as it stands."
+}

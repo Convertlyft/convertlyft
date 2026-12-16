@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-07.1042",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "PATCH /api/board (deprecated, sunset 2026-11-18): moving an error or a finding answers 409 {error: \"moved\", use: \"cvl_todo_mark\"} with Deprecation, Sunset and a successor Link, and writes nothing. Before, it failed on a board row with no title. Moving your own row (source \"you\") is unchanged."
+  ],
+  "note": "CVL-388 (quarantine 58). Assigned 2026-11-02, then master's top passed it (2026-11-05.994), so it takes the next version by the append-only rule (#1032): date + .<PR number>. No GET route moved, so the fingerprint is unchanged."
+}

@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-08.1035",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "GET /api/funnel-report/drilldown answers its list under top_sources again (group_by=referring_path: top_referring_pages), as it did before 2026-08-23. The key it used since then (source, or referring_page) stays beside it, with the same list, for callers that read it."
+  ],
+  "note": "CVL-388 Funnels quarantine (#1035). Versioned above every served pin (2026-11-07.1042 served). No route moved."
+}

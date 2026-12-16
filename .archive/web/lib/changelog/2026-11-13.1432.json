@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1432",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_drafts is new (read, reports:read; REST GET /api/tools/cvl_seo_drafts): the page drafts this site has, as the SEO room's Drafts list shows them — newest first, rows {id, title, page, source, status, updatedAt}, badge (how many are still draft) and next_cursor. status (draft | ready | published) filters the list; id opens one draft in full under draft {id, title, meta, h1, outline, page, source, why, status, updatedAt, body, faq, gate, publishedUrl, publishedAt}. An id this site does not hold is refused with code not_found."
+  ],
+  "note": "CVL-446 O1 (#1432). No PAT route moved, so the fingerprint is unchanged."
+}

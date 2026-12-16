@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-13.1503",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_audit: each run block (run, site_run, last_done_run, previous_run, full_run, past_runs) gains scan_stats (new) on runs that have it: took_seconds and pages as the crawler measured the scan, and failure_reason, the crawler's word for why it stopped (for example \"timed-out\", \"site-unreachable\", \"robots-blocked\"). Absent on runs without them.",
+    "cvl_crawl_status and GET /api/crawl/{id}: gain failure_reason (new), the crawler's word for why the crawl stopped, null when it finished normally or did not say."
+  ],
+  "note": "CVL-444 S6 (#1503). No PAT route moved, so the fingerprint is unchanged."
+}

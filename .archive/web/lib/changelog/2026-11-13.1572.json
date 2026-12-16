@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1572",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_audit: while seo_trust_line is on, each listed problem whose type the crawl's build verdict has measured on real pages carries how_sure, the issue card's own \"how sure\" line, and when any listed problem lacks it the answer carries one not_measured line that applies to all of them. A crawl stored while the flag was off, or without a build verdict, adds neither."
+  ],
+  "note": "CVL-461 S25 (#1572). No PAT route moved, so the fingerprint is unchanged."
+}

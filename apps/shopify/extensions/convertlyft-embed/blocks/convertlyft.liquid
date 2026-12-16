@@ -1,0 +1,21 @@
+{%- comment -%}
+  Convertlyft's storefront tag (Shopify epic T3). The workspace's public key is
+  written to the app installation's metafield convertlyft.public_key at
+  install. Rendered as the same line the install guide gives every site
+  (apps/connect-server/lib/snippet.ts, keyedTrackerSrc), so the tag's per-site
+  config arrives in one request. defer: it never blocks the page from painting.
+  data-cvl-consent="shopify" (owner ruling D3): the tag waits for Shopify's
+  consent decision before it records anything (packages/tracker/src/boot-core.ts).
+{%- endcomment -%}
+{%- assign cvl_key = app.metafields.convertlyft.public_key.value -%}
+{%- if cvl_key != blank -%}
+  <script src="https://convertlyft.example/k/{{ cvl_key | url_encode }}/tracker.js" data-workspace-key="{{ cvl_key | escape }}" data-autocapture-ecommerce="true" data-cvl-consent="shopify" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Convertlyft",
+  "target": "head",
+  "settings": []
+}
+{% endschema %}

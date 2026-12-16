@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-06.1078",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Every tool answer on every door (MCP, REST /api/tools, the catalogue) returns its timestamps as ISO-8601 UTC strings. Under the pricing switch they had been sent as {} (cvl_todos_list's first_seen_at, last_seen_at, last_checked_at and status_changed_at among them); the field names and their documented type are unchanged."
+  ],
+  "note": "CVL-388 QA-110 (#1078). No route moved, so the fingerprint is unchanged."
+}

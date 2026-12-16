@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-11.1258",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todos_list / cvl_todo_detail: contract.comparison.basis can be source, with label naming the baseline (“the other pages Paid ads visits land on”): the page is compared with its own source’s other landing pages, and at_stake is the shortfall at that rate.",
+    "Six new weekly findings reach the to-dos: cro.source-landing, acq.campaign-nothing, cro.product-short, health.slow-money-page, acq.ai-tools and acq.ad-wrong-page; each fix names the change.",
+    "A stuck-element to-do (friction.dead-block) says click or swipe: dead swipes on phones count there."
+  ],
+  "note": "CVL-388 S14 (#1258). No route moved, so the fingerprint is unchanged."
+}

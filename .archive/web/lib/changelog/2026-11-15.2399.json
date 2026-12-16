@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-15.2399",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_serp: each organic row's url is filled from its breadcrumb when that names the whole path (url_from \"breadcrumb\"), else null. The answer carries serp_id and serp_status (pending, done or failed) with serp_note; the same call with serp_id reads the queued task free and, once done, stores the real addresses. A serp_id is accepted only for this workspace's own stored answer to the same search. Additive: no key was removed or renamed.",
+    "cvl_seo_long_tail (new, research, scope seo:write, REST POST /api/tools/cvl_seo_long_tail): 1 to 10 seeds grown through suggestions and related searches (depth 3) plus stored \"People also ask\" questions; merged, filtered (min_words default 4, max_difficulty, min_volume) and ranked by volume / (difficulty + 1), each row with its seeds, pulls and this_site. Stored; evidence modelled."
+  ],
+  "note": "CVL-853 (#2399), versioned above master's newest so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

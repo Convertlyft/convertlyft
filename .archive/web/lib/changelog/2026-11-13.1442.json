@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1442",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_keyword: relatedPreview and questionsPreview never carry a row whose keyword is blank. Field names and types are unchanged."
+  ],
+  "note": "CVL-446 #26 (#1442). No PAT route moved, so the fingerprint is unchanged."
+}

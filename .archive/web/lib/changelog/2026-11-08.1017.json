@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-08.1017",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "No link opens without signing in: /s/<token> and /api/seo-report/<token> answer 410 to every token, and cvl_ask share_token is always null."
+  ],
+  "note": "CVL-388 S28-a (#1017), its own entry (append-only). No route moved."
+}

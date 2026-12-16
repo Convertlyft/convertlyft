@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free SEO Checker and Audit Tool: 25-Page Crawl, No Signup</title>
+<meta name="description" content="Free SEO audit and SEO checker: a real crawl of up to 25 of your pages, a score out of 100, the issues to fix first and a link to your result. No account.">
+<link rel="canonical" href="https://convertlyft.example/seo-audit">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free SEO Audit: Watch a Real Crawl of Your Site, No Signup">
+<meta property="og:description" content="Watch a real crawler open up to 25 of your pages: a score out of 100, the issues to fix first, what the scan could not check, and a link to your result.">
+<meta property="og:site_name" content="Convertlyft">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://convertlyft.example/assets/og/seo-audit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Convertlyft — Free SEO checker and audit tool">
+<meta property="og:url" content="https://convertlyft.example/seo-audit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free SEO Audit: Watch a Real Crawl of Your Site, No Signup">
+<meta name="twitter:description" content="Watch a real crawler open up to 25 of your pages: a score out of 100, the issues to fix first, what the scan could not check, and a link to your result.">
+<meta name="twitter:image" content="https://convertlyft.example/assets/og/seo-audit.png">
+<meta name="twitter:image:alt" content="Convertlyft — Free SEO checker and audit tool">
+<link rel="preload" href="/fonts/SchibstedGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lean-site.css">
+<link rel="stylesheet" href="/lean-components.css">
+<link rel="stylesheet" href="/lean-scan-run.css">
+<link rel="stylesheet" href="/global.css">
+<link rel="stylesheet" href="/hand.css">
+<link rel="stylesheet" href="/pages.css">
+<!-- CVL-614: a result link paints in its result layout from the first frame (the CSS under "a result link" below). -->
+<script>if (/[?&]scan=[A-Za-z0-9-]{8,80}(?:&|$)/.test(location.search)) document.documentElement.classList.add('scan-link', 'scan-pending');</script>
+<!-- S39: Chrome’s WebMCP origin trial for this page’s tool form (built at deploy; carries the token on production only). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Free SEO audit",
+      "url": "https://convertlyft.example/seo-audit",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://convertlyft.example/#org",
+        "name": "Convertlyft",
+        "url": "https://convertlyft.example/",
+        "sameAs": ["https://wordpress.org/plugins/convertlyft/", "https://apps.shopify.com/convertlyft", "https://github.com/Convertlyft", "https://www.instagram.com/convertlyft/", "https://www.npmjs.com/package/convertlyft", "https://glama.ai/mcp/connectors/com.convertlyft/convertlyft", "https://www.crunchbase.com/organization/convertlyft", "https://www.producthunt.com/products/convertlyft", "https://www.saashub.com/convertlyft", "https://sourceforge.net/software/product/Convertlyft/", "https://www.reddit.com/user/Convertlyft/", "https://www.linkedin.com/company/convertlyft/", "https://www.g2.com/sellers/convertlyft"]
+      },
+      "description": "A real crawl of up to 25 pages of one website that reads robots.txt and the sitemap, audits each page it opens, and says what it could not check.",
+      "isPartOf": {
+        "@id": "https://convertlyft.example/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://convertlyft.example/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free SEO audit",
+          "item": "https://convertlyft.example/seo-audit"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the SEO checker free, and do I need an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is free and needs no account. Type your address and the crawl starts; the result comes with a link you can keep."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it check my whole site or one page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 25 pages: your homepage, audited in full, and more pages from your sitemap, each opened for its status, redirects and to-dos. An account crawls much more of your site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the free scan run JavaScript?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A page that only takes shape once scripts run is marked as such instead of being called thin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it check broken links?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Link checking is off on the free scan, and the result says so rather than reporting a clean pass."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the crawler obey robots.txt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It obeys your robots.txt and identifies itself in your logs as ConvertlyftBot, except the requests sent under each AI agent’s name to see how your server answers it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I scan the same site again?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Within 24 hours you get the same result back rather than a second crawl."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does running an SEO checker affect my rankings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The scan only reads your pages, as a search engine’s crawler does. It changes nothing on your site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will fixing these issues improve my rankings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nobody can honestly promise that. Fixing what the scan finds removes things that stop a search engine from fetching and reading your pages. Where you rank after that depends on your content, the searches you want and who else competes for them."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/webmcp-trial.js"></script>
+<script src="/site-webmcp.js" defer></script>
+<script src="/signed-in.js" defer></script>
+<script src="/nav-menu.js" defer></script>
+</head>
+<body data-page="/seo-audit" data-segment="free-tools">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewbox="0 0 16 16"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="chev" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="menu" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></symbol><symbol id="mark" viewbox="0 0 24 24"><path d="M17.75 16.82 A7.5 7.5 0 1 1 17.75 7.18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M19.34 3.29 L21.64 3.29 L21.64 5.59" fill="none" stroke="#0B7A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="logo-wp" viewbox="0 0 24 24"><path fill="currentColor" d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"></path></symbol><symbol id="logo-shopify" viewbox="0 0 24 24"><path fill="currentColor" d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"></path></symbol></svg><a class="skip" href="#main">Skip to main content</a><header class="nav">
+<a class="wordmark" href="/"><svg class="markicon" aria-hidden="true"><use href="#mark"></use></svg>convertlyft</a>
+<details class="nav-toggle"><summary aria-label="Menu"><svg class="i24" aria-hidden="true"><use href="#menu"></use></svg></summary></details>
+<nav class="nav-links" aria-label="Main">
+<details class="drop" name="site-nav"><summary>Product <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/product">Product overview</a><a href="/how-it-works">How it works</a><a href="/session-replay">Visit recordings</a><a href="/heatmaps">Heatmaps</a><a href="/funnel-analysis">Funnel analysis</a><a href="/error-tracking">Error tracking</a><a href="/page-speed">Page speed</a><a href="/pricing#seo-reports">SEO reports</a><a href="/rank-tracking">Rank tracking</a><a href="/search-console">Search Console</a><a href="/seo-content-brief">SEO content briefs</a>
+</div></details>
+<a href="/seo-audit" class="cur" aria-current="page">Free SEO audit</a>
+<details class="drop" name="site-nav"><summary>Free tools <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/agent-readiness">AI agent readiness check</a><a href="/webmcp">WebMCP checker</a><a href="/free-tools">All free SEO tools</a>
+</div></details>
+<a href="/plugins">Plugins</a>
+<a href="/developers">Developers</a>
+<details class="drop" name="site-nav"><summary>Resources <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/blog">Blog</a><a href="/conversion-rate-optimization-tools">CRO tools</a><a href="/what-is-an-seo-audit">What is an SEO audit?</a><a href="/web-analytics-platforms">Web analytics platforms</a><a href="/product-analytics-tools">Product analytics tools</a><a href="/free-website-analytics">Free website analytics</a><a href="/ga4-terms">GA4 terms</a><a href="/research/platform-seo-benchmark">Platform SEO benchmark</a>
+</div></details>
+<a href="/pricing">Pricing</a>
+<a href="/try">Demo</a>
+<form class="signin" action="/app" method="get"><button type="submit">Sign in</button></form>
+<a class="btn brand small" href="/start">Start free</a>
+</nav>
+</header>
+<div class="scanmark" id="scanMark" aria-hidden="true">Free scan by Convertlyft</div>
+
+<!-- ============ HEADER ============ -->
+
+<main id="main"><section class="tool audit-hero">
+<div class="wrap tool-grid">
+<div class="tool-ask">
+<h1>Free SEO checker and audit tool</h1>
+<p class="lede">A free SEO checker: a score out of 100, the issues to fix first and a link to your result, for up to 25 of your pages. No account.</p>
+<div class="audit-col">
+<label for="scanUrl" class="field-label">Your website address (no https:// needed)</label>
+<form class="inputrow" id="scanForm" toolname="run_free_seo_audit" tooltitle="Run a free SEO audit" tooldescription="Runs a free SEO audit of one website: a real crawl of up to 25 pages that reads robots.txt and the sitemap and audits each page it opens. Returns a link where the result appears when the scan finishes. The person presses the button to start it.">
+<span class="field-wrap"><input inputmode="url" autocapitalize="none" aria-label="Your website address" class="field" type="text" id="scanUrl" name="url" placeholder="yoursite.com" autocomplete="url" required toolparamdescription="The website address to audit, for example example.com"><button type="button" class="field-clear" id="scanClear" aria-label="Clear the address">×</button></span>
+<button type="submit" class="btn brand" id="scanBtn">Audit my site</button>
+</form>
+<p class="risk">Free · no account · we obey your robots.txt</p>
+</div>
+<p class="tool-meta"><span class="chip">Free SEO checker · no account</span> <span class="stat-line"><b data-stat="audits"></b> SEO audits run.</span></p>
+</div>
+<section class="audit-example" aria-labelledby="exH">
+<p class="klabel" id="exH">Example result · a fictional shop, not your site</p>
+<div class="audit-ex">
+<p class="audit-ex-score"><b>72</b> out of 100 <span>for the 25 pages we reached</span></p>
+<i class="score-bar" style="--v:.72" aria-hidden="true"></i>
+<p class="klabel">Fix these first</p>
+<ol class="ex-issues">
+<li data-issue="missing-meta-description" style="--v:.36">Missing meta description · on 9 of 25 pages</li>
+<li data-issue="missing-alt-attribute" style="--v:.2">Images missing alt attribute · on 5 of 25 pages</li>
+<li data-issue="missing-h1" style="--v:.08">Missing H1 heading · on 2 of 25 pages</li>
+</ol>
+<p class="risk">Your own result names the issues to fix first, with example pages and how to fix them, at a link you can keep.</p>
+</div>
+</section>
+</div>
+</section>
+<section class="block seo-run hidden" id="run" style="padding-top:12px">
+<div class="glance" id="glance">
+<!-- CVL-604 PR 5: the run at a glance, five steps from the stream's frames (seo-audit-steps.js). In the page from the
+           start, so the steps hold their height from the first frame. -->
+<ol class="stepper" id="stepper" aria-label="The scan, step by step">
+<li class="step waiting"><span class="sg" aria-hidden="true">○</span><span class="sr"></span><span class="sn" aria-hidden="true">Started</span><span class="sc" aria-hidden="true"></span></li>
+<li class="step waiting"><span class="sg" aria-hidden="true">○</span><span class="sr"></span><span class="sn" aria-hidden="true">Reading pages</span><span class="sc" aria-hidden="true"></span></li>
+<li class="step waiting"><span class="sg" aria-hidden="true">○</span><span class="sr"></span><span class="sn" aria-hidden="true">Checking</span><span class="sc" aria-hidden="true"></span></li>
+<li class="step waiting"><span class="sg" aria-hidden="true">○</span><span class="sr"></span><span class="sn" aria-hidden="true">AI agents</span><span class="sc" aria-hidden="true"></span></li>
+<li class="step waiting"><span class="sg" aria-hidden="true">○</span><span class="sr"></span><span class="sn" aria-hidden="true">Done</span><span class="sc" aria-hidden="true"></span></li>
+</ol>
+<!-- CVL-604 PR 5: keep this link, right under the steps and above the fold, so a finished scan still shows it
+           (review B1). Its place is held from the first frame (unseen until the link is known: seo-audit.js
+           showLeave), so nothing under it moves. -->
+<div class="keeplink vhidden" id="keepLink">
+<p class="body"><b id="leaveHead">You can close this tab: your result stays at this link.</b></p>
+<div class="inputrow">
+<input class="field" type="text" id="resultLink" readonly aria-label="Link to this scan's result">
+<button type="button" class="btn ghost" id="copyLink">Copy link</button>
+</div>
+</div>
+</div>
+<!-- CVL-512: once the scan has finished, the card folds into its summary line (seo-audit.js collapseRun). -->
+<details class="rundone" id="runDone" open><summary id="runDoneLine"></summary>
+<div class="run stagecard" id="stageCard">
+<!-- CVL-604: how far the scan is, in one line, the whole time it runs (seo-audit.js progressLine). -->
+<p class="progressline hidden" id="progressLine"></p>
+<div class="run-head">
+<b id="mTarget">–</b>
+<span><span class="k" id="mElapsedKey">elapsed</span> <span class="v" id="mElapsed">–</span></span>
+<span id="mLastWrap"><span class="k">last activity</span> <span class="v" id="mLast">–</span></span>
+<span class="state"><span class="dot live" id="mDot"></span><span class="v" id="mState">starting</span></span>
+<button type="button" class="linkbtn hidden" id="stopScan">Stop</button>
+<button type="button" class="linkbtn hidden" id="startOver">Start over</button>
+</div>
+<!-- CVL-604 PR 5: the stages with their times, folded under "Details" on a phone (seo-audit.js). -->
+<details class="stagedetails" id="stageDetails" open><summary>Details</summary>
+<ol class="steps" id="steps" aria-label="What the scan is doing"></ol>
+</details>
+<p class="typical hidden" id="typical"></p>
+</div>
+</details>
+<p class="stall" id="stall" role="status"></p>
+<!-- CVL-604: the run's notes (cached result, the 45 s note) and a restart, right under the card, where the stall line
+         is: on a phone the bottom of the section was a screen and more away. -->
+<p class="risk" id="runNote" role="status"></p>
+<p class="stall" id="restartNote" role="status"></p>
+<div class="leave hidden" id="leave">
+<!-- S33 (owner criterion 4): the one email, sent when the scan finishes. -->
+<form class="inputrow emailrow" id="emailForm" novalidate>
+<label for="scanEmail" class="field-label emaillabel">Have the result emailed to you when it is ready</label>
+<input inputmode="email" autocapitalize="none" class="field" type="email" id="scanEmail" name="email" placeholder="you@yoursite.com" autocomplete="email" required>
+<button type="submit" class="btn ghost" id="emailBtn">Email me</button>
+</form>
+<p class="risk" id="emailNote" role="status"></p>
+<p class="risk hidden" id="notifyRow"><button type="button" class="linkbtn" id="notifyBtn">Tell me in this browser when it is done</button> <span id="notifyNote"></span></p>
+<!-- CVL-388 S34: something to do while it runs. -->
+<!-- CVL-566 (R6): the free account while it runs; its doors carry the scan (seo-audit-offers.js). -->
+<div class="waitoffer hidden" id="waitOffer">
+<p class="body"><b id="waitHead"></b></p>
+<p class="body" id="waitBody" style="margin:4px 0 10px"></p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><form method="post" action="/api/auth/google/start" style="display:contents"><button type="submit" class="btn brand" id="waitGoogle"><svg class="pico" viewbox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"></path><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"></path><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"></path><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"></path></svg>Continue with Google</button></form><form method="post" action="/api/auth/github/start" style="display:contents"><button type="submit" class="btn ghost" id="waitGithub"><svg class="pico" viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.27a11 11 0 00-3.48 21.46c.55.09.73-.28.73-.55v-1.84c-3.03.64-3.67-1.46-3.67-1.46-.55-1.29-1.28-1.65-1.28-1.65-.92-.65.1-.65.1-.65 1.1 0 1.73 1.1 1.73 1.1.92 1.65 2.57 1.2 3.21.92a2 2 0 01.64-1.47c-2.47-.27-5.04-1.19-5.04-5.5 0-1.1.46-2.1 1.2-2.84a3.76 3.76 0 010-2.93s.91-.28 3.11 1.1c1.8-.49 3.7-.49 5.5 0 2.1-1.38 3.02-1.1 3.02-1.1a3.76 3.76 0 010 2.93c.83.74 1.2 1.74 1.2 2.94 0 4.21-2.57 5.13-5.04 5.4.45.37.82.92.82 2.02v3.03c0 .27.1.64.73.55A11 11 0 0012 1.27"></path></svg>Continue with GitHub</button></form></div>
+</div>
+<p class="body" id="tryWhile">While it runs: <a class="tlink" href="/try" target="_blank" rel="noopener">try the dashboard on sample data</a> (opens in a new tab, so this scan keeps going).</p>
+</div>
+<p class="sr-only" aria-live="polite" id="announce"></p>
+</section>
+<section class="block hidden" id="result" style="padding-top:0">
+<!-- CVL-602 slices 2–3: the report's own sections, each with its count (seo-audit-result.js renderNav); left on a wide
+     screen, sticky tabs on a phone (lean-scan-run.css .reportnav). -->
+<nav class="reportnav hidden" id="reportNav" aria-label="This report"><ol id="reportNavList"></ol></nav>
+<div class="card">
+<h2 id="resultHead">What we found</h2>
+<p class="body" id="resultNote"></p>
+<!-- CVL-602 R2: a finished scan's report, filled in by the server (staging/api/scan/page.mjs injectReport). -->
+<div id="scanReport" hidden></div>
+<!-- The score of the pages this scan reached, as the crawler priced it.
+           Hidden when the crawler sends none: never a number it did not send. -->
+<div class="scoreblock hidden" id="scoreBlock">
+<p class="klabel" id="scoreLabel"></p>
+<p class="scoreline" id="scoreOverall"></p>
+<p class="body hidden" id="scoreMeasured"></p>
+<p class="risk hidden" id="scoreBands"></p>
+<p class="body hidden" id="scoreFixed"></p>
+<ul class="pillars" id="pillars" role="list"></ul>
+<p class="body hidden" id="scoreGap" style="margin-top:8px"></p>
+</div>
+<div class="sev" id="sev"></div>
+<h3 class="hidden" id="fixHead" style="margin-top:18px">Fix these first</h3>
+<div id="issues" style="margin-top:14px"></div>
+<!-- CVL-607: the to-dos taken away (seo-audit-download.js). -->
+<p class="body hidden" id="fixExport"><button type="button" class="linkbtn" id="exportCsv"></button> · <button type="button" class="linkbtn" id="exportJson"></button></p>
+<p class="body" id="fixMore"></p>
+</div>
+<!-- THE WALL. After "Fix these first", never in front of the findings (CVL-566 PR 2, owner Q4: moved up from
+         after "Not measured"); every number in it is the run's own or the plans' (seo-audit-gate.js). -->
+<div class="gatecard" id="gate" style="margin-top:16px">
+<h3 id="gateHead">See the rest, free</h3>
+<p class="body hidden" id="gateSub" style="margin-top:4px"></p>
+<p class="body" id="gateBody" style="margin-top:4px"></p>
+<table class="gatetable" id="gateTable">
+<thead><tr><td></td><th scope="col">This free scan</th><th scope="col">Free account</th></tr></thead>
+<tbody id="gateRows"></tbody>
+</table>
+<ul class="gatelist hidden" id="gateList"></ul>
+<!-- CVL-787 VS2: one door. /start offers Google or GitHub, or email, and keeps the scan (?scan=, seo-audit.js doors()). -->
+<p><a class="btn brand" href="/start" id="gateCta" data-method="start">Start free</a></p>
+<p class="stat-line" style="margin-top:8px"><b data-stat="websites"></b> websites tracked or audited.</p>
+<p class="body hidden" id="gateNotChecked" style="margin-top:8px"><a class="tlink" href="#notMeasured"></a></p>
+<p class="risk">Start free. No card needed. Sign up from here and your first crawl of the site, up to 5,000 pages (covers most websites), starts then.</p>
+</div>
+<div class="card hidden" id="resultMore" style="margin-top:16px">
+<div class="teaser hidden" id="agentTeaser">
+<h3>AI assistants</h3>
+<p class="body" id="agentBody"></p>
+<!-- CVL-602 slice 4: the refused ones, each with why, from the crawler's stored rows for this scan. -->
+<p class="klabel hidden" id="agentRefusedHead">Refused:</p>
+<ul class="agentlist hidden" id="agentRefused" role="list"></ul>
+<p class="body"><a class="tlink" id="agentEach" href="/agent-readiness">Each one, and why</a></p>
+</div>
+<p class="risk" id="notMeasured"></p>
+</div>
+<!-- CVL-580 (owner Q28): the other view of the SAME scan, shown by scan-other-view.js once it is done. -->
+<div class="card hidden" id="scanOther" style="margin-top:16px">
+<h2 class="as-h3">The same scan, for AI agents</h2>
+<p class="body" style="margin-top:4px">This scan also read your pages for WebMCP tool forms. See what it found there, from the same crawl.</p>
+<p style="margin-top:12px"><a class="btn ghost" id="scanOtherLink" href="/webmcp">See the WebMCP result</a></p>
+</div>
+<!-- CVL-787 VS2: from the result to the agent readiness check. -->
+<p class="body"><a class="tlink" href="/agent-readiness">Check what AI agents can read on your site →</a></p>
+<!-- CVL-787 G14 (owner, 4 Nov grill: "Add on /seo-audit"): from the result to the sample site review. -->
+<p class="body"><a class="tlink" href="/site-review-sample">See a full site review, page by page →</a></p>
+<!-- CVL-906 (owner, 13 Nov): the Chrome extension, in its store listing's words. -->
+<p class="body"><a class="tlink" href="/plugins#chrome">Get the Chrome extension: free checks of the page you’re on →</a></p>
+</section>
+<section class="block seo-run hidden" id="log" style="padding-top:12px">
+<div class="card hidden" id="homeCard" aria-live="polite"></div>
+<div class="runbar">
+<span><span class="k">opened</span> <span class="v" id="mCrawled">0</span></span>
+<span id="mQueuedWrap"><span class="k">queued</span> <span class="v" id="mQueued">0</span></span>
+<span><span class="k">to-dos</span> <span class="v" id="mFindings">0</span></span>
+</div>
+<p class="risk hidden" id="soFar"></p>
+<!-- Focusable, so a keyboard can scroll the log (axe scrollable-region-focusable). -->
+<div class="rows" id="rows" tabindex="0" role="region" aria-label="Pages the scan opened"></div>
+</section>
+<section class="block hidden" id="problem" style="padding-top:12px">
+<div class="card">
+<p class="body"><b id="problemHead"></b></p>
+<p class="body" id="problemBody"></p>
+<p class="body" style="margin-top:10px"><a class="tlink" href="#crawl">See what the crawl looks at →</a></p>
+</div>
+</section>
+<section class="how-band band-paper" id="how">
+<div class="wrap">
+<h2>How this free SEO checker works</h2>
+<ol class="line-steps four">
+<li><p>Type your website address and press Audit my site. No account and no email are needed to start.</p></li>
+<li><p>Watch the crawler open your pages as it goes. You can close the tab: your result will be at its link.</p></li>
+<li><p>Read your score out of 100 with its four parts, and the issues to fix first, each with example pages.</p></li>
+<li><p>Keep the link, or share it with whoever fixes your site.</p></li>
+</ol>
+</div>
+</section>
+<div class="wrap read-grid">
+<nav class="rail" aria-label="On this page">
+<p>On this page</p>
+<a href="#crawl">What the crawl looks at</a>
+<a href="#parts">The four parts of the score</a>
+<a href="#not-checked">What this scan does not check</a>
+<a href="#read">How to read your result</a>
+<a href="#why">Why use an SEO checker</a>
+<a href="#questions">Questions about the free SEO checker</a>
+</nav>
+<div class="read seo-explain">
+<h2 id="crawl">What the crawl looks at</h2>
+<p>The same engine that runs inside Convertlyft, pointed at your address, run by <a href="/bot">ConvertlyftBot, the crawler that runs this audit</a>:</p>
+<ol>
+<li>Your homepage, audited in full: titles, descriptions, headings, canonicals, structured data, and the accessibility checks that need no browser.</li>
+<li>Your <code>robots.txt</code> and sitemap, read and counted, so you can see how much of your site is declared.</li>
+<li>Up to 24 more pages from your sitemap (25 in all), actually opened: status, redirects, and the to-dos on each.</li>
+</ol>
+<p>To see how common each problem is on sites like yours, read the <a href="/research/platform-seo-benchmark">Website Builder SEO Benchmark</a>: the same crawler, run on sites built with each major website builder.</p>
+<p>You get a score out of 100 with its four parts, the issues to fix first with example pages, and a link to the result you can share. See <a href="/seo-audit-report-sample">a sample report of our own site</a>. Scan the same site again within 24 hours and you get that result back rather than a second crawl.</p>
+<p>The same scan also reads what AI agents can reach. We identify ourselves in your logs, except the requests sent under each AI agent’s name to see how your server answers it. For the whole picture, run the <a href="/agent-readiness">free agent readiness check: what AI agents can read on your site</a>, or the <a href="/webmcp">WebMCP checker: test the tool forms your pages declare</a>. All three are on <a href="/free-tools">our free SEO tools page</a>. To plan a page for one search, see <a href="/seo-content-brief">what goes in an SEO content brief</a>.</p>
+<h2 id="parts">The four parts of the score, and what each checks</h2>
+<p>The score has four parts, each one question. The result shows each part beside the score.</p>
+<h3 id="reach">Reach: can a crawler fetch your pages?</h3>
+<p>Your <code>robots.txt</code> and sitemap, and the status and redirects of each page the scan opens.</p>
+<h3 id="index">Index: will each page be indexed as the page you intended?</h3>
+<p>Canonicals: the address each page names as its own.</p>
+<h3 id="content">Content: does each page say what it is?</h3>
+<p>Titles, descriptions, headings and structured data.</p>
+<h3 id="experience">Experience: is the page fast, usable and safe?</h3>
+<p>On the free scan, the accessibility checks that need no browser.</p>
+<h3 id="ai-assistants">AI assistants: what can AI agents reach?</h3>
+<p>This part is listed on its own in the result. It is not counted in the score.</p>
+<h2 id="not-checked">What this scan does not check</h2>
+<ul>
+<li>Pages that only take shape once JavaScript runs: the free scan does not run scripts. A page like that is marked as such instead of being called thin.</li>
+<li>Broken links: link checking is off on the free scan. For the 404s Google has found, see <a class="tlink" href="/how-to-fix-404-errors-in-search-console">404 errors in Search Console</a>.</li>
+<li>Colour contrast and the accessibility checks that need a page loaded in a browser.</li>
+<li>Whether a page is in Google’s index: only Google can say. What each reason in its Page indexing report means: <a class="tlink" href="/search-console-statuses">every Page indexing status, one by one</a>.</li>
+</ul>
+<p>A check that could not look reports nothing rather than a clean pass, and the result lists each one by name.</p>
+<p><a class="tlink" href="/what-is-an-seo-audit">What an SEO audit checks →</a></p>
+<p><a class="tlink" href="/technical-seo-audit-checklist">Technical SEO audit checklist →</a></p>
+<h2 id="read">How to read your result</h2>
+<ul>
+<li>The score is one number out of 100, shown with its weakest part beside it. Our bands: 0–49 weak, 50–79 fair, 80–100 strong.</li>
+<li>Each of the four parts has its own number. A part the scan could not check reads “Not assessed” instead of a number.</li>
+<li>“Measured” says how many of the checks the scan ran.</li>
+<li>“Fix these first” lists the issues to fix first, each with example pages.</li>
+<li>If your sitemap lists more pages than the scan opened, the result says how many pages the score does not cover.</li>
+<li>It is our audit score, not a traffic or revenue forecast.</li>
+</ul>
+<h2 id="why">Why use an SEO checker</h2>
+<p>A search engine can only rank a page its crawler can fetch and read. An SEO checker shows you your pages the way that crawler sees them: which pages answer and which redirect, which have no title, description or heading, and what your robots.txt and sitemap tell it. It turns that into a short list of to-dos, so you know what to fix first instead of guessing.</p>
+<p>What a checker cannot tell you is where you rank, or why a ranking moved. That comes from Google itself: use <a href="/search-console">Google Search Console</a>, or <a href="/rank-tracking">Rankings in a Convertlyft account</a>.</p>
+<h2 id="questions">Questions about the free SEO checker</h2>
+<h3>Is the SEO checker free, and do I need an account?</h3>
+<p>It is free and needs no account. Type your address and the crawl starts; the result comes with a link you can keep.</p>
+<h3>Does it check my whole site or one page?</h3>
+<p>Up to 25 pages: your homepage, audited in full, and more pages from your sitemap, each opened for its status, redirects and to-dos. An account crawls much more of your site.</p>
+<h3>Does the free scan run JavaScript?</h3>
+<p>No. A page that only takes shape once scripts run is marked as such instead of being called thin.</p>
+<h3>Does it check broken links?</h3>
+<p>No. Link checking is off on the free scan, and the result says so rather than reporting a clean pass.</p>
+<h3>Does the crawler obey robots.txt?</h3>
+<p>Yes. It obeys your robots.txt and identifies itself in your logs as <a href="/bot">ConvertlyftBot</a>, except the requests sent under each AI agent’s name to see how your server answers it.</p>
+<h3>What if I scan the same site again?</h3>
+<p>Within 24 hours you get the same result back rather than a second crawl.</p>
+<h3>Does running an SEO checker affect my rankings?</h3>
+<p>No. The scan only reads your pages, as a search engine’s crawler does. It changes nothing on your site.</p>
+<h3>Will fixing these issues improve my rankings?</h3>
+<p>Nobody can honestly promise that. Fixing what the scan finds removes things that stop a search engine from fetching and reading your pages. Where you rank after that depends on your content, the searches you want and who else competes for them.</p>
+</div>
+</div>
+<section class="close audit-close">
+<div class="wrap">
+<h2>A scan tells you what is wrong. Convertlyft watches it.</h2>
+<div class="close-three">
+<div><h3>Far more of your site</h3><p>The free scan opens up to 25 pages. An account crawls much more of your site, loads pages in a real browser where they need it, and keeps the to-dos in one place.</p></div>
+<div><h3>To-dos that stay current</h3><p>Re-crawl when you ship. What the crawl confirms fixed, what came back, and what changed since last time.</p></div>
+<div><h3>What to do: one change and the evidence</h3><p>Every to-do in the app comes with its numbers and a Show me that opens them.</p></div>
+</div>
+<div class="cta-row"><a class="btn brand" href="/start" id="closeCta">Start free</a></div>
+<p class="close-ai">Your AI can run this same scan with no account: add <code>https://mcp.convertlyft.example/mcp</code> to Claude, ChatGPT or Cursor. <a href="/developers">Connect Claude or ChatGPT to Convertlyft over MCP</a>.</p>
+<p><a class="tlink tlink-inv" href="/try">Open the demo →</a></p>
+</div>
+</section>
+<div class="stickybar hidden" id="stickyBar"><span id="stickyCount"></span><a class="btn brand small" href="#gate" id="stickyGo">Save this report, free</a></div>
+</main><footer class="foot wrap">
+<div class="foot-cols">
+<div><h2>Product</h2><a href="/product">Product</a><a href="/session-replay">Visit recordings</a><a href="/heatmaps">Heatmaps</a><a href="/funnel-analysis">Funnel analysis</a><a href="/error-tracking">Error tracking</a><a href="/page-speed">Page speed</a><a href="/rank-tracking">Rank tracking</a><a href="/search-console">Search Console</a><a href="/seo-content-brief">SEO content briefs</a><a href="/pricing#seo-reports">SEO reports</a><a href="/how-it-works">How it works</a><a href="/plugins">Plugins</a><a href="/pricing">Pricing</a><a href="/try">Demo</a><a href="/developers">Developers</a></div>
+<div><h2>Free tools</h2><a href="/seo-audit" class="cur" aria-current="page">Free SEO audit</a><a href="/agent-readiness">AI agent readiness check</a><a href="/webmcp">WebMCP checker</a><a href="/roas-calculator">ROAS calculator</a><a href="/free-tools">All free SEO tools</a></div>
+<div><h2>Compare</h2><a href="/hotjar-alternative">Hotjar alternative</a><a href="/google-analytics-alternative">Google Analytics alternative</a><a href="/microsoft-clarity-alternative">Microsoft Clarity alternative</a><a href="/mixpanel-alternative">Mixpanel alternative</a><a href="/posthog-alternative">PostHog alternative</a><a href="/mouseflow-alternative">Mouseflow alternative</a><a href="/amplitude-alternative">Amplitude alternative</a><a href="/hotjar-vs-microsoft-clarity">Hotjar vs Microsoft Clarity</a><a href="/cro-consultant-alternative">CRO consultant alternative</a></div>
+<div><h2>Resources</h2><a href="/blog">Blog</a><a href="/conversion-rate-optimization-tools">CRO tools</a><a href="/what-is-an-seo-audit">What is an SEO audit?</a><a href="/web-analytics-platforms">Web analytics platforms</a><a href="/product-analytics-tools">Product analytics tools</a><a href="/free-website-analytics">Free website analytics</a><a href="/ga4-terms">GA4 terms</a><a href="/research/platform-seo-benchmark">Platform SEO benchmark</a></div>
+<div><h2>Company and legal</h2><a href="/about">About</a><a href="/affiliates">Affiliates</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/subprocessors">Subprocessors</a><a href="/featured">Featured on</a><a href="mailto:support@convertlyft.example">support@convertlyft.example</a></div>
+</div>
+<p class="foot-ai">For AI tools: <a href="/llms.txt">llms.txt</a> · <a href="/bot">ConvertlyftBot</a> · <a href="https://www.google.com/preferences/source?q=convertlyft.example" target="_blank" rel="noopener">Add us on Google (preferred source)</a></p>
+<div class="foot-base"><a class="wordmark" href="/"><svg aria-hidden="true" class="markicon"><use href="#mark"></use></svg>convertlyft</a><span>© 2026 Convertlyft</span><span>Convertlyft LLC · Dubai, UAE</span><a href="/subprocessors">Hosted on Vercel (application servers in Germany); database on Supabase (Germany)</a></div>
+</footer>
+<!-- ============ FOOTER ============ -->
+
+
+<!-- The scan, on the wire: seo-audit.js (S33 moved it out of this page). -->
+<script src="/seo-audit-events.js" defer></script>
+<!-- S35: the wall test (docs/seo-s35-wall-experiment.md), before the wire that calls it. -->
+<script src="/seo-audit-wall.js" defer></script>
+<script src="/seo-audit-not-measured.js" defer></script>
+<!-- CVL-560: the wall when the scan stopped at its cap, before the result that builds it. -->
+<script src="/seo-audit-cap.js" defer></script>
+<!-- CVL-566 PR 2: the wall's heading, its pages-not-checked line and the scan-against-account table. -->
+<script src="/seo-audit-gate.js" defer></script>
+<!-- CVL-566: the score, big and banded, before the result that shows it. -->
+<script src="/seo-audit-score.js" defer></script>
+<!-- CVL-562: an issue line opens to what the scan measured, before the result that draws it. -->
+<script src="/seo-audit-issue.js" defer></script>
+<script src="/seo-audit-sections.js" defer></script>
+<script src="/seo-audit-result.js" defer></script>
+<!-- CVL-566: the wait-state offer and the phone bar, before the wire that calls them. -->
+<script src="/seo-audit-offers.js" defer></script>
+<script src="/seo-audit-email.js" defer></script>
+<script src="/seo-audit-steps.js" defer></script>
+<script src="/seo-audit-download.js" defer></script>
+<script src="/seo-audit.js" defer></script>
+<script src="/oauth-wait.js" defer></script>
+<!-- CVL-580 (owner Q28): the same scan's other view, once it is done. -->
+<script src="/scan-other-view.js" defer></script>
+</body>
+</html>

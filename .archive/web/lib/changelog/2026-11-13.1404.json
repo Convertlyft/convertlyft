@@ -1,0 +1,13 @@
+{
+  "version": "2026-11-13.1404",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "MCP and REST (/api/tools/<name>): the SEO reads that the improving-search-rankings skill is the playbook for (cvl_seo_flow, cvl_seo_audit, cvl_site_pages, cvl_seo_opportunities, cvl_seo_backlinks, cvl_seo_rank, cvl_seo_keywords, cvl_seo_keyword, cvl_seo_competitors, cvl_seo_ai, cvl_seo_brief, cvl_seo_agency_matrix) answer with a new field skill {name, read_with, why}: the skill to read first. Their next starts with cvl_skill_read for that skill, then the tool's own next steps. The server keeps no session, so it is offered on every answer.",
+    "cvl_seo_rank, cvl_seo_keywords, cvl_seo_competitors and cvl_seo_opportunities: next, the older name for next_cursor, may now hold the next-step hints (an array) on MCP and REST. Its type is string, null or array. Read next_cursor for paging; it is unchanged.",
+    "cvl_seo_rank, cvl_seo_keywords, cvl_seo_flow and cvl_seo_overview: a new field search_console_age {through, days_old, sentence}: the last day the Search Console data covers, whole UTC days since then, and a sentence saying both; null with no Search Console data.",
+    "cvl_seo_backlinks: with no snapshot stored, a new field snapshots_note says none was ever pulled (missing data, not a site with no links), and next names cvl_seo_backlink_profile for this site's domain with dry_run:true. With a snapshot, the answer is unchanged.",
+    "MCP tools/list: cvl_seo_flow, cvl_seo_audit, cvl_site_pages, cvl_seo_opportunities and cvl_seo_backlinks are in the default (core) list; cvl_call_read is no longer needed for them, and still works.",
+    "Sign-in for connected apps (OAuth): a fourth box, unticked by default, 'Also allow marking to-dos', grants board:write (cvl_todo_mark and cvl_todo_add, both previews unless dry_run:false). scopes_supported adds board:write. Asking for it in scope without ticking the box still grants reads only. No other scope changed."
+  ],
+  "note": "CVL-399 A (#1404): skills as gates, core SEO tools, playbook next, honest empty answers, board:write, Search Console age. No route moved, so the fingerprint is unchanged."
+}

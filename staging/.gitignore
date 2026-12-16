@@ -1,0 +1,13 @@
+.vercel
+.env*
+# ANCHORED. Unanchored, `public/` matches a directory of that name at ANY depth
+# — including `staging/api/public/`, where two COMMITTED route wrappers live
+# (`llms-full.mjs`, `capabilities.mjs`). `git check-ignore -v` named this line
+# as the reason they could not be added, which would have made the rewrite fix
+# for /llms-full.txt and the capabilities document fail exactly the way the
+# generated files did. The rule only ever meant the build output at
+# `staging/public/`, and `/public/` is that and only that.
+/public/
+# Same shape, same reason to anchor: this is the build output at
+# `staging/vendor/`, not any nested directory called vendor.
+/vendor/

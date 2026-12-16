@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-15.1591",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_rank: each row's rivals now holds up to 5 competitors (was 3): the tracked business competitors with pins first, then the highest-scored automatic picks — the same 5 columns the SEO room's Rankings shows. Rows add rivalUrls {domain: url}, the page that ranked at each rival position that has one (a rival with no position has no entry). Every other key is unchanged.",
+    "cvl_seo_competitors: allowance adds here, how many of the account's competitors in use are on this site ({limit, used, here}; used counts every site on the account, so used - here are on its other sites). Still null when the plan does not gate competitors. Rows are unchanged: a dismissed competitor is still listed, with state dismissed."
+  ],
+  "note": "CVL-482 Slice 3 (3.2 Rankings' 5 competitor columns, 3.3 Competitors as the tracked list). No PAT route moved and no top-level output key changed, so the fingerprint and the contract baseline are unchanged. Versioned .1591, dated after master's 2026-11-15.1589 (and #1617's .1590) so it sorts after them."
+}

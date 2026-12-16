@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.1630",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_public_agent_readiness: checked_at (when present, while the site-probe cache is on): when the site's agent probes were sent, UTC. A scan within 7 days of that, against the same robots.txt, reuses that check instead of probing again, and then carries the earlier scan's date. Absent when the crawler recorded none."
+  ],
+  "note": "CVL-461 S17 (#1584). No PAT route moved, so the fingerprint is unchanged; versioned one above master's newest (.1629)."
+}

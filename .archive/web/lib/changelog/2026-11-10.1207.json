@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-10.1207",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todo_detail, cvl_todos_list and GET /api/todos: check.worked (new, nullable) says whether a Confirmed fixed to-do's number moved the right way, read by the weekly run 28 days after the fix over the same window before and after: state worked, no_change (moved less than 20%), worse, too_few (too few visits on a side: \"too few visits to tell yet\") or cant_tell (the measure changed), with metric, direction, delta_pct, days, and before and after {value, denominator, from, to}. check.worked_from (new, nullable) is when it is first read. Both null for a to-do without a number (errors, live alerts, own to-dos). The one error to-do (errors:site) now carries its check record. Additive."
+  ],
+  "note": "CVL-388 S13b (#1207). Versioned above every served pin (2026-11-08.1035 served). No route moved."
+}

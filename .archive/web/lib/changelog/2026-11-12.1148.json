@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-12.1148",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todo_detail: todo.do now answers for a finding too: change is its own Do line (null when it has none, like a crawl problem), and do.check is the one sentence saying how we check it worked: the measurement the finding predicted (the metric, the bar it must pass, the size expected and the day the Monday check measures it), or how its run really looks again when it predicted no direction. todo.check stays the S13a record of that check (method, last run, what it found, next run, confirmed fixed, came back) with no sentence of its own; the sentence is never repeated in it. Every sentence now says where the to-do goes: under Fixed only after \"I fixed it\", otherwise it leaves the list."
+  ],
+  "note": "CVL-388 name-the-fix 2 (#1148). No route moved, so the fingerprint is unchanged."
+}

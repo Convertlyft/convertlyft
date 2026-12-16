@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.1589",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_brief (and GET /api/seo/brief): read_seconds and queued_seconds are new and append-only — how long the crawler took to read this build's ranking pages (its wait left out), and how long that read waited for a crawler slot first, as the crawler recorded them. Null until known, or when nothing was crawled."
+  ],
+  "note": "CVL-461 S16/S8 (#1589), dated after 2026-11-14.1593 so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Workbench terminal</title>
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="icon-192.png">
+  <script>try { const t = localStorage.getItem('wb-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* follows the device */ }</script>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body { background: #fff; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #14171f; color: #e8ebf2; } }
+    :root[data-theme="dark"] body { background: #14171f; color: #e8ebf2; }
+    #term { position: fixed; inset: 0; padding: 6px 0 0 8px; }
+    .term-msg { font: 14px/1.5 system-ui, sans-serif; margin: 24px; max-width: 60ch; }
+  </style>
+</head>
+<body>
+  <div id="term"></div>
+  <script type="module">
+    import { mountTerm, takeToken } from './term-view.js';
+    takeToken();
+    mountTerm(document.getElementById('term'), new URLSearchParams(location.search).get('mode') === 'claude' ? 'claude' : 'shell');
+  </script>
+</body>
+</html>

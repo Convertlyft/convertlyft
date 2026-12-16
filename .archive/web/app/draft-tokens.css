@@ -1,0 +1,68 @@
+/* Shared design-draft tokens + brand lockup, ported from the binding design
+   draft (docs/design/page-draft/styles.css).
+
+   The three scoped ports of the draft — .cvl-auth (auth + onboarding),
+   .cvl-app (dashboard) and .cvl-home (landing) — each carried their own copy
+   of this block, so changing the brand green was a three-file edit that would
+   drift. It lives here once and is imported from the ROOT layout, which puts
+   it ahead of every scope's own stylesheet: each file still overrides what it
+   genuinely needs to differ on, and nothing else has to be repeated.
+   .cvl-share (the public /f/[token] share page) joined the lists later — its
+   own rules live in app/f/share-draft.css.
+
+   DARK IS PRIMARY (owner decision 2026-08-12), and since 2026-08-14 it is the
+   ONLY palette: the secondary light values and their restore block are removed
+   rather than left unreachable. No prefers-color-scheme either — one theme
+   means the OS has nothing to switch. (Until 2026-08-12 this file said the
+   opposite — light canonical, dark deliberately not ported. That statement is
+   history.)
+
+   --green-ink is the ink drawn ON the green (buttons, the wizard's active
+   step number, the chat send icon in the draft): #06231a, never white, which
+   fails contrast on the green. */
+
+.cvl-auth,
+.cvl-app,
+.cvl-home,
+.cvl-share {
+  color-scheme: dark;
+  --paper: #0d1520;
+  --card: #16202c;
+  --ink: #e8edf2;
+  --muted: #97a3b0;
+  --line: #2a3644;
+  --green: #35b287;
+  --green-hover: #4cc79c;
+  --green-strong: #6bd3ad;
+  --green-ink: #06231a;
+  --tint: #12352a;
+  --amber: #e8a33d;
+  --amber-soft: #33270f;
+  --red: #f2837c;
+  --red-soft: #3a1512;
+  --chrome: #060b12;
+  --chrome-ink: #e8edf2;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -10px rgba(0, 0, 0, .5);
+  --r: 10px;
+}
+
+
+/* ---------- brand lockup ---------- */
+.cvl-auth .brand,
+.cvl-app .brand,
+.cvl-home .brand,
+.cvl-share .brand {
+  display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none;
+}
+.cvl-auth .brand:hover,
+.cvl-app .brand:hover,
+.cvl-home .brand:hover,
+.cvl-share .brand:hover { text-decoration: none; color: var(--ink); }
+.cvl-auth .brand svg,
+.cvl-app .brand svg,
+.cvl-home .brand svg,
+.cvl-share .brand svg { width: 27px; height: 27px; }
+.cvl-auth .brand .word,
+.cvl-app .brand .word,
+.cvl-home .brand .word,
+.cvl-share .brand .word { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }

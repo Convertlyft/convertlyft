@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2304",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_public_seo_scan and cvl_public_seo_scan_result: score carries measured, {ran, total}: the checks the scan ran, of every check the score's formula knows. The text says it under the score (\"Measured: X of Y checks.\"), with where to run the full audit when a check did not run. Null, and no line, when the crawler sent no count (a scan it stored before it did), the score is Not assessed, or it counts no check. Additive: no key was removed or renamed."
+  ],
+  "note": "CVL-793 Q2 (#2304), versioned above master's newest so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

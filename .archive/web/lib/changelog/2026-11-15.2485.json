@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-15.2485",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "MCP sign-in: a fifth box on the permission screen, “Also allow saving notes” (memory:write), unticked until the person ticks it. On a site they do not own, it is granted only if the owner gave them the right to spend.",
+    "cvl_remember (MCP): takes confirm (boolean). Without confirm: true it is a preview: every rule the save applies is run, nothing is saved, and the answer carries status \"preview\", the note as written and one sentence on what to do next. With confirm: true it saves and answers status \"saved\" and the id. A confirm that is not true or false is refused. Show the person the note and save only after they agree. POST /api/memory is unchanged and still saves in one step.",
+    "llms.txt: the sentence on what a connected app can be granted now names all five boxes (crawl:run, seo:write, pages:write, board:write, memory:write)."
+  ],
+  "note": "CVL-878 slice D (#2485), versioned above the newest so it sorts last. cvl_remember’s answer gains status and message, and id is present only on a save. No PAT route moved, so the fingerprint is unchanged."
+}

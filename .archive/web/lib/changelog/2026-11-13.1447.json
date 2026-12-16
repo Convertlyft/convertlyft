@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1447",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_competitor_gap rows: rival_brand (new, boolean) — the rival's own brand search (its registered name leads the search as whole words, written apart or joined, no comparison word such as alternative or vs, the rival ranks top 3 for it, and the name is not a word the site's own searches use); difficulty and intent (new, the provider's estimates, null when it holds none). Rows are now sorted with real gaps first, biggest volume first, and rival brand searches last; they were in the provider's order. The provider call and its cost are unchanged. Other field names and types are unchanged."
+  ],
+  "note": "CVL-446 #11 (#1447). No PAT route moved, so the fingerprint is unchanged."
+}

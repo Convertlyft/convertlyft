@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1437",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_keywords rows: a search the keyword list holds no volume for now reads its volume, difficulty and intent from the newest cvl_seo_keyword_metrics answer this site bought for the same market, so a bought search is not bought again to fill the list. Such a row carries volumeFrom (new, \"keyword_metrics\") and volumeOn (new, YYYY-MM-DD, the day it was bought); both keys are left out when the list's own figure stands. The order of rows is unchanged."
+  ],
+  "note": "CVL-446 #8a (#1437). No PAT route moved, so the fingerprint is unchanged."
+}

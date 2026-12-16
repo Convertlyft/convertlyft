@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-09.1217",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_issue_not_a_problem and cvl_seo_issue_on_purpose (MCP and REST /api/tools/*): a call without dry_run:false now previews and writes nothing; add dry_run:false to apply. The preview answers {issue, before, after, dry_run: true, applied: false, next} where next is the exact call that applies it.",
+    "Applied (dry_run:false), both answer {issue, before, after, dry_run: false, applied: true, undo}: undo is the call that puts it back, or null when nothing changed. The old {ok, issueId, onPurpose} answer is gone.",
+    "Both tools take a new dry_run argument (boolean; omitted means true)."
+  ],
+  "note": "CVL-388 MCP writes preview first, as cvl_todo_mark does (#1217). No route moved, so the fingerprint is unchanged."
+}

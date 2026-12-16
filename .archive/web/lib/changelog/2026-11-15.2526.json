@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2526",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_funnel_stopped (new, read, reports:read): the visits that did one step of a funnel and did not go on to the next, as the Funnels page’s “Who stopped here?” lists them. Name the funnel as cvl_funnel_report does (nothing for the main funnel, funnel_id or steps), the same from, to and device, and step (the step they stopped at). count is cvl_funnel_report’s figure for that step: its visits minus the next step’s. visits lists them newest first, 50 a page, each with its device, channel, utm_source, landing_page, recording_held, converted and pages; send next_cursor back as cursor. A day that could not be read in time is named in unread_days. Refused with code bad_step (no next step), bad_cursor or stage_model, and with every refusal cvl_funnel_report makes. next opens the first listed visit with cvl_replay_moment. Also POST /api/tools/cvl_funnel_stopped."
+  ],
+  "note": "CVL-889 S6 (#2526), versioned above master's newest so it sorts last. The tool is appended at the end of the published list. No PAT route moved, so the fingerprint is unchanged."
+}

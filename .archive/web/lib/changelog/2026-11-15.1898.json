@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.1898",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_keywords (and the SEO room's keyword table): a row's intent is read off the search's newest stored results page (last 30 days) where one is held, and the provider's label otherwise. Each row says where it came from (intentSource: results_page or provider) and gives the provider's own label beside it (providerIntent). The money flag follows the row's intent. Additive: no key was removed or renamed."
+  ],
+  "note": "CVL-463 slice 1 (#1898), versioned above master's newest so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

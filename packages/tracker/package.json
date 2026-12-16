@@ -1,0 +1,24 @@
+{
+  "name": "@convertlyft/tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/tracker.ts",
+    "./replay": "./src/replay.ts",
+    "./heatmap": "./src/heatmap.ts"
+  },
+  "scripts": {
+    "build": "node build-tag.mjs && node build-player.mjs",
+    "typecheck": "tsc --noEmit && tsc -p vendor/clarity-js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "happy-dom": "20.11.2",
+    "typescript": "5.8.3"
+  },
+  "dependencies": {
+    "dom-mutator": "0.7.0"
+  },
+  "license": "MIT"
+}

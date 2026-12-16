@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-10.1232",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todo_detail, cvl_todos_list and GET /api/todos: check.worked follows the research rule. It is read once, by the first weekly run 28 days after the fix, and only for a finding that is a rate (a count over a denominator). state is too_few (\"Too few visits to tell yet\": under 100 visits on a side, or under 5 results expected on a side at the pooled rate); otherwise the Agresti-Caffo 95% interval of after minus before decides worked, worse or no_change (\"No clear change yet\") in the finding's direction (up for results, down for a problem's rate). before and after now carry {results, visits, rate, from, to} (no value/denominator), interval {lo, hi} is new (null when too_few), and delta_pct and the cant_tell state are gone. A bare count gets no worked and no worked_from."
+  ],
+  "note": "CVL-388 S13b rule (#1232). Versioned above every served pin (2026-11-09.1026 served); 2026-11-10.1207 is not served yet. No route moved."
+}

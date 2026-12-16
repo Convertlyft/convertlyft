@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-12.1161",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_kpi and GET /api/reports/kpi: orders (new, nullable) is Home's Orders: total = visits (visits that reached the purchase step) + without_visit.orders (orders the shop sent with no visit to tie them to; without_visit.draft counts the draft orders made in Shopify), one order id counted once, with a note. Never in any rate. Null with no purchase stage, a source or campaign filter, internal traffic included, or an open-ended window. converted_sessions is unchanged."
+  ],
+  "note": "CVL-388 unstitched orders (#1161). No route moved, so the fingerprint is unchanged."
+}

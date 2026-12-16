@@ -1,0 +1,8 @@
+{
+  "version": "2026-10-23",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_kpi and GET /api/reports/kpi: visits, visitors, sales or leads, errored visits and the engaged-time median leave out likely bots (sessions.likely_bot), exactly as Home and Traffic do, so a visit is counted the same way everywhere. Not-a-visit sessions are unchanged."
+  ],
+  "note": "CVL-388 QA-040. 2026-10-22 is served (6c5b3c92), so this is the next day. No route moved."
+}

@@ -1,0 +1,10 @@
+# prod variant; staging build replaces
+User-agent: *
+Allow: /
+# The API is not a page. /app is left crawlable on purpose: it answers
+# noindex itself, and a robots block would hide that from search engines.
+Disallow: /api/
+# The REST API's short guide is for agents, and /llms.txt links it. The longest match wins (RFC 9309).
+Allow: /api/public/llms$
+
+Sitemap: https://convertlyft.example/sitemap.xml

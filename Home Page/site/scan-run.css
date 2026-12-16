@@ -1,0 +1,239 @@
+/* THE FREE SCAN'S RUN CARD — one stylesheet for the pages that run it
+   (/seo-audit, /agent-readiness and /webmcp, on the same wire, seo-audit.js). Moved out
+   of seo-audit.html's own <style> by S39 so the second page does not keep a
+   second copy. Everything else is site.css / components.css. */
+.field-label { display: block; max-width: 520px; margin: 0 auto 6px; font-size: 13px; color: var(--mute); text-align: left; }
+.seo-run { scroll-margin-top: 84px; }
+
+/* THE RUN LOG. The site's grammar is a CI run, and these pages are the one
+   place where the run is genuinely executing, so the log is the hero. */
+.runbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: baseline;
+          border: 1px solid var(--line); border-radius: var(--r); background: var(--white);
+          padding: 12px 14px; font-family: var(--mono); font-size: 12px; }
+.runbar .k { color: var(--faint); }
+.runbar .v { color: var(--ink); font-variant-numeric: tabular-nums; }
+.runbar .state { margin-left: auto; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.dot.live { background: var(--brand-500); animation: pulse 1.1s ease-in-out infinite; }
+.dot.done { background: var(--win); }
+.dot.bad  { background: var(--broken); }
+@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+@media (prefers-reduced-motion: reduce) { .dot.live { animation: none } }
+
+.rows { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--r) var(--r);
+        background: var(--white); max-height: 380px; overflow: auto; }
+.row { display: grid; grid-template-columns: 54px 1fr auto; gap: 10px; align-items: baseline;
+       padding: 7px 14px; border-top: 1px solid var(--line-soft); font-family: var(--mono); font-size: 12px; }
+.row:first-child { border-top: 0; }
+.row .st { font-variant-numeric: tabular-nums; }
+.row .st.ok { color: var(--win); }
+.row .st.warn { color: var(--leak); }
+.row .st.bad { color: var(--broken); }
+/* CVL-580: a long address or page title wraps; it was cut off with "…" (a phone showed ~25 characters of each). */
+.row .u { min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
+.row .u small { display: block; color: var(--faint); font-family: var(--sans); font-size: 11px; overflow-wrap: anywhere; }
+.row .n { color: var(--faint); font-variant-numeric: tabular-nums; }
+.row .n b { color: var(--leak); font-weight: 600; }
+/* A redirect hop: not a page, so it reads quieter than the pages around it. */
+.row.redirect .u { color: var(--mute); }
+
+.hidden { display: none }
+/* Invisible, out of the tab order and the accessibility tree, its place kept (CVL-604: Stop until its token comes). */
+.vhidden { visibility: hidden }
+.seo-explain { max-width: 37.9em; margin-left: auto; margin-right: auto; }
+section.block.seo-explain { padding-top: 28px; }
+
+/* S33 — THE STAGES. A scan is a fetch and then several minutes of work on
+   what was fetched; the run card says which, with the site's grammar:
+   passed steps green, the running one live, the rest queued. */
+.stagecard { margin-bottom: 12px; }
+.stagecard .run-head .k { color: var(--faint); }
+.stagecard .run-head .state { margin-left: auto; }
+.stagecard .run-head .v { color: var(--ink); font-variant-numeric: tabular-nums; }
+.steps li.live .glyph { color: var(--brand-500); }
+.steps li .time { font-variant-numeric: tabular-nums; }
+.steps .what progress { display: block; width: 100%; max-width: 280px; height: 6px; margin-top: 6px;
+                        accent-color: var(--brand-400); }
+.typical { padding: 10px 16px; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: var(--mute); }
+/* CVL-604: the one line a long scan is read by (pages, step, time), and Start over beside the run's state. */
+/* Its height is held from the first frame (two lines on a phone, where the longest step wraps once), so a line that
+   grows never moves the card under it. */
+.progressline { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--line-soft); font-size: 14px; line-height: 1.5;
+                min-height: calc(1.5em + 20px); box-sizing: border-box;
+                font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stagecard .run-head #startOver, .stagecard .run-head #stopScan { margin-left: 12px; }
+@media (max-width: 600px) {
+  .progressline { min-height: calc(3em + 20px); }
+  .stagecard .run-head #startOver, .stagecard .run-head #stopScan { min-height: 44px; }
+  /* CVL-607 (review of #1899): the copy and download buttons are taps on a phone. */
+  .issue .fixcopy, #fixExport .linkbtn { min-height: 44px; }
+}
+.typical .num { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+/* Solid, not dashed: a dashed card is the demo-data label (DESIGN.md). Always
+   in the tree (a live region shown already holding text is not announced);
+   it takes no room while it says nothing. */
+.stall { border: 1px solid var(--line); background: var(--paper); border-radius: var(--r);
+         padding: 10px 14px; margin-bottom: 12px; font-size: 13.5px; color: var(--ink); }
+.stall:empty { border: 0; padding: 0; margin: 0; }
+.leave { border: 1px solid var(--line); border-radius: var(--r); background: var(--white);
+         padding: 14px 16px; margin-bottom: 12px; }
+.leave .inputrow, .keeplink .inputrow { margin-top: 8px; max-width: 100%; }
+.leave .field, .keeplink .field { flex: 1 1 260px; font-family: var(--mono); font-size: 12.5px; }
+.leave .emaillabel { max-width: none; margin: 12px 0 0; flex-basis: 100%; }
+.leave .emailrow { margin-top: 0; }
+/* CVL-607: "Copy for your developer" under each to-do card (seo-audit-download.js). */
+.issue .fixcopy { display: block; margin-top: 8px; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--brand-500); cursor: pointer;
+           text-decoration: underline; text-underline-offset: 3px; }
+.linkbtn:hover { color: var(--brand-600); }
+.linkbtn[aria-disabled="true"] { color: var(--mute); cursor: default; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* CVL-512 — a finished scan's run card, folded into one line that opens on a click. While a scan runs the line is
+   not there and the card is open, as before. */
+.rundone > summary { display: none; }
+.rundone.done > summary { display: list-item; cursor: pointer; border: 1px solid var(--line); border-radius: var(--r);
+  background: var(--white); padding: 10px 14px; margin-bottom: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--ink);
+  overflow-wrap: anywhere; }
+.rundone.done[open] > summary { margin-bottom: 8px; }
+.scan-finished .audit-hero .lede { display: none; }
+/* #1667 delta: a finished result's hero sits closer to the top, so the score (and level) are on a phone's first screen. */
+.scan-finished section.block.audit-hero { padding-top: 16px; }
+/* On a finished result the link and its Copy button share one row, on a phone too. */
+.scan-finished .leave .inputrow, .scan-finished .keeplink .inputrow { flex-wrap: nowrap; }
+.scan-finished .leave .inputrow .field, .scan-finished .keeplink .inputrow .field { min-width: 0; flex: 1 1 auto; }
+.scan-finished .leave .inputrow .btn, .scan-finished .keeplink .inputrow .btn { width: auto; }
+/* CVL-742: the link and its Copy button share one row from the first frame (not only once finished), so the steps box
+   keeps its height when the run ends. */
+.keeplink .inputrow { flex-wrap: nowrap; }
+.keeplink .inputrow .field { min-width: 0; flex: 1 1 auto; }
+.keeplink .inputrow .btn { width: auto; }
+
+/* CVL-580 — ONE LOOK FOR THE THREE SCAN PAGES (owner: /webmcp's result should look like /seo-audit's).
+   The hero's form in one centred column, as /seo-audit has had since the 2026-10-16 design review (its own <style>
+   still carries the same rules; they are identical). */
+.audit-hero { text-align: center; }
+.audit-hero .lede { margin-inline: auto; max-width: 640px; }
+.audit-col { max-width: 560px; margin: 20px auto 0; text-align: left; }
+.audit-col .inputrow, .audit-col .risk { max-width: none; }
+.audit-col .field-label { display: block; max-width: none; padding: 0; margin: 0 0 8px; text-indent: 0; }
+/* The wall reads as the next step, not a footnote (CVL-566 on /seo-audit): a solid brand hairline, not the dashed card. */
+#gate { border: 1px solid var(--brand-100); }
+
+/* THE AGENT RESULT (agent-readiness-result.js builds it, text only) on /agent-readiness and /webmcp. Moved here from
+   agent-readiness.html by CVL-580: /webmcp kept an older copy without the CVL-558 rules, so its tallies, marks,
+   changes and phone tables drew unstyled. */
+#agentResult h2 { margin-bottom: 8px; }
+#agentResult .body { color: var(--ink); }
+#agentResult .ar-mute { color: var(--mute); }
+#agentResult .ar-small { font-size: 12.5px; }
+.ar-header { border-bottom: 1px solid var(--line-soft); padding-bottom: 12px; margin-bottom: 4px; }
+.ar-header .body { margin-top: 4px; font-size: 13px; }
+.ar-block { border-top: 1px solid var(--line-soft); padding-top: 16px; margin-top: 16px; }
+.ar-block:first-of-type { border-top: 0; }
+.ar-block h3 { font-size: 16px; margin: 0 0 6px; }
+.ar-block h4 { font-size: 14px; margin: 14px 0 2px; }
+/* Scoped: `.card p` (site.css) outranked a bare .ar-level and drew the level at 13.5px grey (CVL-558 review). */
+#agentResult .ar-level { font-family: var(--mono); font-size: 26px; color: var(--ink); margin: 2px 0 4px; }
+.ar-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 8px 0; }
+.ar-pillar { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; background: var(--white); }
+#agentResult .ar-pillar p { margin: 0; }
+.ar-pname { font-size: 13px; color: var(--mute); }
+#agentResult .ar-pnum { font-family: var(--mono); font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ar-details { border: 1px solid var(--line); border-radius: var(--r); background: var(--white); margin-top: 8px; }
+.ar-details summary { cursor: pointer; padding: 10px 12px; font-size: 13.5px; color: var(--ink); }
+.ar-details[open] summary { border-bottom: 1px solid var(--line-soft); }
+.ar-details ul { margin: 8px 12px 10px 28px; font-size: 13px; color: var(--mute); }
+.ar-table { overflow-x: auto; max-width: 100%; }
+.ar-table table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.ar-table th, .ar-table td { text-align: left; vertical-align: top; padding: 6px 10px; border-top: 1px solid var(--line-soft); color: var(--ink); }
+.ar-table thead th { color: var(--mute); font-weight: 600; border-top: 0; }
+.ar-table tbody th { font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+.ar-table tr.ar-flag td { color: var(--broken); }
+/* CVL-512: sections a free scan cannot run (they need a browser), apart and neutral: not a fail. */
+.ar-needs-browser { margin-top: 16px; padding-top: 4px; border-top: 1px solid var(--line-soft); }
+.ar-browser { background: var(--paper); }
+.ar-page { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; margin-top: 8px; background: var(--white); }
+.ar-path { font-family: var(--mono); font-size: 12.5px; color: var(--ink); overflow-wrap: anywhere; margin: 0; }
+.ar-page ul { margin: 2px 0 6px 20px; font-size: 13px; }
+/* CVL-558: the answer first. Marks travel with their words (voice.md): green passed, amber to fix or not set up,
+   faint not checked. */
+.ar-lead { margin: 0 0 12px; }
+#agentResult .ar-headline { font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--ink); margin: 0 0 6px; text-wrap: pretty; }
+.ar-lines { margin: 0 0 0 18px; padding: 0; font-size: 14px; color: var(--mute); }
+.ar-tally { border: 1px solid var(--line); border-radius: var(--r); background: var(--white); padding: 14px 16px; }
+#agentResult .ar-tally-num { font-size: 32px; font-weight: 600; line-height: 1.2; color: var(--ink); margin: 0; font-variant-numeric: tabular-nums; }
+#agentResult .ar-tally .ar-small { margin: 2px 0 10px; }
+.ar-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.ar-tile { border: 1px solid var(--line-soft); border-radius: var(--r-sm); padding: 8px 10px; background: var(--paper); }
+#agentResult .ar-tile-n { font-family: var(--mono); font-size: 20px; color: var(--ink); margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+.ar-mark { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.ar-mark-pass { color: var(--win); }
+.ar-mark-fix, .ar-mark-gap { color: var(--leak); }
+.ar-mark-none { color: var(--faint); font-weight: 500; }
+.ar-mark-seen { color: var(--ink); font-weight: 500; }
+.ar-changes { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: arc; }
+.ar-change { border: 1px solid var(--line); border-left: 3px solid var(--leak-bar); border-radius: var(--r); background: var(--white); padding: 12px 14px; margin-top: 10px; }
+#agentResult .ar-change p { margin: 4px 0 0; }
+#agentResult .ar-change-title { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 15px; margin: 0; }
+.ar-snippet { margin: 8px 0 0; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--r-sm); font-family: var(--mono); font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.ar-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
+.ar-copy-area { width: 100%; font-family: var(--mono); font-size: 12.5px; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px; background: var(--white); color: var(--ink); }
+#arPrompt { margin-top: 14px; }
+#arPrompt .btn { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+.ar-rows { list-style: none; margin: 6px 0 0; padding: 0; font-size: 13.5px; }
+.ar-rows li { display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 7px 0; border-top: 1px solid var(--line-soft); }
+.ar-rows li:first-child { border-top: 0; }
+.ar-row-label { color: var(--ink); }
+.ar-fold { margin: 8px 12px 10px; border-top: 1px dashed var(--line); }
+.ar-fold summary { cursor: pointer; padding: 8px 0; font-size: 12.5px; color: var(--mute); }
+.ar-how { margin-top: 18px; }
+.ar-how > .ar-header, .ar-how > .ar-block, .ar-how > .ar-counts { margin: 0 12px; }
+.ar-result { display: inline-flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.ar-how > .ar-block:last-child { padding-bottom: 12px; }
+@media (max-width: 640px) {
+  .ar-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #agentResult .ar-headline { font-size: 18px; }
+  #agentResult .ar-tally-num { font-size: 28px; }
+  /* Tables stack on a phone: each row a small card, each cell under the column it belongs to. */
+  #agentResult .ar-table thead { display: none; }
+  #agentResult .ar-table tr { display: block; border-top: 1px solid var(--line-soft); padding: 6px 0; }
+  #agentResult .ar-table th, #agentResult .ar-table td { display: block; border-top: 0; padding: 2px 10px; white-space: normal; }
+  #agentResult .ar-table td:empty { display: none; }
+  /* CVL-580: a thumb's 44px for the result's own controls (Copy this, the folds) on a phone; they were 31-41px. */
+  #agentResult .btn { min-height: 44px; display: inline-flex; align-items: center; }
+  .ar-details summary { padding-top: 12px; padding-bottom: 12px; }
+  .ar-fold summary { padding-top: 13px; padding-bottom: 13px; }
+}
+
+/* CVL-604 PR 5 — THE RUN AT A GLANCE (seo-audit-steps.js). Five steps in one row at the top of the run card; done steps
+   ticked, the one running now live, the rest greyed. Each step's name holds two lines and its caption two (a phone at
+   320 wraps "Reading pages" and "12 pages read · 1 min 05 s"), so a longer word in the last slot or a growing caption
+   never changes the card's height. */
+.stepper { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+/* CVL-604: .hidden comes earlier in this file with the same weight, so the grid above would win: a finished scan's link
+   hides the steps (seo-audit.js collapseRun). */
+.stepper.hidden { display: none; }
+.stepper .step { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; color: var(--mute); }
+.stepper .sg { font-size: 16px; line-height: 20px; height: 20px; }
+.stepper .sn { font-size: 13px; line-height: 16px; min-height: 32px; font-weight: 600; overflow-wrap: anywhere; }
+.stepper .sc { font-size: 12px; line-height: 15px; min-height: 30px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stepper .step.done { color: var(--ink); }
+.stepper .step.done .sg { color: var(--win); }
+.stepper .step.now .sg, .stepper .step.now .sn { color: var(--brand-500); }
+.stepper .step.now { color: var(--ink); }
+.stepper .step.ended .sg, .stepper .step.ended .sn { color: var(--leak); }
+.stepper .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The steps and Keep this link, above the run card's fold (review B1: a finished scan folds the card, never the link).
+   Keep this link's place is held from the first frame (.vhidden until the link is known). */
+.glance { border: 1px solid var(--line); border-radius: var(--r); background: var(--white); padding: 14px 16px; margin-bottom: 12px; }
+.keeplink { margin: 0; }
+.keeplink .body { margin: 0 0 6px; }
+/* Review M6: on a phone the run head's state takes its own line, so its words changing length at each stage never
+   change how many lines the row wraps to (182 → 128 → 152 px at 390 moved the result under it). */
+@media (max-width: 600px) { .stagecard .run-head .state { flex-basis: 100%; margin-left: 0; } }
+/* CVL-742: at 320 a step's caption ("16 pages read · 1 min 05 s") and the link's line once finished ("Your result is
+   saved at this link. Share it: …") wrap to a third line; their place is held from the first frame. */
+@media (max-width: 360px) { .stepper .sc { min-height: 45px; } .keeplink .body { min-height: 4.5em; } }
+/* The stages with their times: open on a computer (no summary to press), folded under "Details" on a phone. */
+.stagedetails > summary { cursor: pointer; font-size: 13px; color: var(--mute); }
+@media (min-width: 601px) { .stagedetails > summary { display: none; } }

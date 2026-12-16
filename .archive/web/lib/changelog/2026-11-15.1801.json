@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-15.1801",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_referring_domains is new (research, seo:write; REST POST /api/tools/cvl_seo_referring_domains): the sites that link to any site, from the search-data provider's link index, best-ranked first. Arguments: domain (required), limit (1–100, default 50), cursor (the next_cursor of the page before), since (YYYY-MM-DD: only sites first seen on or after that day), refresh, dry_run, confirm_cost. Answer {total, rows, next_cursor, since?}; each row {domain, first_seen, lost_at, rank, spam_score, backlinks, links, nofollow_links, dofollow_links, ugc_links, sponsored_links, link_attributes}, the follow counts within the links the provider describes. Like the other research tools: inside the site's daily limit, the same question read back from the stored answer unless refresh is true.",
+    "cvl_seo_backlinks: linkGaps is now the link gap as the SEO room shows it: only sites linking to the rivals in use, with sites scored over 30 for spam and sites with neither a spam score nor a rank hidden. New keys, append-only: linkGapRivals, linkGapsHidden {spam, unvouched, notToRivalsUsedNow}, linkGaps_note, and rivals_note when the last check compared other rivals."
+  ],
+  "note": "CVL-621 #2 + #3 (#1801), versioned above master's newest (.1631) so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

@@ -1,0 +1,30 @@
+{
+  // The gate this workspace should have had from its first commit.
+  //
+  // `npm run typecheck` walks the workspaces with `--if-present`, and this one
+  // carried neither a tsconfig nor a script — so 4,400 lines were seen only by
+  // esbuild's type STRIPPING, which removes annotations without checking them.
+  //
+  // That is indefensible here specifically. `apps/connect-server/tsconfig.json`
+  // argues, in its own header, that the highest-privilege process in the repo
+  // had the least static checking — and this is the OTHER half of that trust
+  // boundary: the one process in the product designed to be reached by a third
+  // party's agent. Writing that argument and then not applying it to the server
+  // I built is the gap this file closes.
+  //
+  // NO STRICTNESS IS RELAXED. Same base every other workspace extends, `strict`
+  // and `noUncheckedIndexedAccess` included. A tsconfig tuned down until it
+  // passes is worse than none, because it reads as coverage.
+  //
+  // `allowImportingTsExtensions` joined 2026-08-25, the day cvl_ask started
+  // importing the connect-server turn engine: those files write .ts-suffixed
+  // relative imports (their own tsconfig requires them), and this compilation
+  // now includes them. This workspace's OWN source stays extensionless — the
+  // flag permits the suffix, it does not demand it.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["server.ts", "lib", "tests"]
+}

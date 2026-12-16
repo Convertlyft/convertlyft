@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2543",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_rank: device (new argument, desktop or mobile) chooses whose rows are read in the market; left out, the market’s primary device, as before. Any other value is refused with code invalid_argument and field device. positions and history now cover only the searches on the page of rows (each still under its own market and device), where they carried every tracked search of every market at any limit: on a site tracking 78 searches on two devices that was about 60,000 tokens, over the 25,000-token ceiling, so the answer was refused. To read every search’s positions, page through rows with next_cursor. No field was renamed or retyped. Also POST /api/tools/cvl_seo_rank."
+  ],
+  "note": "CVL-894 (#2543), versioned above master's newest so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

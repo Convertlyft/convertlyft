@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1445",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_keyword: pageGsc now reads cvl_seo_overview's window (the 28 days ending on the newest captured Search Console day, web search, the page address without its query string), so the mapped page reads the same figures in both; it read the last 28 calendar days of every search type before. mappedPageGsc (new, object or null): {page, from, to, clicks, impressions}, the same figures naming the page and the days; they are the page's totals across every search, not this search's. Other field names and types are unchanged."
+  ],
+  "note": "CVL-446 #14 (#1445). No PAT route moved, so the fingerprint is unchanged."
+}

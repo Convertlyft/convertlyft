@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-15.2440",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_workspaces_list: events_received counts up to 100,000 and no further. The new events_received_capped (always present) is true when counting stopped there, and events_received_note then says \"at least 100,000: counting stops there\". Below the cap the count is exact. first_event_at is now the first retained event to arrive (received first, then by its own time), the meaning the tool already documented; it differs only when a late arrival carries an older timestamp. Additive: no key was removed or renamed.",
+    "cvl_live_feed: events that the tag's bot filter reported (bot_filtered) are no longer listed as arriving, as on the Live page; last_event_at is the newest of the rest. total_events is unchanged."
+  ],
+  "note": "CVL-863 C1 (#2440), versioned above master's newest so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

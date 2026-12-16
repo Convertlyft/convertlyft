@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1554",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_audit: while the seo_stake_rank flag is on, the first 10 findings carry stake: { google_views, google_clicks, visits, enquiries, pages_counted }, what the finding's sample pages earned in 28 days, and the answer adds stake_window: { google, tracker, days, at_least, listed, evidence }. Each number is at least that much: it counts a finding's sample pages, not all of them. google_views and google_clicks are null where Search Console has no rows for the site. Off, neither key appears. Additive: no key was removed or renamed."
+  ],
+  "note": "CVL-461 S14 (#1554). No PAT route moved, so the fingerprint is unchanged."
+}

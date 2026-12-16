@@ -1,0 +1,307 @@
+{
+  "alternate-page-with-proper-canonical-tag.html": {
+    "published": "2026-11-24",
+    "modified": "2026-11-25",
+    "main": "180d0751acb641b9"
+  },
+  "amplitude-alternative.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-16",
+    "main": "3bb3b085b5540612"
+  },
+  "best-website-builder-for-seo.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-23",
+    "main": "d9b802ed88882222"
+  },
+  "blocked-by-robots-txt.html": {
+    "published": "2026-11-24",
+    "modified": "2026-11-25",
+    "main": "77bb35d24c5ce37a"
+  },
+  "bounce-rate-vs-exit-rate.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-23",
+    "main": "5f5b3e683ec8ddcc"
+  },
+  "conversion-rate-optimization-audit.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-23",
+    "main": "8e4312f5238ef5b7"
+  },
+  "conversion-rate-optimization-tools.html": {
+    "published": "2026-10-22",
+    "modified": "2026-11-23",
+    "main": "375ab125f4256b77"
+  },
+  "crawled-currently-not-indexed.html": {
+    "published": "2026-11-24",
+    "modified": "2026-11-25",
+    "main": "d62986c9655ea662"
+  },
+  "cro-consultant-alternative.html": {
+    "published": "2026-08-24",
+    "modified": "2026-11-15",
+    "main": "bd15c99b0066ce22"
+  },
+  "discovered-currently-not-indexed.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-24",
+    "main": "10c27da0cbaea9c6"
+  },
+  "duplicate-google-chose-different-canonical-than-user.html": {
+    "published": "2026-11-24",
+    "modified": "2026-11-25",
+    "main": "d18e9a9291662805"
+  },
+  "duplicate-without-user-selected-canonical.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-24",
+    "main": "42528dbb452d5c19"
+  },
+  "excluded-by-noindex-tag.html": {
+    "published": "2026-11-24",
+    "modified": "2026-11-25",
+    "main": "5b371b6845efbcc2"
+  },
+  "free-website-analytics.html": {
+    "published": "2026-10-31",
+    "modified": "2026-11-23",
+    "main": "fc23a0bdebee9902"
+  },
+  "ga4-terms.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "c6c906cfee242d18"
+  },
+  "ga4-terms/active-users.html": {
+    "published": "2026-11-23",
+    "modified": "2026-11-25",
+    "main": "f0a7d60f2aa36e43"
+  },
+  "ga4-terms/ai-assistant.html": {
+    "published": "2026-11-15",
+    "modified": "2026-11-23",
+    "main": "60afbee0a2d19434"
+  },
+  "ga4-terms/bounce-rate.html": {
+    "published": "2026-11-23",
+    "modified": "2026-11-25",
+    "main": "999e13aad44c960d"
+  },
+  "ga4-terms/cross-network.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "0b0e8dbcd25d05c2"
+  },
+  "ga4-terms/direct-traffic.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "43d3b996b8c63b16"
+  },
+  "ga4-terms/engagement-rate.html": {
+    "published": "2026-11-23",
+    "modified": "2026-11-25",
+    "main": "5bd6bf25bd060fcb"
+  },
+  "ga4-terms/event-count.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "03a0b829a46ff405"
+  },
+  "ga4-terms/event.html": {
+    "published": "2026-11-23",
+    "modified": "2026-11-25",
+    "main": "e0acd85fd2f08d33"
+  },
+  "ga4-terms/key-event.html": {
+    "published": "2026-11-23",
+    "modified": "2026-11-25",
+    "main": "f95cdfe964615cd4"
+  },
+  "ga4-terms/not-set.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "ed434de4a0f033be"
+  },
+  "ga4-terms/organic-search.html": {
+    "published": "2026-11-15",
+    "modified": "2026-11-23",
+    "main": "d0338a9225da014f"
+  },
+  "ga4-terms/organic-social.html": {
+    "published": "2026-11-15",
+    "modified": "2026-11-23",
+    "main": "4da1285610a63892"
+  },
+  "ga4-terms/referral.html": {
+    "published": "2026-11-15",
+    "modified": "2026-11-23",
+    "main": "b0c4671dca36dc81"
+  },
+  "ga4-terms/session.html": {
+    "published": "2026-11-23",
+    "modified": "2026-11-25",
+    "main": "78ef5338e765478c"
+  },
+  "ga4-terms/unassigned.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "603cf8004e4336c2"
+  },
+  "google-analytics-alternative.html": {
+    "published": "2026-10-14",
+    "modified": "2026-11-25",
+    "main": "3df60cf6e5d49000"
+  },
+  "google-analytics-funnel.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "eaf64d8f96498624"
+  },
+  "google-analytics-heatmap.html": {
+    "published": "2026-11-24",
+    "modified": "2026-11-25",
+    "main": "396d8274cedf71e9"
+  },
+  "google-analytics-mcp.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-24",
+    "main": "c8e53842548fd61b"
+  },
+  "google-search-console-mcp.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-23",
+    "main": "aab89e3c54528481"
+  },
+  "heatmap-tools.html": {
+    "published": "2026-11-24",
+    "modified": "2026-11-24",
+    "main": "d0169edbc1e1a7e8"
+  },
+  "hotjar-alternative.html": {
+    "published": "2026-10-14",
+    "modified": "2026-11-25",
+    "main": "6b9cf59d10aa16f0"
+  },
+  "hotjar-vs-microsoft-clarity.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-23",
+    "main": "a7e9365134a55f7a"
+  },
+  "how-to-add-a-user-to-google-search-console.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "29c2e5e39af64a9f"
+  },
+  "how-to-add-google-analytics-to-shopify.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "98e139a1965e6e71"
+  },
+  "how-to-check-if-google-indexed-your-site.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "d1099c0500d3f027"
+  },
+  "how-to-fix-404-errors-in-search-console.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-24",
+    "main": "0135c28dc0c4d19e"
+  },
+  "how-to-see-where-your-site-ranks-on-google.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "20490de0ed7d9e33"
+  },
+  "is-squarespace-good-for-seo.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-23",
+    "main": "7ad041272eb4d258"
+  },
+  "is-webflow-good-for-seo.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-23",
+    "main": "bb6ed32fccf0065a"
+  },
+  "microsoft-clarity-alternative.html": {
+    "published": "2026-10-14",
+    "modified": "2026-11-25",
+    "main": "08f2e69a76957158"
+  },
+  "microsoft-clarity-vs-google-analytics.html": {
+    "published": "2026-11-08",
+    "modified": "2026-11-23",
+    "main": "52b3249c370fcd9c"
+  },
+  "mixpanel-alternative.html": {
+    "published": "2026-10-24",
+    "modified": "2026-11-16",
+    "main": "d25919d2df2ab8d3"
+  },
+  "mouseflow-alternative.html": {
+    "published": "2026-10-30",
+    "modified": "2026-11-25",
+    "main": "08bdf04a2162c67e"
+  },
+  "posthog-alternative.html": {
+    "published": "2026-10-31",
+    "modified": "2026-11-23",
+    "main": "65ef89b132a64612"
+  },
+  "product-analytics-tools.html": {
+    "published": "2026-10-31",
+    "modified": "2026-11-16",
+    "main": "1471a93157c9b68d"
+  },
+  "search-console-statuses.html": {
+    "published": "2026-11-24",
+    "modified": "2026-11-24",
+    "main": "7696be774becd38e"
+  },
+  "search-console-vs-google-analytics.html": {
+    "published": "2026-11-09",
+    "modified": "2026-11-23",
+    "main": "d329a17e904840e6"
+  },
+  "seo-audit-report-sample.html": {
+    "published": "2026-11-13",
+    "modified": "2026-11-24",
+    "main": "4b85d981b0baa8a3"
+  },
+  "shopify-seo-audit.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-23",
+    "main": "6d595f87afac378d"
+  },
+  "soft-404.html": {
+    "published": "2026-11-24",
+    "modified": "2026-11-25",
+    "main": "ddad1f98db871dc5"
+  },
+  "technical-seo-audit-checklist.html": {
+    "published": "2026-11-24",
+    "modified": "2026-11-25",
+    "main": "908a9975de03c95c"
+  },
+  "web-analytics-platforms.html": {
+    "published": "2026-10-31",
+    "modified": "2026-11-23",
+    "main": "67d018509a276e23"
+  },
+  "what-are-rage-clicks.html": {
+    "published": "2026-11-08",
+    "modified": "2026-11-23",
+    "main": "0d005406e8912a44"
+  },
+  "what-is-an-seo-audit.html": {
+    "published": "2026-10-31",
+    "modified": "2026-11-24",
+    "main": "4a3dc4a0f75b6843"
+  },
+  "wordpress-seo-audit.html": {
+    "published": "2026-11-12",
+    "modified": "2026-11-25",
+    "main": "11bffa801d67f7cf"
+  }
+}

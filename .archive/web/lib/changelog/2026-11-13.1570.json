@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-13.1570",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_overview: while seo_change_push is on, the answer carries since_last_scan (fixed, fixed_pages, new, new_pages, checker_updated, unverified, crawl_started_at, compared_with), the same counts as the SEO Overview's \"Since last scan\" card. A problem that came back between recent compared crawls is listed in since_last_scan.varies_between_crawls with held_pages, and counted neither fixed nor new. Off, the key is absent.",
+    "cvl_seo_audit: while seo_change_push is on, changes is split by cause as it is under seo_alerts_split, and changes.groups leaves out a problem that varies between crawls, naming it in changes.varies_between_crawls instead (only when there is one). With seo_change_push off the answer is unchanged."
+  ],
+  "note": "CVL-461 S21 (#1570). No PAT route moved, so the fingerprint is unchanged."
+}

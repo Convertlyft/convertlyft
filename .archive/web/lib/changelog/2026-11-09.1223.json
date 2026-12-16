@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-09.1223",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_brief: for a brief on your page it now also returns why ({views, clicks} from Google over 28 days, null when Search Console is not connected, and rate {results, visits, estimated}: how often visits to the page became results, our tag over 56 days, the site's rate said estimated under 30 visits; site_type) and searches (the page's top 5 non-brand searches, {query, impressions, clicks, position, keep}; keep: already in the top 3). why is null and searches empty for a new page.",
+    "cvl_seo_brief: benchmark (new) is what the top pages read do: pages, words {median, min, max, of, estimated: true — the count includes menus and footers}, searchInTitle, answerQuestions and schema [{type, pages}]; null when no page could be read. All read from what is stored; nothing is bought."
+  ],
+  "note": "CVL-388 S26 (grill Q26). Above 2026-11-09.1199 (#1199, stacked under this PR)."
+}

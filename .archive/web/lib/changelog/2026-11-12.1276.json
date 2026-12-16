@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-12.1276",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Page types (cvl_page_types, cvl_set_page_type, cvl_page_type_rules and the type filter on cvl_paths, cvl_page_conversions and cvl_site_pages): a 17th page type, search (the owner reads \"Search results\"), a site's own search results page, sits just before other. A caller that lists the types should accept it.",
+    "cvl_page_types: a page no crawl has typed yet whose address alone says its type (/products/…, /collections/…, /cart, /checkout, /search …) is listed as estimated, set_by system, with a new from_address: true; summary.from_address counts those pages and their views, and view_coverage.typed_views leaves them out."
+  ],
+  "note": "CVL-388 R-S5-08/09 (#1276). No route moved, so the fingerprint is unchanged."
+}

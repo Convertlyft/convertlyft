@@ -1,0 +1,8 @@
+{
+  "version": "2026-08-21",
+  "fingerprint": "88d2d1cc0954db90",
+  "changes": [
+    "GET /api/sessions/search is new: the sessions that match a question — path, channel, device, converted, crashed, from/to against the session start — with the session_id each one is read by. Until it existed, session ids were produced by nothing a credential could reach. Scope sessions:read, from/to honoured. An argument outside the documented filter set is a 400 that names it."
+  ],
+  "note": "APPENDED, NOT AMENDED — the same probe, applied again (CVL-182):   curl -sI https://convertlyft.example/llms.txt | grep -i convertlyft-api-version   Convertlyft-Api-Version: 2026-08-20          (measured 2026-08-20) 2026-08-20 has been SERVED, so the entry below records a promise callers already hold and this change dates a new one. Dated the next day because two entries may not share a version; until this deploys, the next contract change AMENDS this entry rather than dating a fourth."
+}

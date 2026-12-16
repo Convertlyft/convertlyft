@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-09.1026",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todo_detail, cvl_todos_list and GET /api/todos: each to-do carries check — how it is checked again (live, weekly or crawl), when that check last ran on the site and what it found (still_there or not_seen), when it runs next, delayed when its last run failed, and when it was confirmed fixed or came back."
+  ],
+  "note": "CVL-388 S13a (#1026). Versioned above every served pin (2026-11-07.1042 served). No route moved."
+}

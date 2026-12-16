@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+    <title>convertlyft</title>
+    <!-- The sign-in shell, not a page anyone should arrive at from a search.
+         staging/vercel.json scopes its X-Robots-Tag: noindex to hosts that are
+         NOT convertlyft.example, so on production this shell is indexable — and
+         thirteen marketing pages link to /app/. `follow` is deliberate: the
+         links out of the app still pass. -->
+    <meta name="robots" content="noindex, follow" />
+    <link rel="stylesheet" href="/fonts.css" />
+  </head>
+  <body style="margin: 0">
+    <!-- Spaced with padding, not a top margin: a margin collapses through
+         <body>, and the body jumping back when React mounts was CLS 0.15
+         (tests/app-shell-no-shift.test.ts).
+         S39: what this page is, in the served HTML, for a reader that runs no
+         JavaScript (most AI agents). Our own agent-readiness check found this
+         mount point empty (C-07). React replaces it on mount (src/main.jsx). -->
+    <div id="root">
+      <main style="max-width: 36rem; margin: 0 auto; padding: 15vh 16px 0; font-family: system-ui, sans-serif;">
+        <h1>Convertlyft</h1>
+        <p>This is the Convertlyft app, where you sign in to your workspace.</p>
+        <p><a href="/">What Convertlyft does</a></p>
+      </main>
+    </div>
+    <noscript><p style="max-width: 36rem; margin: 0 auto; padding: 0 16px; font-family: system-ui, sans-serif;">The app runs in your browser and needs JavaScript.</p></noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

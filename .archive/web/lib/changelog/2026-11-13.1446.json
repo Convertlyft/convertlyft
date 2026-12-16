@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1446",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_rank rows: mappedPage (new, string or null) — the page the search is mapped to in the keyword list (the owner's choice first), beside url, the page that ranked. A search not checked yet now carries its gscAvgPosition from the keyword list, as a checked row does (it was always null). Other field names and types are unchanged."
+  ],
+  "note": "CVL-446 #12 (#1446). No PAT route moved, so the fingerprint is unchanged."
+}

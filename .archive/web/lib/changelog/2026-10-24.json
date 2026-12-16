@@ -1,0 +1,16 @@
+{
+  "version": "2026-10-24",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Rankings are checked daily in the top 10 and, weekly, to position 100 for the searches past 10 or never seen (a search the weekly check missed twice running is checked deep monthly). cvl_seo_rank says so.",
+    "cvl_seo_rank's history is one series per search: each point carries depth, and a day the daily check did not find a search past 10 carries the last weekly position with from: weekly (never a drop). Rows gain from: weekly the same way, and checkedTo: 100 when the weekly check did not find the search either.",
+    "cvl_seo_check_now is new (POST /api/tools/cvl_seo_check_now, scope seo:write): where tracked searches rank in the top 10 today. Free, once a day per search. It needs the Tasks & recommendations right (seat), not Use AI & paid scans; a view-only seat cannot run it.",
+    "cvl_seo_check_now and the room's Check now refuse at a gate (suspended account, paused checks, the site's day limit) in a sentence for a free check: it names the gate, never credits or a purchase.",
+    "Every SEO refusal carries code and reason (a sentence), and answers with its own status: 404 for nothing to act on, 409 for a conflict, 429 for a limit. A rate limit on the MCP door or GET/POST /api/tools/<name> carries reason too.",
+    "cvl_seo_write_fix is retired: it answers not_offered (POST /api/tools/cvl_seo_write_fix, with Deprecation and Sunset) and spends nothing. It leaves tools/list on 2026-11-17.",
+    "cvl_usage lists paid_today: today's calls this site pays for, newest first, with when and what each was for. What Convertlyft absorbs (Check now, a brief's searches before it is written) is not listed.",
+    "cvl_seo_domain_overview says why (reason) when every figure is empty: the provider holds no data for the domain, which is not a measured zero.",
+    "cvl_seo_keyword (tiles) and cvl_seo_keywords (rows) give a tracked search's position as cvl_seo_rank does: the weekly (depth-100) reading carried over a daily top-10 miss, with positionFrom: weekly; checkedTo: 100 when the weekly check did not find it; past10: true when only a top-10 check has missed it. Before, a daily miss read as position 101."
+  ],
+  "note": "CVL-388 S1 (#975) + S2 (#968). 2026-10-23 is served (5df964f3); later unserved lines fold in here. No route moved."
+}

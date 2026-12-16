@@ -1,0 +1,1155 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   DIRECTION C · "THE OPERATOR"
+   Candidate identity for the 2026-08-14 brand overhaul.
+
+   THE ARGUMENT. The promise is "your conversion team, on autopilot" — a
+   teammate, not a tool. Trust is the #1 hurdle (docs/BRAND.md) because we ask
+   for access to somebody's site, and the visual language that earns access is
+   restraint: space, confidence, one idea per screen, nothing shouting. This is
+   the private-practice register — a firm you'd hand your books to — rather than
+   a dashboard vendor.
+
+   HOW IT STAYS DISTINCT FROM CANDIDATE A. Both are light, so density is what
+   separates them and the separation is deliberate on both sides. A is dense,
+   rule-driven, high-contrast serif, publication grid, information everywhere.
+   C is spare: soft-cornered white cards on warm bone, very large vertical
+   rhythm, few elements per viewport, almost no rules, one italic display voice
+   used exactly twice. A looks like a briefing. C looks like the firm that
+   writes it.
+
+   HOW IT STAYS DISTINCT FROM THE INCUMBENT. The shipped site is dark navy with
+   [removed when published: a note that named a real site or a private business detail]
+   deep forest ink-green rather than mint, Schibsted Grotesk for everything with
+   Fraunces italic as the single flourish, and — unlike both other candidates —
+   the briefing specimen renders LIGHT, as a document on a desk rather than a
+   terminal.
+
+   SCOPING under .cvl-op: Next 16 keeps global stylesheets mounted across
+   client navigation, so unscoped rules would bleed into candidates A and B.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.cvl-op {
+  --bone: #f1efea;
+  --bone-2: #e8e5de;
+  --card: #ffffff;
+  --ink: #1a1a18;
+  --ink-2: #5a5c58;
+  --ink-3: #8b8d87;
+  --line: #e3e0d9;
+  --line-2: #d3cfc6;
+
+  /* Deep forest, not mint. Reads as ink rather than as a highlighter, which is
+     the whole difference between "we are careful" and "we are a startup". */
+  --forest: #17513c;
+  --forest-hover: #0f3d2c;
+  --forest-wash: #e9efea;
+  --clay: #a05e2e;
+  --clay-wash: #f4ece2;
+  --rust: #9a3b2c;
+  --rust-wash: #f6e9e6;
+
+  --sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --display: 'Fraunces', Georgia, serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --r: 18px;
+  --r-sm: 10px;
+  --shadow: 0 1px 2px rgba(26, 26, 24, 0.04), 0 12px 32px -14px rgba(26, 26, 24, 0.14);
+  --shadow-lg: 0 2px 4px rgba(26, 26, 24, 0.04), 0 28px 64px -22px rgba(26, 26, 24, 0.2);
+
+  --gutter: clamp(20px, 5vw, 72px);
+  --max: 1180px;
+
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17.5px;
+  line-height: 1.62;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.cvl-op *,
+.cvl-op *::before,
+.cvl-op *::after {
+  box-sizing: border-box;
+}
+.cvl-op p,
+.cvl-op h1,
+.cvl-op h2,
+.cvl-op h3,
+.cvl-op ul,
+.cvl-op ol,
+.cvl-op figure,
+.cvl-op blockquote {
+  margin: 0;
+  padding: 0;
+}
+.cvl-op ul,
+.cvl-op ol {
+  list-style: none;
+}
+.cvl-op a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Figures are tabular even in the grotesk. A measurement whose digits change
+   width when the value changes is not a measurement you should trust. */
+.cvl-op .n,
+.cvl-op .stat-v {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1;
+}
+.cvl-op .file {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.cvl-op .eyebrow {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+.cvl-op .eyebrow.mute {
+  color: var(--ink-3);
+}
+
+.cvl-op .hold {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+/* Generous vertical rhythm is the direction. Where A packs a band with three
+   kinds of information, C gives one idea the whole screen. */
+.cvl-op section.slab {
+  /* Trimmed from 148px: the generous rhythm IS this direction, but at 148px
+     the page ran 17,260px against candidate A's 10,504px, and an owner
+     comparing three candidates would be judging scroll length rather than
+     design. 104px still reads as spacious next to A's rule-driven density. */
+  padding: clamp(56px, 7vw, 104px) 0;
+}
+.cvl-op section.slab.tight {
+  padding: clamp(44px, 5vw, 76px) 0;
+}
+.cvl-op .slab-head {
+  max-width: 60ch;
+}
+.cvl-op .slab h2 {
+  font-size: clamp(30px, 4.2vw, 52px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  margin-top: 16px;
+  text-wrap: balance;
+}
+.cvl-op .slab .lead {
+  font-size: clamp(17.5px, 1.3vw, 20px);
+  line-height: 1.62;
+  color: var(--ink-2);
+  margin-top: 18px;
+  max-width: 58ch;
+}
+
+/* ═════════════════════ CHROME ═════════════════════ */
+
+.cvl-op .bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(241, 239, 234, 0.82);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.cvl-op .bar-in {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 74px;
+}
+.cvl-op .lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.cvl-op .lockup svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+  flex: none;
+}
+.cvl-op .lockup .word {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.cvl-op .bar .spacer {
+  flex: 1;
+}
+.cvl-op .navlink {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 0.15s;
+}
+.cvl-op .navlink:hover {
+  color: var(--ink);
+}
+.cvl-op .btn-sm {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--card);
+  background: var(--forest);
+  border-radius: 999px;
+  padding: 9px 18px;
+  transition: background 0.15s;
+}
+.cvl-op .btn-sm:hover {
+  background: var(--forest-hover);
+}
+
+/* ═════════════════════ HERO ═════════════════════ */
+
+.cvl-op .hero {
+  padding: clamp(52px, 8vw, 128px) 0 clamp(40px, 5vw, 72px);
+}
+.cvl-op .hero h1 {
+  font-size: clamp(40px, 6.6vw, 84px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  max-width: 21ch;
+  text-wrap: balance;
+}
+/* The one flourish, used exactly twice on the page: here and in the pull
+   quote. Fraunces italic against a tight grotesk is the whole personality. */
+.cvl-op .hero h1 em {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.04em;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+.cvl-op .hero .sub {
+  font-size: clamp(18px, 1.45vw, 21.5px);
+  line-height: 1.58;
+  color: var(--ink-2);
+  margin-top: clamp(22px, 2.4vw, 32px);
+  max-width: 56ch;
+}
+.cvl-op .hero .sub strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.cvl-op .hero-act {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(20px, 3vw, 44px);
+  flex-wrap: wrap;
+  margin-top: clamp(26px, 3vw, 40px);
+}
+
+/* ── capture, as a soft card ── */
+.cvl-op .capture {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  padding: clamp(18px, 2vw, 24px);
+  flex: 1 1 380px;
+  max-width: 480px;
+}
+.cvl-op .capture > .cap-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+.cvl-op .caprow {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.cvl-op input[type='email'] {
+  flex: 1 1 190px;
+  min-width: 0;
+  font-family: var(--sans);
+  font-size: 16.5px;
+  color: var(--ink);
+  background: var(--bone);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.cvl-op input[type='email']::placeholder {
+  color: var(--ink-3);
+}
+.cvl-op input[type='email']:focus {
+  background: var(--card);
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px var(--forest-wash);
+}
+.cvl-op input[type='email']:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 40px var(--bone) inset;
+}
+.cvl-op button.go {
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--card);
+  background: var(--forest);
+  border: 1px solid var(--forest);
+  border-radius: var(--r-sm);
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cvl-op button.go:hover:not(:disabled) {
+  background: var(--forest-hover);
+  border-color: var(--forest-hover);
+}
+.cvl-op button.go:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.cvl-op .fine {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-3);
+  margin-top: 11px;
+}
+.cvl-op .msg {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--forest);
+  margin-top: 10px;
+}
+.cvl-op .msg.bad {
+  color: var(--rust);
+}
+
+.cvl-op .assur {
+  flex: 0 1 260px;
+  padding-top: 4px;
+}
+.cvl-op .assur li {
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  padding: 7px 0;
+}
+.cvl-op .assur svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin-top: 3px;
+  color: var(--forest);
+}
+
+/* ═════════════════════ THE BRIEFING, LIGHT ═════════════════════
+   Both other candidates render the specimen dark. Here it is a document on a
+   desk: white, soft-cornered, lifted. Same content, opposite register. */
+
+.cvl-op .doc {
+  margin-top: clamp(44px, 5.5vw, 84px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.cvl-op .doc-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 20px clamp(20px, 2.4vw, 30px);
+  border-bottom: 1px solid var(--line);
+}
+.cvl-op .doc-head h2 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  margin: 0;
+}
+.cvl-op .doc-head .when {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.cvl-op .doc-head .spacer {
+  flex: 1;
+}
+.cvl-op .chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: var(--bone-2);
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+.cvl-op .item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 16px;
+  padding: 20px clamp(20px, 2.4vw, 30px);
+  border-bottom: 1px solid var(--line);
+}
+.cvl-op .item:last-of-type {
+  border-bottom: 0;
+}
+/* A soft pill of the semantic colour, not a raw dot — quieter, and it carries
+   the word so the colour is never the only signal (accessibility, and BRAND.md
+   semantics: colour marks meaning, never category). */
+.cvl-op .badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+  padding: 5px 11px;
+  white-space: nowrap;
+  align-self: start;
+  margin-top: 1px;
+}
+.cvl-op .badge.lift {
+  color: var(--forest);
+  background: var(--forest-wash);
+}
+.cvl-op .badge.leak {
+  color: var(--clay);
+  background: var(--clay-wash);
+}
+.cvl-op .badge.broken {
+  color: var(--rust);
+  background: var(--rust-wash);
+}
+.cvl-op .badge.quiet {
+  color: var(--ink-2);
+  background: var(--bone-2);
+}
+.cvl-op .item p {
+  font-size: 17px;
+  line-height: 1.52;
+}
+.cvl-op .item .where {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.cvl-op .doc-foot {
+  padding: 18px clamp(20px, 2.4vw, 30px);
+  background: var(--bone);
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+/* ═════════════════════ PULL QUOTE ═════════════════════
+   The second and last use of Fraunces. One statement, the whole width,
+   nothing else on screen — the move C makes that neither A nor B does. */
+
+.cvl-op .pull {
+  padding: clamp(56px, 7.5vw, 104px) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cvl-op .pull blockquote {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(26px, 4.1vw, 50px);
+  line-height: 1.16;
+  letter-spacing: -0.024em;
+  max-width: 34ch;
+  text-wrap: balance;
+}
+.cvl-op .pull blockquote b {
+  font-weight: 400;
+  color: var(--forest);
+}
+.cvl-op .pull .attr {
+  font-size: 14.5px;
+  color: var(--ink-3);
+  margin-top: 28px;
+}
+
+/* ═════════════════════ STATS ═════════════════════ */
+
+.cvl-op .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(30px, 3.6vw, 48px);
+}
+.cvl-op .stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 24px;
+}
+.cvl-op .stat-v {
+  display: block;
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.cvl-op .stat-v u {
+  text-decoration: none;
+  font-size: 0.4em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  margin-left: 3px;
+}
+.cvl-op .stat.hero-stat .stat-v {
+  color: var(--forest);
+}
+.cvl-op .stat p {
+  font-size: 15.5px;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+.cvl-op .stat .file {
+  display: block;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ink-3);
+  margin-top: 10px;
+  overflow-wrap: break-word;
+}
+.cvl-op .klass {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin-bottom: 14px;
+}
+.cvl-op .klass.measured {
+  color: var(--forest);
+  background: var(--forest-wash);
+}
+.cvl-op .klass.indexed {
+  color: var(--clay);
+  background: var(--clay-wash);
+}
+
+/* ═════════════════════ RECEIPTS ═════════════════════
+   Quiet, not a printed appendix (A) and not a test report (B): a checked list
+   with the enforcement point set small underneath. Same facts, third register. */
+
+.cvl-op .receipts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 0 clamp(28px, 4vw, 64px);
+  margin-top: clamp(30px, 3.6vw, 48px);
+}
+.cvl-op .receipts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cvl-op .receipts svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  margin-top: 4px;
+  color: var(--forest);
+}
+.cvl-op .receipts p {
+  font-size: 16.5px;
+  line-height: 1.52;
+}
+.cvl-op .receipts .file {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+  margin-top: 9px;
+  overflow-wrap: break-word;
+}
+
+/* ═════════════════════ SURFACES ═════════════════════ */
+
+.cvl-op .surfaces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(26px, 3vw, 38px);
+}
+.cvl-op .surface {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 26px;
+}
+.cvl-op .surface-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 11px;
+}
+.cvl-op .surface h3 {
+  font-size: 19.5px;
+  font-weight: 600;
+  letter-spacing: -0.026em;
+}
+.cvl-op .route {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--forest);
+  background: var(--forest-wash);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.cvl-op .surface p {
+  font-size: 16px;
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+/* A limitation lives in the card, styled as an aside rather than a warning —
+   confident products say the hard part calmly. */
+.cvl-op .limit {
+  margin-top: 14px;
+  padding: 13px 15px;
+  background: var(--bone);
+  border-radius: var(--r-sm);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.cvl-op .limit b {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 5px;
+}
+.cvl-op .group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(34px, 4vw, 56px);
+}
+.cvl-op .group .eyebrow.mute {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 14.5px;
+}
+
+/* ═════════════════════ LEDGER ═════════════════════ */
+
+.cvl-op .cmp {
+  margin-top: clamp(30px, 3.6vw, 48px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.cvl-op .crow {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.64fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(14px, 2.4vw, 36px);
+  padding: 22px clamp(20px, 2.4vw, 30px);
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.cvl-op .crow:last-child {
+  border-bottom: 0;
+}
+.cvl-op .crow.head {
+  background: var(--bone);
+  padding: 14px clamp(20px, 2.4vw, 30px);
+}
+.cvl-op .cstage {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+}
+.cvl-op .cusual {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.cvl-op .cours {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.cvl-op .soon {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--clay);
+  background: var(--clay-wash);
+  border-radius: 999px;
+  padding: 3px 9px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+/* ═════════════════════ STEPS ═════════════════════ */
+
+.cvl-op .steps {
+  display: grid;
+  gap: clamp(14px, 1.8vw, 20px);
+  margin-top: clamp(30px, 3.6vw, 48px);
+}
+.cvl-op .step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(16px, 2.4vw, 30px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: clamp(20px, 2.4vw, 30px);
+  align-items: start;
+}
+.cvl-op .step-n {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--card);
+  font-size: 15.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.cvl-op .step h3 {
+  font-size: clamp(19px, 1.7vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+}
+.cvl-op .step h3 code {
+  font-family: var(--mono);
+  font-size: 0.76em;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.cvl-op .step p {
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin-top: 9px;
+}
+.cvl-op .snip {
+  margin-top: clamp(20px, 2.4vw, 28px);
+  background: #16181a;
+  color: #e7e6e1;
+  border-radius: var(--r);
+  padding: 20px 22px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.8;
+  white-space: pre;
+  overflow-x: auto;
+}
+.cvl-op .snip .t {
+  color: #86c2a4;
+}
+.cvl-op .snip .a {
+  color: #d9ad6d;
+}
+.cvl-op .snip-note {
+  font-size: 14px;
+  color: var(--ink-3);
+  margin-top: 12px;
+}
+
+/* ═════════════════════ FUNNEL ═════════════════════ */
+
+.cvl-op .funnel {
+  margin-top: clamp(28px, 3.2vw, 42px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.cvl-op .funnel-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 19px clamp(20px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--line);
+}
+.cvl-op .funnel-head h3 {
+  font-size: 18.5px;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+}
+.cvl-op .funnel-head .spacer {
+  flex: 1;
+}
+.cvl-op .funnel-body {
+  padding: clamp(18px, 2.2vw, 26px);
+}
+.cvl-op .fr {
+  display: grid;
+  grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) minmax(70px, auto);
+  gap: 16px;
+  align-items: center;
+  padding: 8px 0;
+}
+.cvl-op .fname {
+  font-size: 15.5px;
+}
+.cvl-op .ftrack {
+  height: 26px;
+  background: var(--bone-2);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+.cvl-op .fbar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--forest);
+  border-radius: 6px;
+}
+.cvl-op .fval {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  text-align: right;
+}
+.cvl-op .fconv {
+  font-size: 13px;
+  color: var(--ink-3);
+  padding: 2px 0 8px 166px;
+}
+.cvl-op .funnel-note {
+  padding: 16px clamp(20px, 2.4vw, 28px);
+  background: var(--bone);
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-3);
+}
+/* Gate closed: say so, calmly, in the same card language. */
+.cvl-op .nodata {
+  margin-top: clamp(28px, 3.2vw, 42px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--clay);
+  border-radius: var(--r);
+  padding: clamp(24px, 3vw, 38px);
+}
+.cvl-op .nodata p {
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.cvl-op .nodata p + p {
+  margin-top: 14px;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+/* ═════════════════════ PLATES ═════════════════════ */
+
+.cvl-op .plates {
+  display: grid;
+  gap: clamp(28px, 3.4vw, 48px);
+  margin-top: clamp(30px, 3.6vw, 48px);
+}
+.cvl-op figure.plate {
+  margin: 0;
+}
+.cvl-op .frame {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  background: #16181a;
+}
+.cvl-op .frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cvl-op figcaption {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 72ch;
+}
+.cvl-op figcaption strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ═════════════════════ HORIZON ═════════════════════ */
+
+.cvl-op .hz {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(30px, 3.6vw, 48px);
+}
+.cvl-op .hz > div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 28px;
+}
+.cvl-op .hz h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cvl-op .hz li {
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.cvl-op .hz li:last-child {
+  border-bottom: 0;
+}
+.cvl-op .hz p.note {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  margin-top: 16px;
+}
+
+/* ═════════════════════ FAQ ═════════════════════ */
+
+.cvl-op .qa {
+  margin-top: clamp(30px, 3.6vw, 48px);
+  display: grid;
+  gap: clamp(14px, 1.6vw, 18px);
+}
+.cvl-op .qa > div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: clamp(20px, 2.2vw, 28px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(16px, 3vw, 44px);
+}
+.cvl-op .qa h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.026em;
+  line-height: 1.3;
+}
+.cvl-op .qa p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ═════════════════════ CTA ═════════════════════ */
+
+.cvl-op .cta {
+  padding: 0 var(--gutter) clamp(40px, 5vw, 72px);
+}
+.cvl-op .cta-in {
+  max-width: var(--max);
+  margin: 0 auto;
+  background: var(--forest);
+  color: #eef3ef;
+  border-radius: clamp(20px, 2.6vw, 30px);
+  padding: clamp(44px, 6vw, 88px) clamp(24px, 5vw, 76px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 60px);
+  align-items: end;
+}
+.cvl-op .cta h2 {
+  font-size: clamp(30px, 4.2vw, 52px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.036em;
+  max-width: 20ch;
+  color: #ffffff;
+}
+.cvl-op .cta .lead {
+  font-size: clamp(17px, 1.25vw, 19.5px);
+  line-height: 1.6;
+  color: #b8ccc0;
+  margin-top: 18px;
+  max-width: 42ch;
+}
+.cvl-op .cta-demo {
+  display: inline-block;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+  padding-bottom: 3px;
+  margin-top: 22px;
+}
+.cvl-op .cta-demo:hover {
+  border-color: #ffffff;
+}
+.cvl-op .cta .capture {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+  max-width: none;
+}
+.cvl-op .cta .cap-label {
+  color: #b8ccc0;
+}
+.cvl-op .cta input[type='email'] {
+  background: rgba(0, 0, 0, 0.22);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+.cvl-op .cta input[type='email']::placeholder {
+  color: #8fa899;
+}
+.cvl-op .cta input[type='email']:focus {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: #ffffff;
+  box-shadow: none;
+}
+.cvl-op .cta input[type='email']:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff;
+  -webkit-box-shadow: 0 0 0 40px #12402f inset;
+}
+.cvl-op .cta button.go {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--forest);
+}
+.cvl-op .cta button.go:hover:not(:disabled) {
+  background: #e6efe9;
+  border-color: #e6efe9;
+}
+.cvl-op .cta .fine {
+  color: #8fa899;
+}
+.cvl-op .cta .msg {
+  color: #ffffff;
+}
+.cvl-op .cta .msg.bad {
+  color: #ffc9c2;
+}
+
+/* ═════════════════════ FOOT ═════════════════════ */
+
+.cvl-op .foot {
+  border-top: 1px solid var(--line);
+  padding: 30px 0 48px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14.5px;
+  color: var(--ink-3);
+}
+.cvl-op .foot .spacer {
+  flex: 1;
+}
+
+/* ═════════════════════ RESPONSIVE ═════════════════════ */
+
+@media (max-width: 900px) {
+  .cvl-op .cta-in,
+  .cvl-op .qa > div {
+    grid-template-columns: 1fr;
+  }
+  .cvl-op .crow {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .cvl-op .crow.head {
+    display: none;
+  }
+  .cvl-op .cusual::before,
+  .cvl-op .cours::before {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .cvl-op .cusual::before {
+    content: 'Usual stack';
+  }
+  .cvl-op .cours::before {
+    content: 'Convertlyft';
+    color: var(--forest);
+  }
+  .cvl-op .fconv {
+    padding-left: 0;
+  }
+  .cvl-op .fr {
+    grid-template-columns: minmax(84px, 112px) minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 620px) {
+  .cvl-op {
+    font-size: 16.5px;
+  }
+  .cvl-op .bar-in {
+    height: 64px;
+    gap: 14px;
+  }
+  .cvl-op .navlink {
+    display: none;
+  }
+  .cvl-op .item {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .cvl-op .badge {
+    justify-self: start;
+  }
+  .cvl-op .step {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cvl-op * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

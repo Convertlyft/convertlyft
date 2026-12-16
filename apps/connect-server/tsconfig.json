@@ -1,0 +1,30 @@
+{
+  // The gate this workspace never had.
+  //
+  // `npm run typecheck` walks the workspaces with `--if-present`, and this one
+  // carried neither a tsconfig nor a script — so it was silently skipped, and
+  // `tsconfig.root.json` includes only `scripts/**` and `vitest.config.ts`.
+  // Every line of TypeScript here was therefore seen only by esbuild's type
+  // STRIPPING, which removes annotations without checking them.
+  //
+  // That is the wrong process to leave unchecked. This one holds the GitHub App
+  // private key, the Google broker credentials and the vault; it is the highest
+  // privilege in the repo and it had the least static checking.
+  //
+  // NO STRICTNESS IS RELAXED. This extends the same base every other workspace
+  // extends — `strict` and `noUncheckedIndexedAccess` included. A tsconfig with
+  // the checks turned down to make it pass would be worse than no gate at all,
+  // because it would read as coverage.
+  //
+  // `.ts` EXTENSIONS ON RELATIVE IMPORTS. This workspace runs under Node's
+  // native type stripping (`node server.ts`), which resolves specifiers exactly
+  // as written and so requires the extension. `allowImportingTsExtensions` is
+  // what lets tsc accept the same spelling; it needs `noEmit`, which the base
+  // already sets.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  },
+  "include": ["server.ts", "lib", "tests"]
+}

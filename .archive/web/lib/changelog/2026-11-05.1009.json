@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-05.1009",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "One visit everywhere: cvl_kpi with a source or campaign filter, a part day or internal traffic, cvl_explain's populations and the Errors crash-free rate now count the visits that started in the window, likely bots left out, as Home and unfiltered cvl_kpi already did (a source or campaign filter matches the visit's entry tags). Their errored_sessions are visits with an uncaught error."
+  ],
+  "note": "CVL-388 QA-072 (#1009). Moved from the API_CHANGELOG array after #1049; version per the 2026-11-05.<PR#> rule. No route moved."
+}

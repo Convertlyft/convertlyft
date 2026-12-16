@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2546",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_click_map (new, read, sessions:read): one page’s clicks element by element, as the Heatmaps page counts them. path (required), device (desktop or mobile, phones and tablets; default desktop), kind (click, rage or dead; default click), from and to (UTC days, at most 366). clicks and the visits behind them; elements, most clicked first (at most 200), each with key (the tag’s own element key), clicks and spots ([x, y, clicks] in a 64 by 64 grid over the element’s box). For kind click, the 50 most-clicked elements also carry visits, visitors and converted, and converted_means says converted in the site’s words; null elsewhere. status is ready, no_clicks or not_recording (the site’s tag stores no click positions: not a zero). since, recording, last_day, sample, clicks_scaled and capped_today as the Heatmaps page reads them. Refused with code bad_path, bad_device, bad_kind or bad_window. Also GET /api/tools/cvl_click_map."
+  ],
+  "note": "CVL-898 (#2546), versioned above master's newest so it sorts last. The tool is appended at the end of the published list. No PAT route moved, so the fingerprint is unchanged."
+}

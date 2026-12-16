@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-05.994",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_issue_detail: joined lists the reports of the same problem joined into this error ({fingerprint, auto}; auto = joined by us: the same words from the same file), and fix_verdict says a fix on the clock: watching (visits_since_fix, seen_since_fix, expected_at_old_rate, modelled), stayed_fixed, came_back or seen_after_merge.",
+    "Error alerts say \"Getting worse\" (was \"Escalating\"), the word the Errors room uses.",
+    "cvl_issue_detail fix_verdict.word: the owner's word for a fix, the same in the Errors room and the to-do list: Fixed — checking (claimed, still checked), Confirmed fixed (the check says so) or Came back."
+  ],
+  "note": "CVL-388 S20-3 (#994), its own entry (append-only). No route moved."
+}

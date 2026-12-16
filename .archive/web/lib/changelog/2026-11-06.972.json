@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-06.972",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_audit reads the latest full crawl: a newer list re-check, a 0-page run or a crawl still running never replaces it (full_run names it then), and a re-check clears an issue it no longer finds on the pages it read. Each finding carries lane (you_fix, developer, not_a_problem), with lanes counts. Checks that are not ranking factors or fire on every page of a template are off, and an outside link a bot wall answered is not a broken link. run.score is deprecated (still sent).",
+    "cvl_seo_audit leaves out pages where a finding is expected (a noindex on checkout, cart, thank-you or account pages), as Site audit does, and lists those issues in expected (id, pages); an issue only on such pages is not in findings or counts.",
+    "cvl_seo_issue_not_a_problem is new (POST /api/tools/cvl_seo_issue_not_a_problem): the same row as cvl_seo_issue_on_purpose, which is deprecated and keeps working until 2026-11-18."
+  ],
+  "note": "CVL-388 S3 (#972), its own entry, versioned above master's top 2026-11-05.994 (a .<PR#> suffix compares as a number, so .972 sat below it)."
+}

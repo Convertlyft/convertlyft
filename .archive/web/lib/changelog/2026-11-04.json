@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-04",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "GET /api/funnel-report and a funnel’s public share page: the leak floor (threshold) is the platform floor (30) or the workspace’s own higher one, as the KPI and vitals reports are; a lower leak_min_sample no longer marks thin data sufficient or a step leakiest."
+  ],
+  "note": "CVL-388 (owner grill Q4: one floor everywhere, #1041). Version assigned by the Orchestrator; moved from the API_CHANGELOG array after #1049. No route moved."
+}

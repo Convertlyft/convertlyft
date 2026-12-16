@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-12.1280",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_rank: each row carries landing (results of visits on the page Google shows, 56 days; the site's rate with estimated: true when the page has under 30 visits); depth (how deep the market is checked); suggest_to_track (up to 10 Search Console searches at positions 4–20 not tracked yet and not the brand, money pages first) with search_console_window.",
+    "cvl_seo_set_competitor_state: state accepts hidden, the plain name for dismissed (dismissed keeps working)."
+  ],
+  "note": "CVL-388 S25 MCP half (#1280). No route moved, so the fingerprint is unchanged."
+}

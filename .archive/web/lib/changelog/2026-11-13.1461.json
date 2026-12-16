@@ -1,0 +1,11 @@
+{
+  "version": "2026-11-13.1461",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_draft_publish is new (write, seo:write; REST POST /api/tools/cvl_seo_draft_publish): marks one of this site's page drafts published, as the SEO room's Mark published. draft_id is required; url is where it went live (http(s) on the site's own host, www folded; a subdomain, port, user name or password is refused), else the address it has or its page's. Answers {evidence, draft_id, status: published, published_url, published_at, published_via (manual | crawl), changed, closed {brief, opportunities}}. Idempotent: the same call again answers changed: false. A draft this site does not hold is refused with code not_found. A draft for a page that exists closes its SEO to-do and brief at once; one for a new page closes them once a crawl finds the page live with the draft's title and H1. A finished crawl also publishes a draft by itself (published_via crawl) only when the page now has the draft's title and H1 and did not when the draft was made; a new-page draft with no address is published at the one crawled page that has its title and H1 (none or several: nothing); a draft with no H1, or made before this change for an existing page, is never published by the crawl.",
+    "cvl_seo_brief: reading a Ready brief now marks it opened (the first read only), as opening it in the SEO room does; its description says so and the spec declares the one column it may set (readMarks: [opened_at]). It stays a read; its answer is unchanged.",
+    "cvl_seo_draft: page_url follows the same own-domain rule as cvl_seo_draft_publish (a port, user name or password is now refused with bad_request).",
+    "cvl_seo_opportunities: a search the SEO chain no longer suggests is left out (it was deleted before; it keeps its first day when it returns, and any act on it brings it back), acted can now be done (its page shipped), and counts.ready leaves out done briefs. cvl_seo_flow: the briefs step's ready count leaves out done briefs. cvl_seo_drafts: one draft by id also answers publishedVia (manual | crawl | null)."
+  ],
+  "note": "CVL-446 seo badges (#1461). No PAT route moved, so the fingerprint is unchanged."
+}

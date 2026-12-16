@@ -1,0 +1,12 @@
+{
+  "version": "2026-10-26",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_funnel_report and GET /api/reports/funnel: a steps funnel counts VISITS, each visit’s own journey (as Shopify counts sessions), not unique people: each step carries visits, and people stays as the same number for older clients; a journey that spans two visits is not joined, and an event with no visit is left out. A landing visit counts — a step may match the same moment as the step before it when it only narrows a plain step (any page → a service page) or can never match the same event — so counts of later steps can rise against the same funnel before this date. With no funnel_id and no steps it counts the site’s main funnel (set up for its site type). A step may be a page group (page_type, on a pageview step) or count more events (or_events). device takes phones (tablets included) and computers; mobile, tablet and desktop still work. The answer adds verdict and most_lost, and sent_events beside unknown_events. A site too big to count live over the window is refused with code window_too_large (HTTP 400) and a day that fits, never scanned.",
+    "cvl_funnels_list and GET /api/funnels: default_funnel names the main funnel; each funnel carries kind, main_funnel and needs_fixing (the events it names that the site has never sent, and the reason). A save naming a never-sent event is refused with the events the site does send.",
+    "cvl_issues_list: each row carries people (distinct visitors who hit it, all time, joined groups included, internal traffic left out).",
+    "cvl_issue_detail: for a file that failed to load, fix_instruction names the file, the page and the browser of its latest occurrence.",
+    "Errors rules 2026-10-18: a crypto wallet or browser extension script injected into the page is placed as the browser's (owner browser), not the site's own code."
+  ],
+  "note": "CVL-388 S16 (#991). 2026-10-25 is served (b5ee0d2c, ~01:52Z 10-19), so this is the next day. No route moved."
+}

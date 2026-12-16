@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1438",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Dry runs (dry_run: true) of the research tools, cvl_run_crawl, cvl_seo_make_brief and cvl_seo_run_flow: allowance (new, object or null) — the plan allowance the action uses, counted as its gate counts: {kind, name, uses, at_most, used, limit, building, left, left_after, fits}. building is the briefs in flight, which hold their place, so left is what the gate leaves. cvl_seo_make_brief uses one of the month's SEO content briefs (kind page_plans), or none when it hands back a brief from the last 7 days or rebuilds one already counted this month; with force it is at most one. cvl_seo_run_flow uses up to 5 per market (at_most: true), and fits while one fits, since the chain makes what fits. allowance is null when nothing gates the action: research tools and cvl_run_crawl, or a plan with no limit for it. No credit figure is part of it. Other field names and types are unchanged."
+  ],
+  "note": "CVL-446 #7 (#1438), replacing #1436 per CVL-448. No PAT route moved, so the fingerprint is unchanged."
+}

@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-11.1245",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_issue_on_purpose and cvl_seo_issue_not_a_problem (MCP and REST /api/tools/*): the old answer keys ok, issueId and onPurpose are back as deprecated aliases beside the new ones, on the preview and the applied answer: ok is applied, issueId is issue, onPurpose is after. Deprecated, removed after 2026-11-20."
+  ],
+  "note": "S0b: deprecate with a 30-day alias, not remove (#1245). No route moved, so the fingerprint is unchanged."
+}

@@ -1,0 +1,1182 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   DIRECTION A · "THE BRIEFING"
+   Candidate identity for the 2026-08-14 brand overhaul.
+
+   THE ARGUMENT. The product's deliverable is a written morning briefing, so
+   the brand is a publication rather than a dashboard. Every one of the ten
+   incumbents named in the pitch deck is a dark product-marketing site; a
+   warm printed page is the only move that escapes the whole category at
+   once. It also does the positioning work for free: print hierarchy, tabular
+   figures, hairline rules and a source line under every number look like
+   somebody who counts carefully — which is the actual claim.
+
+   ANTI-REFERENCE. The incumbent site (apps/web/app/home-draft.css): navy
+   [removed when published: a note that named a real site or a private business detail]
+   column, identical section rhythm for 3,645px. Nothing here inherits from
+   it. Dark is not abandoned — it is demoted to the specimen plates and the
+   product itself, where it belongs.
+
+   SCOPING. Next 16 keeps global stylesheets mounted across client
+   navigations (node_modules/next/dist/docs/01-app/01-getting-started/
+   11-css.md), so all three candidates are scoped under a unique root class
+   or they bleed into one another. Everything below lives under .cvl-brief.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.cvl-brief {
+  /* ── ink on paper ──
+     Warm newsprint, not white: #F4F1E9 has enough yellow to read as stock
+     rather than as an unstyled document. The ink is warm near-black — a true
+     #000 on cream reads as a printing error. */
+  --paper: #f4f1e9;
+  --paper-2: #ece7db;
+  --paper-3: #e3ddcd;
+  --ink: #14130f;
+  --ink-2: #4a463c;
+  --ink-3: #7c7669;
+  --rule: #d7d1c2;
+  --rule-2: #bdb5a2;
+
+  /* Semantic ink. BRAND.md's system survives the reskin — green = lift,
+     amber = leak, red = broken — but as PRINTED inks: deep, low-chroma,
+     legible on cream. Tailwind emerald and the old mint are both gone. */
+  --lift: #14543c;
+  --lift-tint: #e2ebe1;
+  --leak: #8a5a11;
+  --leak-tint: #f2e9d4;
+  --broken: #8e2c1e;
+  --broken-tint: #f3e2dc;
+  /* The one non-semantic accent: masthead rule + stamps. Editorial red. */
+  --stamp: #ad3823;
+
+  /* The dark world, kept for specimen plates so the product still reads as
+     the product. This is where the incumbent navy is allowed to live. */
+  --plate: #14171b;
+  --plate-2: #1d2126;
+  --plate-ink: #eceae3;
+  --plate-ink-2: #9a978d;
+  --plate-rule: #2c3138;
+
+  --serif: 'Instrument Serif', 'Times New Yorker', Georgia, serif;
+  --text: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --measure: 68ch;
+  --gutter: clamp(20px, 4vw, 64px);
+  --max: 1320px;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: oldstyle-nums;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.cvl-brief *,
+.cvl-brief *::before,
+.cvl-brief *::after {
+  box-sizing: border-box;
+}
+
+.cvl-brief p,
+.cvl-brief h1,
+.cvl-brief h2,
+.cvl-brief h3,
+.cvl-brief h4,
+.cvl-brief ul,
+.cvl-brief ol,
+.cvl-brief figure,
+.cvl-brief blockquote {
+  margin: 0;
+  padding: 0;
+}
+.cvl-brief ul,
+.cvl-brief ol {
+  list-style: none;
+}
+
+.cvl-brief a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Figures are ALWAYS lining + tabular, everywhere, no exceptions. A number
+   on this page is a measurement; measurements line up. The body text runs
+   oldstyle so that prose numerals sit in the text rather than shouting. */
+.cvl-brief .fig,
+.cvl-brief .mono,
+.cvl-brief .label,
+.cvl-brief .stat-n,
+.cvl-brief .rule-n {
+  font-family: var(--mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+}
+
+/* ── the standing label: mono, caps, tracked. Every section, plate, caption
+   and source line wears this, and it is the single most identity-carrying
+   detail on the page. ── */
+.cvl-brief .label {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 1;
+}
+.cvl-brief .label-ink {
+  color: var(--ink);
+}
+.cvl-brief .label-stamp {
+  color: var(--stamp);
+}
+
+/* ─────────────────────────── measure ─────────────────────────── */
+
+.cvl-brief .sheet {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* A section opens with a hairline and a tracked mono kicker sitting ON the
+   rule — the print convention that replaces the incumbent's identical
+   h2-then-lead rhythm. */
+.cvl-brief .band {
+  border-top: 1px solid var(--rule);
+  padding: clamp(44px, 6vw, 88px) 0;
+}
+.cvl-brief .band-heavy {
+  border-top: 2px solid var(--ink);
+}
+.cvl-brief .kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: clamp(22px, 3vw, 38px);
+}
+.cvl-brief .kicker::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+  transform: translateY(-3px);
+}
+
+/* ═════════════════════════ MASTHEAD ═════════════════════════ */
+
+.cvl-brief .masthead {
+  border-bottom: 1px solid var(--rule);
+}
+.cvl-brief .masthead-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0 18px;
+}
+.cvl-brief .masthead-side {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.cvl-brief .masthead-side.right {
+  justify-content: flex-end;
+}
+
+/* The wordmark IS the mark. A publication has a masthead, not a logo — which
+   also retires the incumbent 27px c-lift glyph whose 3px detached chevron
+   rendered as an apostrophe ("C' convertlyft") in the shipped header. */
+.cvl-brief .wordmark {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  white-space: nowrap;
+}
+.cvl-brief .stamp {
+  width: 0.66em;
+  height: 0.66em;
+  flex: none;
+  display: block;
+}
+.cvl-brief .masthead-link {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--rule-2);
+  transition: color 0.15s, border-color 0.15s;
+}
+.cvl-brief .masthead-link:hover {
+  color: var(--stamp);
+  border-color: var(--stamp);
+}
+
+/* ═════════════════════════ HERO ═════════════════════════ */
+
+.cvl-brief .hero {
+  padding: clamp(40px, 6vw, 76px) 0 clamp(36px, 5vw, 64px);
+}
+
+/* The one moment on the page. Instrument Serif is a display cut and is used
+   [removed when published: a note that named a real site or a private business detail]
+   replaces. Leading below 1 is deliberate and only safe on a face this
+   high-contrast. */
+.cvl-brief .hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(46px, 8.4vw, 112px);
+  line-height: 0.92;
+  letter-spacing: -0.024em;
+  max-width: 19ch;
+  text-wrap: balance;
+}
+.cvl-brief .hero h1 em {
+  font-style: italic;
+  color: var(--lift);
+}
+
+.cvl-brief .hero-under {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 72px);
+  margin-top: clamp(28px, 3.6vw, 46px);
+  padding-top: clamp(22px, 2.6vw, 32px);
+  border-top: 1px solid var(--rule);
+  align-items: start;
+}
+.cvl-brief .standfirst {
+  font-size: clamp(19px, 1.5vw, 22px);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+.cvl-brief .standfirst strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ── the subscribe block, set as a publication's subscription card ── */
+.cvl-brief .subscribe {
+  border: 1px solid var(--rule-2);
+  background: var(--paper-2);
+  padding: clamp(18px, 2vw, 26px);
+}
+.cvl-brief .subscribe .label {
+  display: block;
+  margin-bottom: 12px;
+}
+.cvl-brief .subscribe-fine {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  color: var(--ink-3);
+  margin-top: 12px;
+}
+
+/* Form controls, editorial: no rounded corners, no shadow, a rule under the
+   field. Chrome's autofill yellow is overridden or the cream palette breaks. */
+.cvl-brief .field-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.cvl-brief input[type='email'] {
+  flex: 1 1 190px;
+  min-width: 0;
+  font-family: var(--text);
+  font-size: 17px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+  border-radius: 0;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.cvl-brief input[type='email']::placeholder {
+  color: var(--ink-3);
+}
+.cvl-brief input[type='email']:focus {
+  border-color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--stamp);
+}
+.cvl-brief input[type='email']:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 40px var(--paper) inset;
+}
+
+.cvl-brief button.set {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cvl-brief button.set:hover:not(:disabled) {
+  background: var(--stamp);
+  border-color: var(--stamp);
+}
+.cvl-brief button.set:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.cvl-brief .form-msg {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  margin-top: 10px;
+  color: var(--lift);
+}
+.cvl-brief .form-msg.bad {
+  color: var(--broken);
+}
+
+/* ═════════════════ THE SPECIMEN BRIEFING (hero plate) ═════════════════ */
+
+/* This is where dark earns its place: the briefing is a thing the product
+   emits, so it is rendered as an artefact laid on the page, not as the page.
+   It also demonstrates the product in the hero, which the incumbent site
+   never does — its only visual was a grey box of 11px text. */
+.cvl-brief .specimen {
+  background: var(--plate);
+  color: var(--plate-ink);
+  border: 1px solid var(--plate);
+  box-shadow: 14px 14px 0 var(--paper-3);
+  margin-top: clamp(34px, 4vw, 56px);
+}
+.cvl-brief .specimen-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 15px clamp(16px, 2vw, 26px);
+  border-bottom: 1px solid var(--plate-rule);
+}
+.cvl-brief .specimen-head .label {
+  color: var(--plate-ink-2);
+}
+.cvl-brief .specimen-head .spec-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--plate-ink);
+  font-weight: 600;
+}
+.cvl-brief .specimen-head .spacer {
+  flex: 1;
+}
+.cvl-brief .badge {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  padding: 4px 7px;
+  color: var(--plate-ink-2);
+}
+
+.cvl-brief .finding {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 14px;
+  padding: 16px clamp(16px, 2vw, 26px);
+  border-bottom: 1px solid var(--plate-rule);
+}
+.cvl-brief .finding:last-child {
+  border-bottom: 0;
+}
+/* A square, not a dot. Print marks are square; it also distinguishes the
+   semantic swatch from every SaaS status dot in existence. */
+.cvl-brief .swatch {
+  width: 9px;
+  height: 9px;
+  margin-top: 7px;
+  flex: none;
+}
+.cvl-brief .swatch.lift {
+  background: #4e9b73;
+}
+.cvl-brief .swatch.leak {
+  background: #c98a2b;
+}
+.cvl-brief .swatch.broken {
+  background: #c4635a;
+}
+.cvl-brief .swatch.quiet {
+  background: var(--plate-ink-2);
+}
+.cvl-brief .finding-kind {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--plate-ink-2);
+  margin-bottom: 5px;
+}
+.cvl-brief .finding p {
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--plate-ink);
+}
+.cvl-brief .finding-path {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--plate-ink-2);
+  margin-top: 7px;
+  letter-spacing: 0.02em;
+}
+.cvl-brief .specimen-foot {
+  padding: 14px clamp(16px, 2vw, 26px);
+  border-top: 1px solid var(--plate-rule);
+  background: var(--plate-2);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--plate-ink-2);
+}
+
+/* ═════════════════════ BY THE NUMBERS ═════════════════════ */
+
+/* Every figure carries its source directly beneath it. That is the page's
+   whole thesis rendered as a layout rule, and it is why a number can appear
+   on this page at all (CLAUDE.md: numbers come from scripts, the model
+   narrates; a numeral not present in a typed payload blocks publication). */
+.cvl-brief .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+.cvl-brief .stat {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 20px 22px 18px;
+}
+.cvl-brief .stat-n {
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  display: block;
+}
+.cvl-brief .stat-n small {
+  font-size: 0.44em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin-left: 3px;
+  color: var(--ink-2);
+}
+.cvl-brief .stat-k {
+  display: block;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.cvl-brief .stat-src {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  word-break: break-word;
+}
+.cvl-brief .ev {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 6px;
+  border: 1px solid var(--rule-2);
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+.cvl-brief .ev.measured {
+  border-color: var(--lift);
+  color: var(--lift);
+}
+.cvl-brief .ev.indexed {
+  border-color: var(--leak);
+  color: var(--leak);
+}
+
+/* ═════════════════════ THE LEDGER ═════════════════════ */
+
+.cvl-brief .band h2,
+.cvl-brief .cta h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 4.4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.cvl-brief .lead {
+  font-size: clamp(18px, 1.35vw, 20.5px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 62ch;
+  margin-top: 20px;
+}
+
+/* Rules only — no fills, no zebra, no rounded card. The incumbent shipped
+   this argument as a dark 12px table inside a horizontal scroller; here it is
+   a proper editorial comparison that reflows to stacked entries on mobile. */
+.cvl-brief .ledger {
+  margin-top: clamp(28px, 3.4vw, 44px);
+  border-top: 2px solid var(--ink);
+}
+.cvl-brief .lrow {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.7fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(14px, 2.4vw, 40px);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+.cvl-brief .lrow-head {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-2);
+}
+.cvl-brief .lstage {
+  font-family: var(--serif);
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.cvl-brief .lusual {
+  color: var(--ink-3);
+  font-size: 16.5px;
+  line-height: 1.5;
+  font-style: italic;
+}
+.cvl-brief .lours {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.cvl-brief .soon {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--leak);
+  border: 1px solid var(--leak);
+  padding: 2px 6px;
+  margin-left: 8px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+/* ═════════════════════ RECEIPTS ═════════════════════ */
+
+/* The centrepiece and the honest differentiator: a guarantee is worth what
+   its enforcement point is worth, so the file path is set as visible
+   apparatus rather than hidden in a trust page nobody reaches. */
+.cvl-brief .receipts {
+  margin-top: clamp(28px, 3.4vw, 44px);
+  columns: 2;
+  column-gap: clamp(28px, 4vw, 72px);
+  column-rule: 1px solid var(--rule);
+}
+.cvl-brief .receipt {
+  break-inside: avoid;
+  padding: 0 0 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 12px;
+}
+.cvl-brief .rule-n {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--stamp);
+  letter-spacing: 0.04em;
+  padding-top: 5px;
+}
+.cvl-brief .receipt p {
+  font-size: 16.5px;
+  line-height: 1.5;
+}
+.cvl-brief .enforced {
+  display: block;
+  margin-top: 9px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+  color: var(--lift);
+  word-break: break-word;
+}
+
+/* ═════════════════════ SURFACES ═════════════════════ */
+
+.cvl-brief .group-rule {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: clamp(30px, 3.6vw, 46px) 0 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-2);
+}
+.cvl-brief .group-rule:first-of-type {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.cvl-brief .surfaces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0 clamp(24px, 3.4vw, 56px);
+}
+.cvl-brief .surface {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cvl-brief .surface h3 {
+  font-family: var(--serif);
+  font-size: clamp(21px, 1.8vw, 25px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cvl-brief .surface h3 code {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.cvl-brief .surface p {
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin-top: 9px;
+}
+/* The caveat is not fine print hidden at the bottom — it sits with the thing
+   it qualifies, marked. This is the trust posture made visual. */
+.cvl-brief .caveat {
+  margin-top: 11px;
+  padding-left: 13px;
+  border-left: 2px solid var(--leak);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.cvl-brief .caveat b {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--leak);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ═════════════════════ PLATES (product) ═════════════════════ */
+
+.cvl-brief .plates {
+  display: grid;
+  gap: clamp(30px, 4vw, 56px);
+  margin-top: clamp(26px, 3vw, 40px);
+}
+.cvl-brief figure.plate {
+  margin: 0;
+}
+.cvl-brief .plate-frame {
+  border: 1px solid var(--rule-2);
+  background: var(--plate);
+  padding: 8px;
+  overflow: hidden;
+}
+.cvl-brief .plate-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--plate-rule);
+}
+.cvl-brief figcaption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  align-items: baseline;
+}
+.cvl-brief figcaption p {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 68ch;
+}
+
+/* ═════════════════════ INSTALL ═════════════════════ */
+
+.cvl-brief .steps {
+  margin-top: clamp(26px, 3vw, 42px);
+  border-top: 2px solid var(--ink);
+}
+.cvl-brief .step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(14px, 2.6vw, 42px);
+  padding: clamp(22px, 2.6vw, 32px) 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+/* Roman numerals, in the display serif. A publication numbers its steps; the
+   incumbent's green circled digits were the SaaS default. */
+.cvl-brief .step-n {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.8vw, 38px);
+  line-height: 0.9;
+  color: var(--stamp);
+  letter-spacing: 0.01em;
+  min-width: 2.2ch;
+}
+.cvl-brief .step h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+}
+.cvl-brief .step h3 code {
+  font-family: var(--mono);
+  font-size: 0.6em;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.cvl-brief .step p {
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.cvl-brief .snippet {
+  margin-top: clamp(22px, 2.6vw, 34px);
+  background: var(--plate);
+  color: var(--plate-ink);
+  padding: 16px 18px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  overflow-x: auto;
+  white-space: pre;
+  letter-spacing: 0.01em;
+}
+.cvl-brief .snippet .t {
+  color: #7fb79a;
+}
+.cvl-brief .snippet .a {
+  color: #d3a45f;
+}
+.cvl-brief .snippet-note {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+  margin-top: 10px;
+}
+
+/* ═════════════════════ LIVE FUNNEL ═════════════════════ */
+
+.cvl-brief .funnel {
+  margin-top: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--rule-2);
+  background: var(--paper-2);
+}
+.cvl-brief .funnel-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 15px clamp(16px, 2vw, 24px);
+  border-bottom: 1px solid var(--rule-2);
+}
+.cvl-brief .funnel-head h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(20px, 1.9vw, 26px);
+  letter-spacing: -0.01em;
+}
+.cvl-brief .funnel-head .spacer {
+  flex: 1;
+}
+.cvl-brief .funnel-body {
+  padding: clamp(16px, 2vw, 24px);
+}
+.cvl-brief .frow {
+  display: grid;
+  grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) minmax(74px, auto);
+  gap: 14px;
+  align-items: center;
+  padding: 9px 0;
+}
+.cvl-brief .fname {
+  font-size: 15.5px;
+  color: var(--ink);
+}
+.cvl-brief .ftrack {
+  height: 22px;
+  background: var(--paper-3);
+  position: relative;
+}
+.cvl-brief .fbar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--lift);
+}
+.cvl-brief .fval {
+  font-family: var(--mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  text-align: right;
+}
+.cvl-brief .fconv {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 0 0 6px 164px;
+}
+.cvl-brief .funnel-note {
+  padding: 13px clamp(16px, 2vw, 24px);
+  border-top: 1px solid var(--rule-2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  color: var(--ink-3);
+}
+/* When the dogfood gate is closed the section does not vanish and it does not
+   fake a number — it states what it cannot show. CLAUDE.md: "no connector →
+   'we cannot measure this yet', never 'no effect'". */
+.cvl-brief .cannot {
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--rule-2);
+  border-left: 3px solid var(--leak);
+  background: var(--leak-tint);
+  margin-top: clamp(24px, 3vw, 38px);
+}
+.cvl-brief .cannot p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 62ch;
+}
+.cvl-brief .cannot p + p {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+/* ═════════════════════ ROADMAP ═════════════════════ */
+
+.cvl-brief .horizon {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 0 clamp(28px, 4vw, 64px);
+  margin-top: clamp(26px, 3vw, 40px);
+  border-top: 2px solid var(--ink);
+}
+.cvl-brief .horizon > div {
+  padding: 24px 0 26px;
+}
+.cvl-brief .horizon > div + div {
+  border-top: 1px solid var(--rule);
+}
+.cvl-brief .horizon h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.05;
+  margin-bottom: 14px;
+}
+.cvl-brief .horizon li {
+  font-size: 16.5px;
+  line-height: 1.5;
+  padding: 9px 0 9px 22px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  color: var(--ink-2);
+}
+.cvl-brief .horizon li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 9px;
+  height: 1px;
+  background: var(--rule-2);
+}
+.cvl-brief .horizon-note {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  margin-top: 14px;
+  max-width: 52ch;
+  font-style: italic;
+}
+
+/* ═════════════════════ FAQ ═════════════════════ */
+
+.cvl-brief .qa {
+  columns: 2;
+  column-gap: clamp(28px, 4vw, 72px);
+  column-rule: 1px solid var(--rule);
+  margin-top: clamp(26px, 3vw, 40px);
+}
+.cvl-brief .qa > div {
+  break-inside: avoid;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+}
+.cvl-brief .qa h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(20px, 1.8vw, 25px);
+  line-height: 1.15;
+  letter-spacing: -0.008em;
+  margin-bottom: 9px;
+}
+.cvl-brief .qa p {
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* ═════════════════════ CTA ═════════════════════ */
+
+/* Inverted: the last band flips to ink so the ask is the only dark full-bleed
+   moment on the page. One escalation, not the incumbent's two identical forms. */
+.cvl-brief .cta {
+  background: var(--ink);
+  color: var(--paper);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.cvl-brief .cta-in {
+  padding: clamp(46px, 6.5vw, 96px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: end;
+}
+.cvl-brief .cta h2 {
+  color: var(--paper);
+  max-width: 20ch;
+}
+.cvl-brief .cta .lead {
+  color: #b9b3a4;
+  max-width: 44ch;
+}
+.cvl-brief .cta .subscribe {
+  background: transparent;
+  border-color: #3d382e;
+}
+.cvl-brief .cta .subscribe .label {
+  color: #9d978a;
+}
+.cvl-brief .cta input[type='email'] {
+  background: #211f19;
+  border-color: #3d382e;
+  color: var(--paper);
+}
+.cvl-brief .cta input[type='email']::placeholder {
+  color: #7e786a;
+}
+.cvl-brief .cta input[type='email']:focus {
+  border-color: var(--paper);
+}
+.cvl-brief .cta input[type='email']:-webkit-autofill {
+  -webkit-text-fill-color: var(--paper);
+  -webkit-box-shadow: 0 0 0 40px #211f19 inset;
+}
+.cvl-brief .cta button.set {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+.cvl-brief .cta button.set:hover:not(:disabled) {
+  background: var(--stamp);
+  border-color: var(--stamp);
+  color: var(--paper);
+}
+.cvl-brief .cta .subscribe-fine {
+  color: #8b8578;
+}
+.cvl-brief .cta .form-msg {
+  color: #7fb79a;
+}
+.cvl-brief .cta .form-msg.bad {
+  color: #d9877d;
+}
+.cvl-brief .cta-demo {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--paper);
+  border-bottom: 1px solid #575142;
+  padding-bottom: 3px;
+  margin-top: 18px;
+  display: inline-block;
+}
+.cvl-brief .cta-demo:hover {
+  border-color: var(--paper);
+}
+
+/* ═════════════════════ COLOPHON ═════════════════════ */
+
+.cvl-brief .colophon {
+  border-top: 2px solid var(--ink);
+  padding: 26px 0 40px;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.cvl-brief .colophon .wordmark {
+  font-size: 22px;
+}
+.cvl-brief .colophon .spacer {
+  flex: 1;
+}
+
+/* ═════════════════════ RESPONSIVE ═════════════════════
+   The incumbent's mobile view is 9,848px of stacked cards. Two columns become
+   one, the tri-column ledger and steps collapse to labelled stacks, and the
+   masthead loses its centred symmetry rather than crushing it. */
+
+@media (max-width: 900px) {
+  .cvl-brief .receipts,
+  .cvl-brief .qa {
+    columns: 1;
+    column-rule: none;
+  }
+  .cvl-brief .hero-under,
+  .cvl-brief .cta-in {
+    grid-template-columns: 1fr;
+  }
+  .cvl-brief .lrow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .cvl-brief .lrow-head {
+    display: none;
+  }
+  .cvl-brief .lusual::before,
+  .cvl-brief .lours::before {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 3px;
+  }
+  .cvl-brief .lusual::before {
+    content: 'The usual stack';
+  }
+  .cvl-brief .lours::before {
+    content: 'Convertlyft';
+    color: var(--lift);
+  }
+  .cvl-brief .step {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .cvl-brief .step p {
+    grid-column: 2;
+  }
+  .cvl-brief .fconv {
+    padding-left: 0;
+  }
+  .cvl-brief .frow {
+    grid-template-columns: minmax(84px, 110px) minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 620px) {
+  .cvl-brief {
+    font-size: 17px;
+  }
+  .cvl-brief .masthead-top {
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+  }
+  .cvl-brief .masthead-side.left {
+    display: none;
+  }
+  /* At 390px three tracked mono links plus the wordmark ran past the right
+     edge and clipped "SIGN IN". Sign in is the only one that has to survive —
+     Receipts and Live demo are reachable by scrolling, which is what a
+     one-page site is for. */
+  .cvl-brief .masthead-side .masthead-link:not(.keep) {
+    display: none;
+  }
+  .cvl-brief .specimen {
+    box-shadow: 8px 8px 0 var(--paper-3);
+  }
+  .cvl-brief .step {
+    grid-template-columns: 1fr;
+  }
+  .cvl-brief .step p,
+  .cvl-brief .step .caveat {
+    grid-column: 1;
+  }
+  .cvl-brief .step-n {
+    margin-bottom: -6px;
+  }
+  .cvl-brief figcaption {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cvl-brief * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

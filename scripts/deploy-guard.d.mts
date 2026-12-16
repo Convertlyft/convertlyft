@@ -1,0 +1,13 @@
+export declare const ATTEMPTS: number;
+export declare const DELAY_MS: number;
+export declare const SMOKE_SCRIPT: string;
+export type SmokeResult = { ok: true; notRun?: string } | { ok: false; why: string };
+export declare function runSmoke(base: string, run?: (...args: any[]) => unknown, exists?: (path: string) => boolean): SmokeResult;
+export declare function parseArgs(args: string[]): Record<string, any>;
+export declare function live(host: string, deps?: { fetchFn?: typeof fetch; token?: string; team?: string }): Promise<{ id: string | null; url: string | null; sha: string | null }>;
+export declare function attempt(opts: Record<string, any>, deps: Record<string, any>): Promise<{ problems: string[]; notRun: string | null }>;
+export declare function checkIngest(base: string, fetchFn?: typeof fetch): Promise<string | null>;
+export declare function signHook(secret: string, timestamp: string, body: string): string;
+export declare function alert(text: string, deps?: { fetchFn?: typeof fetch; e?: Record<string, string | undefined>; now?: number }): Promise<string[]>;
+export declare function check(opts: Record<string, any>, deps: Record<string, any>): Promise<number>;
+export declare function restoreWith(run?: (args: string[]) => unknown): (how: string, prevUrl: string, host: string) => void;

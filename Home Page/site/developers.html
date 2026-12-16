@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Analytics MCP alternative: Convertlyft MCP Server</title>
+<meta name="description" content="Convertlyft is a remote MCP server for web analytics. Paste one address into Claude, ChatGPT, Cursor or VS Code to read visits, errors and SEO.">
+<link rel="canonical" href="https://convertlyft.example/developers">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Google Analytics MCP alternative: Convertlyft MCP Server">
+<meta property="og:description" content="Convertlyft is a remote MCP server for web analytics. Paste one address into Claude, ChatGPT, Cursor or VS Code to read visits, errors and SEO.">
+<meta property="og:site_name" content="Convertlyft">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://convertlyft.example/assets/og/developers.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Convertlyft — A Google Analytics MCP alternative: web analytics in your AI">
+<meta property="og:url" content="https://convertlyft.example/developers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Analytics MCP alternative: Convertlyft MCP Server">
+<meta name="twitter:description" content="Convertlyft is a remote MCP server for web analytics. Paste one address into Claude, ChatGPT, Cursor or VS Code to read visits, errors and SEO.">
+<meta name="twitter:image" content="https://convertlyft.example/assets/og/developers.png">
+<meta name="twitter:image:alt" content="Convertlyft — A Google Analytics MCP alternative: web analytics in your AI">
+<link rel="preload" href="/fonts/SchibstedGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/global.css">
+<link rel="stylesheet" href="/hand.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://convertlyft.example/developers#page",
+      "name": "Google Analytics MCP alternative: Convertlyft MCP Server",
+      "url": "https://convertlyft.example/developers",
+      "description": "Convertlyft is a remote MCP server for web analytics. Paste one address into Claude, ChatGPT, Cursor or VS Code to read visits, errors and SEO.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://convertlyft.example/#website"
+      },
+      "publisher": {
+        "@id": "https://convertlyft.example/#org"
+      },
+      "headline": "A Google Analytics MCP alternative: web analytics in your AI"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://convertlyft.example/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developers",
+          "item": "https://convertlyft.example/developers"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/doc-anchors.js" defer></script>
+<script src="/webmcp-trial.js"></script>
+<script src="/site-webmcp.js" defer></script>
+<script src="/signed-in.js" defer></script>
+<script src="/nav-menu.js" defer></script>
+</head>
+<body data-page="/developers" data-segment="integrations">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewbox="0 0 16 16"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="chev" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="menu" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></symbol><symbol id="mark" viewbox="0 0 24 24"><path d="M17.75 16.82 A7.5 7.5 0 1 1 17.75 7.18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M19.34 3.29 L21.64 3.29 L21.64 5.59" fill="none" stroke="#0B7A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="logo-wp" viewbox="0 0 24 24"><path fill="currentColor" d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"></path></symbol><symbol id="logo-shopify" viewbox="0 0 24 24"><path fill="currentColor" d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"></path></symbol></svg><a class="skip" href="#main">Skip to main content</a><header class="nav">
+<a class="wordmark" href="/"><svg class="markicon" aria-hidden="true"><use href="#mark"></use></svg>convertlyft</a>
+<details class="nav-toggle"><summary aria-label="Menu"><svg class="i24" aria-hidden="true"><use href="#menu"></use></svg></summary></details>
+<nav class="nav-links" aria-label="Main">
+<details class="drop" name="site-nav"><summary>Product <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/product">Product overview</a><a href="/how-it-works">How it works</a><a href="/session-replay">Visit recordings</a><a href="/heatmaps">Heatmaps</a><a href="/funnel-analysis">Funnel analysis</a><a href="/error-tracking">Error tracking</a><a href="/page-speed">Page speed</a><a href="/pricing#seo-reports">SEO reports</a><a href="/rank-tracking">Rank tracking</a><a href="/search-console">Search Console</a><a href="/seo-content-brief">SEO content briefs</a>
+</div></details>
+<a href="/seo-audit">Free SEO audit</a>
+<details class="drop" name="site-nav"><summary>Free tools <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/agent-readiness">AI agent readiness check</a><a href="/webmcp">WebMCP checker</a><a href="/free-tools">All free SEO tools</a>
+</div></details>
+<a href="/plugins">Plugins</a>
+<a href="/developers" class="cur" aria-current="page">Developers</a>
+<details class="drop" name="site-nav"><summary>Resources <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/blog">Blog</a><a href="/conversion-rate-optimization-tools">CRO tools</a><a href="/what-is-an-seo-audit">What is an SEO audit?</a><a href="/web-analytics-platforms">Web analytics platforms</a><a href="/product-analytics-tools">Product analytics tools</a><a href="/free-website-analytics">Free website analytics</a><a href="/ga4-terms">GA4 terms</a><a href="/research/platform-seo-benchmark">Platform SEO benchmark</a>
+</div></details>
+<a href="/pricing">Pricing</a>
+<a href="/try">Demo</a>
+<form class="signin" action="/app" method="get"><button type="submit">Sign in</button></form>
+<a class="btn brand small" href="/start">Start free</a>
+</nav>
+</header>
+
+
+<main class="dev" id="main"><section class="wrap replay-head hiw-hero">
+<div class="replay-act">
+<h1>A Google Analytics MCP alternative: web analytics in your AI</h1>
+<p class="lede">Connect your AI to your website analytics: paste one address into Claude, ChatGPT, Cursor or VS Code and get answers about your visits, errors and SEO.</p>
+<p class="replay-offer"><span class="v2-tag trial">14 days free · No card needed</span></p>
+<div class="cta-row">
+<a class="btn brand" href="/start">Start free</a>
+<a class="tlink" href="#scripts">The REST API, with examples</a>
+</div>
+<p class="risk">Your new account starts on Pro at 10,000 visits a month, free for 14 days. No card needed. Plans and limits are on the <a href="/pricing">pricing page</a>.</p>
+</div>
+<div class="dev-setup">
+<div class="apptabs">
+<input type="radio" name="app" id="app-claude" class="apptab-r" checked><input type="radio" name="app" id="app-claude-code" class="apptab-r"><input type="radio" name="app" id="app-chatgpt" class="apptab-r"><input type="radio" name="app" id="app-cursor" class="apptab-r"><input type="radio" name="app" id="app-vscode" class="apptab-r">
+<div class="apptab-l" role="presentation"><label for="app-claude">Claude</label><label for="app-claude-code">Claude Code</label><label for="app-chatgpt">ChatGPT</label><label for="app-cursor">Cursor</label><label for="app-vscode">VS Code</label><a href="#editors">More apps</a></div>
+<div class="apppanel" data-app="claude"><ol class="appsteps"><li>In Claude, open Customize › Connectors and choose Add custom connector.</li><li>Name it convertlyft, paste the address below and press Add.</li><li>Sign in to Convertlyft, check the site is the right one and press Allow.</li></ol></div><div class="apppanel" data-app="claude-code"><ol class="appsteps"><li>Run this command in a terminal.</li><li>In Claude Code type /mcp, choose convertlyft, sign in and press Allow.</li></ol><div class="addr app-copy"><code>claude mcp add --transport http --scope user convertlyft https://mcp.convertlyft.example/mcp</code><button class="btn small" type="button" data-copy="claude mcp add --transport http --scope user convertlyft https://mcp.convertlyft.example/mcp">Copy</button></div></div><div class="apppanel" data-app="chatgpt"><ol class="appsteps"><li>On chatgpt.com, open Apps and choose to add a custom MCP server. On some plans you first turn on Developer mode in Settings.</li><li>Name it convertlyft, paste the address below, choose OAuth and press Create.</li><li>Sign in to Convertlyft and press Allow. In a chat, pick it with @.</li></ol></div><div class="apppanel" data-app="cursor"><ol class="appsteps"><li>Press Add to Cursor, then Install.</li><li>In Cursor’s settings press Connect next to it, sign in and press Allow.</li></ol><p><a class="tlink" href="#one-click">One-click install, below ↓</a></p></div><div class="apppanel" data-app="vscode"><ol class="appsteps"><li>Press Add to VS Code, then Install.</li><li>Accept the sign-in prompt, sign in and press Allow.</li></ol><p><a class="tlink" href="#one-click">One-click install, below ↓</a></p></div>
+</div>
+<div class="addr">
+<code id="mcp-url">https://mcp.convertlyft.example/mcp</code>
+<button class="btn small copy-btn" type="button" data-copy="https://mcp.convertlyft.example/mcp">Copy</button>
+</div>
+</div>
+</section>
+<section class="wrap split dev-connect" id="connect">
+<div class="split-t">
+<h2>Connect your AI</h2>
+<p>This is Convertlyft's own MCP server, not Google's Analytics MCP: it answers from what the Convertlyft tag records on your site, the rank checks it runs, and the Search Console property you connect.</p>
+<div class="dc dev-chat" role="img" aria-label="Demo data: a question to an AI app connected to Convertlyft, and its answer with the counts">
+<span class="dc-tag">Demo data</span>
+<p class="chat-q">Which page lost the most sign-ups this week?</p>
+<p class="chat-a">/pricing: 38 of 410 visits signed up (9.3%), down from 12.1% the week before. Most left after the plan slider. Want the recordings?</p>
+<p class="chat-src">read with Convertlyft · counted from this site’s own visits</p>
+</div>
+</div>
+<div class="split-t">
+<h2>What else comes with it</h2>
+<div class="plain-rows prod-jump">
+<a href="#skills"><h3>27 skills for your AI</h3><p>Step-by-step playbooks: analytics, recordings, errors, SEO and more.</p></a>
+<a href="#scripts"><h3>REST API</h3><p>The same reads over a documented REST API, with a token.</p></a>
+<a href="#sign-in"><h3>You choose what it may do</h3><p>It reads your numbers; anything more needs a token that allows it.</p></a>
+</div>
+</div>
+</section>
+<section class="wrap dev-ref">
+<div class="dev-side">
+<h2>Every way to connect</h2>
+<nav class="index" aria-label="Pick your setup">
+<a href="#cli">One command<span>npx convertlyft init</span></a>
+<a href="#chat-apps">Chat apps<span>claude.ai, Claude Desktop, mobile, ChatGPT</span></a>
+<a href="#one-click">One-click install<span>Cursor, VS Code, Goose</span></a>
+<a href="#editors">Coding agents<span>Claude Code, Windsurf, Zed, JetBrains, Gemini CLI, Cline, Codex</span></a>
+<a href="#skills">Skills and plugins<span>Claude Code plugin, npx skills add</span></a>
+<a href="#no-code">No-code<span>Zapier, n8n, Make</span></a>
+<a href="#scripts">Scripts<span>curl, Python, JavaScript, Apps Script</span></a>
+<a href="#ci">CI<span>a token as a secret</span></a>
+<a href="#teams">Teams<span>admin-added connectors</span></a>
+<a href="#tool-sets">Choose the tools<span>?features= and ?read_only=true</span></a>
+<a href="#sign-in">Sign-in and tokens<span>what you allow, and how long</span></a>
+<a href="#limits">Limits<span>calls a minute and a day</span></a>
+<a href="#google-analytics-mcp">Google Analytics MCP<span>Google’s own server, beside this one</span></a>
+</nav>
+</div>
+<div class="dev-docs">
+<p>Convertlyft is a remote MCP server for web analytics. Any MCP client can read your site's numbers, visits, errors and SEO. With a personal access token that allows it, it can also propose changes for you to approve.</p>
+<p>That is the whole address: remote MCP over Streamable HTTP, nothing to install or run on your computer. It speaks MCP protocol versions 2025-11-25, 2025-06-18 and 2025-03-26. Some tools work before you sign in, over MCP: the free SEO scan of any public site, the agent-readiness check from that scan, and a search of these docs. Everything about your own site asks you to sign in once, in your browser. The REST API always needs a token.</p>
+<details class="doc" id="d-cli"><summary><h2 id="cli">One command: npx convertlyft init</h2></summary>
+<p>It finds the AI tools on your computer (Claude Code, Cursor, VS Code, Windsurf, Zed, Gemini CLI, Cline, Codex and Goose), shows what it would change, then adds the Convertlyft server and its skills to each one you agree to. You sign in once in your browser. Node 18 or newer.</p>
+<div class="snip"><pre data-client="cli"><code>npx convertlyft init
+
+npx convertlyft init --dry-run    # show what would change, change nothing
+npx convertlyft init --no-skills  # add the server only</code></pre></div>
+<p>Prefer to do it by hand? Every client is below.</p>
+</details>
+<details class="doc" id="d-chat-apps"><summary><h2 id="chat-apps">Chat apps: paste the address</h2></summary>
+<h3 id="claude-ai">Connect website analytics to Claude (claude.ai)</h3>
+<ol>
+<li>Open <a href="https://claude.ai/customize/connectors">Customize → Connectors</a>.</li>
+<li>Press <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
+<li>Name it Convertlyft, paste <code>https://mcp.convertlyft.example/mcp</code> and press <strong>Continue</strong>.</li>
+<li>Keep the sign-in settings Claude detects, then press <strong>Add</strong>. When Claude first needs your data, your browser opens Convertlyft: sign in, pick the site, press Allow.</li>
+</ol>
+<figure class="still">
+<img class="still-light" src="/stills/app-consent.png" width="720" height="508" loading="lazy" alt="Consent screen, demo data: an unverified app asks to read your site; pick the site: demo-store.">
+<img class="still-dark" src="/stills/app-consent-dark.png" width="720" height="508" loading="lazy" alt="Consent screen, dark theme, demo data: an unverified app asks to read your site; pick demo-store.">
+<figcaption><span class="flag demo">Demo data</span> The screen your browser opens: pick the site, then press Allow below it.</figcaption>
+</figure>
+<p>On the Free plan Claude allows one custom connector. Steps from <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Claude's help article</a>.</p>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<p>The same steps, in the app's own Customize → Connectors. A remote server like this one is added there, not in <code>claude_desktop_config.json</code>, which is for servers that run on your computer.</p>
+<h3 id="mobile">Claude on your phone</h3>
+<p>Add the connector on claude.ai or in Claude Desktop first. In Claude's words: "Once you connect to a service on Claude or Claude Desktop, it will be available to use the next time you log in to your account on Claude for iOS or Android."</p>
+<h3 id="chatgpt">Connect website analytics to ChatGPT</h3>
+<ol>
+<li>Open <a href="https://chatgpt.com/plugins">ChatGPT Plugins</a>, press <strong>Add</strong>, then <strong>Add custom MCP server</strong>.</li>
+<li>Enter a name and description, and paste <code>https://mcp.convertlyft.example/mcp</code> as the public endpoint.</li>
+<li>Choose OAuth for authentication, review the warning, press <strong>I understand and want to continue</strong>, then <strong>Create as a plugin</strong>.</li>
+<li>Press <strong>Continue to Convertlyft</strong>: sign in, pick the site and press <strong>Allow</strong>, on the same screen as above.</li>
+</ol>
+<p>Custom MCP servers in ChatGPT depend on your plan and on developer mode, which OpenAI controls and has been renaming. Steps from <a href="https://developers.openai.com/apps-sdk/deploy/connect-chatgpt">OpenAI's guide</a>; plan rules are in <a href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt">OpenAI's help article</a>.</p>
+</details>
+<details class="doc" id="d-one-click"><summary><h2 id="one-click">One-click install</h2></summary>
+<p>Each button opens the app and asks you to confirm. It adds <code>https://mcp.convertlyft.example/mcp</code> and nothing else; the first call then opens your browser to sign in.</p>
+<div class="installs">
+<a class="btn" href="cursor://anysphere.cursor-deeplink/mcp/install?name=convertlyft&amp;config=eyJ1cmwiOiJodHRwczovL21jcC5jb252ZXJ0bHlmdC5jb20vbWNwIn0=">Add to Cursor</a>
+<a class="btn" href="vscode:mcp/install?%7B%22name%22%3A%22convertlyft%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.convertlyft.example%2Fmcp%22%7D">Add to VS Code</a>
+<a class="btn" href="vscode-insiders:mcp/install?%7B%22name%22%3A%22convertlyft%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.convertlyft.example%2Fmcp%22%7D">Add to VS Code Insiders</a>
+<a class="btn" href="goose://extension?url=https%3A%2F%2Fmcp.convertlyft.example%2Fmcp&amp;type=streamable_http&amp;timeout=300&amp;id=convertlyft&amp;name=Convertlyft&amp;description=Web%20analytics%2C%20replays%2C%20errors%20and%20SEO%20for%20your%20site">Add to Goose</a>
+</div>
+<p>Or write the file yourself.</p>
+<h3 id="cursor">Connect website analytics to Cursor</h3>
+<span class="file">Cursor · .cursor/mcp.json or ~/.cursor/mcp.json</span>
+<div class="snip"><pre data-client="cursor"><code>{
+  "mcpServers": {
+    "convertlyft": {
+      "url": "https://mcp.convertlyft.example/mcp"
+    }
+  }
+}</code></pre></div>
+<h3 id="vs-code">Connect website analytics to VS Code</h3>
+<span class="file">VS Code · .vscode/mcp.json</span>
+<div class="snip"><pre data-client="vscode"><code>{
+  "servers": {
+    "convertlyft": {
+      "type": "http",
+      "url": "https://mcp.convertlyft.example/mcp"
+    }
+  }
+}</code></pre></div>
+</details>
+<details class="doc" id="d-editors"><summary><h2 id="editors">Coding agents and editors</h2></summary>
+<h3 id="claude-code">Connect website analytics to Claude Code</h3>
+<div class="snip"><pre data-client="claude-code"><code>claude mcp add --transport http convertlyft https://mcp.convertlyft.example/mcp</code></pre></div>
+<p>Then run <code>/mcp</code> in Claude Code to sign in.</p>
+<h3>Windsurf</h3>
+<span class="file">mcp_config.json · Windsurf's docs now live under Devin Desktop</span>
+<div class="snip"><pre data-client="windsurf"><code>{
+  "mcpServers": {
+    "convertlyft": {
+      "serverUrl": "https://mcp.convertlyft.example/mcp"
+    }
+  }
+}</code></pre></div>
+<h3>Zed</h3>
+<span class="file">settings.json · Zed asks you to sign in when no Authorization header is set</span>
+<div class="snip"><pre data-client="zed"><code>{
+  "context_servers": {
+    "convertlyft": {
+      "url": "https://mcp.convertlyft.example/mcp"
+    }
+  }
+}</code></pre></div>
+<h3>JetBrains AI Assistant</h3>
+<span class="file">Settings → Tools → AI Assistant → Model Context Protocol (MCP) → Add → HTTP</span>
+<div class="snip"><pre data-client="jetbrains"><code>{
+  "mcpServers": {
+    "convertlyft": {
+      "url": "https://mcp.convertlyft.example/mcp"
+    }
+  }
+}</code></pre></div>
+<h3>Gemini CLI</h3>
+<span class="file">~/.gemini/settings.json · httpUrl, not url: in Gemini CLI, url means the older SSE transport</span>
+<div class="snip"><pre data-client="gemini"><code>{
+  "mcpServers": {
+    "convertlyft": {
+      "httpUrl": "https://mcp.convertlyft.example/mcp"
+    }
+  }
+}</code></pre></div>
+<p>Or: <code>gemini mcp add --transport http convertlyft https://mcp.convertlyft.example/mcp</code></p>
+<h3>Cline</h3>
+<span class="file">cline_mcp_settings.json · set type: without it, Cline uses the older SSE transport</span>
+<div class="snip"><pre data-client="cline"><code>{
+  "mcpServers": {
+    "convertlyft": {
+      "type": "streamableHttp",
+      "url": "https://mcp.convertlyft.example/mcp"
+    }
+  }
+}</code></pre></div>
+<h3>Codex</h3>
+<div class="snip"><pre data-client="codex"><code>codex mcp add convertlyft --url https://mcp.convertlyft.example/mcp
+codex mcp login convertlyft
+
+# or in ~/.codex/config.toml
+[mcp_servers.convertlyft]
+url = "https://mcp.convertlyft.example/mcp"</code></pre></div>
+</details>
+<details class="doc" id="d-skills"><summary><h2 id="skills">Skills and plugins</h2></summary>
+<p>Skills teach your AI how to read Convertlyft's evidence: which tool to call, in what order, and what the numbers can and cannot tell you. There are 27, public at <a href="https://github.com/Convertlyft/skills">github.com/Convertlyft/skills</a>.</p>
+<h3>Claude Code plugin</h3>
+<p>The MCP server, every skill, and a check that asks you before your AI records a change marker on your site's timeline (<code>cvl_change_apply</code>, which does not edit your site) or starts an operator run (<code>cvl_operator_run</code>).</p>
+<div class="snip"><pre data-client="claude-plugin"><code>/plugin marketplace add Convertlyft/skills
+/plugin install convertlyft@convertlyft</code></pre></div>
+<h3>Codex plugin</h3>
+<p>The MCP server and every skill, without the check above.</p>
+<div class="snip"><pre data-client="codex-plugin"><code>codex plugin marketplace add Convertlyft/skills
+codex plugin add convertlyft@convertlyft</code></pre></div>
+<p>Cursor reads the same repository as a plugin marketplace too.</p>
+<h3>Any agent that reads skills</h3>
+<p>Codex, Cursor, Gemini CLI, GitHub Copilot and others. This adds the skills only; add the server with the steps above.</p>
+<div class="snip"><pre data-client="skills"><code>npx skills add Convertlyft/skills
+# or, from this website
+npx skills add https://convertlyft.example</code></pre></div>
+<p>Connected AIs can also read every skill as an MCP resource under <code>convertlyft://skills/</code>, or pick one from the server's prompts, without signing in. Two of the prompts walk an AI through installing the Convertlyft tag and diagnosing an install.</p>
+</details>
+<details class="doc" id="d-do-it-with-your-ai"><summary><h2 id="do-it-with-your-ai">Do it with your AI</h2></summary>
+<p>Each to-do in What to do has a Do it with your AI button that copies a prompt for your AI tool. An assistant connected over MCP can do the same work itself: list the to-dos with <code>cvl_todos_list</code>, open one with <code>cvl_todo_detail</code>, mark it with <code>cvl_todo_mark</code>, and add a to-do of your own with <code>cvl_todo_add</code>. Both preview first and need the <code>board:write</code> scope, which only a personal access token, made on the Developer page in the app, can carry: signing in through a browser grants reading only (plus the opt-ins it offers).</p>
+</details>
+<details class="doc" id="d-tool-sets"><summary><h2 id="tool-sets">Choose which tools load</h2></summary>
+<p>Your AI loads every tool it is given before it reads your first message, so the address above loads a core set: the start-here reads, the no-account tools, every tool that writes anything, and four helpers. <code>cvl_search_tools</code> finds any other tool, <code>cvl_call_read</code> runs a read tool by name, and <code>cvl_skills_list</code> and <code>cvl_skill_read</code> list and open the skills. To load whole groups up front, add <code>?features=</code> to the address:</p>
+<table>
+<tr><th>Group</th><th>Adds</th></tr>
+<tr><td><code>behaviour</code></td><td>visits, replays, rage and dead clicks, stuck forms, funnels, paths, heatmaps, the live feed</td></tr>
+<tr><td><code>seo</code></td><td>rankings, keywords, competitors, backlinks, the site audit, AI-assistant visibility (over the API and MCP; the app’s SEO room shows rankings, Search Console and the site audit)</td></tr>
+<tr><td><code>errors</code></td><td>error groups, one error in full, the error write-up</td></tr>
+<tr><td><code>site</code></td><td>crawled pages and their content, page speed, crawl status, the tag check</td></tr>
+<tr><td><code>workspace</code></td><td>your sites, connected accounts, one to-do from What to do, proposals, memory, recommendations</td></tr>
+<tr><td><code>all</code></td><td>everything</td></tr>
+</table>
+<div class="snip"><pre><code>https://mcp.convertlyft.example/mcp?features=behaviour,seo</code></pre></div>
+<p>To give an AI reads only, use the address below. It lists no tool that writes, and refuses one if it is called anyway.</p>
+<div class="snip"><pre><code>https://mcp.convertlyft.example/mcp?read_only=true</code></pre></div>
+</details>
+<details class="doc" id="d-sign-in"><summary><h2 id="sign-in">Sign-in and tokens</h2></summary>
+<p>Most clients sign in through your browser: sign in, pick the site, and press Allow. Reads are allowed by default; starting crawls and making SEO changes stay off unless you tick them.</p>
+<p>Clients that cannot sign in through a browser can send a personal access token as <code>Authorization: Bearer …</code>; create one on the Developer page in the app after you sign in. Keep it in an environment variable or your client's secret store, never in a file you commit.</p>
+<div class="snip"><pre><code>claude mcp add --transport http convertlyft https://mcp.convertlyft.example/mcp \
+  --header "Authorization: Bearer $CONVERTLYFT_TOKEN"
+
+# Codex, in ~/.codex/config.toml
+[mcp_servers.convertlyft]
+url = "https://mcp.convertlyft.example/mcp"
+bearer_token_env_var = "CONVERTLYFT_TOKEN"</code></pre></div>
+<p>One token works for both: a token from signing in, or a personal access token, is accepted by the MCP server and the REST API alike, for the one site it was made for.</p>
+<p>A credential lasts 90 days; then your client signs in again. There is no refresh token. A sign-in is listed under AI apps in the app, where you can revoke it.</p>
+<p>For client builders: the server publishes its OAuth metadata at <a href="https://mcp.convertlyft.example/.well-known/oauth-authorization-server">/.well-known/oauth-authorization-server</a>. It supports dynamic client registration and client ID metadata documents, and requires PKCE with S256.</p>
+</details>
+<details class="doc" id="d-limits"><summary><h2 id="limits">Limits</h2></summary>
+<table>
+<tr><th>Who</th><th>A minute</th><th>A day</th></tr>
+<tr><td>Each personal access token</td><td>120 calls</td><td>20,000 calls</td></tr>
+<tr><td>No account, per address (the no-account MCP tools)</td><td>20 calls</td><td>200 calls, and 25 new scans</td></tr>
+</table>
+<p>One call is one request; <code>initialize</code> and <code>tools/list</code> each count. Past a limit the answer is HTTP 429 naming the limit it hit. Answers that count against a limit carry <code>X-RateLimit-Requests-Limit</code>, <code>-Remaining</code> and <code>-Reset</code>, and <code>cvl_whoami</code> reads your current use. A scan of a site already scanned in the last 24 hours reuses that result and does not count as a new scan.</p>
+</details>
+<details class="doc" id="d-no-code"><summary><h2 id="no-code">No-code tools</h2></summary>
+<p>These connect as MCP clients. Use the address above and, where the tool has no browser sign-in, a personal access token as the bearer token.</p>
+<ul>
+<li><strong>Zapier:</strong> add the <strong>MCP Client</strong> app (beta). Server URL <code>https://mcp.convertlyft.example/mcp</code>, Transport Streamable HTTP, then OAuth or your token in Bearer Token. Its actions include Run Tool and Run Read-Only Tool. <a href="https://help.zapier.com/hc/en-us/articles/38777069364109">Zapier's guide</a>.</li>
+<li><strong>n8n:</strong> the <strong>MCP Client Tool</strong> node for an AI agent, or the standalone <strong>MCP Client</strong> node. Endpoint <code>https://mcp.convertlyft.example/mcp</code>, Server Transport HTTP Streamable, Authentication Bearer Auth or MCP OAuth2. <a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/">n8n's docs</a>.</li>
+<li><strong>Make:</strong> the <strong>MCP Client</strong> app's <strong>Call a tool</strong> module. Add the server by URL and give your token as the access token. <a href="https://apps.make.com/c5ZhYquO55e90hoCJ0rzt.md">Make's docs</a>.</li>
+</ul>
+</details>
+<details class="doc" id="d-scripts"><summary><h2 id="scripts">Scripts</h2></summary>
+<p>Every read tool is also a plain HTTP call: <code>GET https://convertlyft.example/api/tools/&lt;name&gt;</code>, arguments in the query string, your token in the header. The <a href="/llms-full.txt">worked examples</a> cover dates, quotas and errors. The <a href="/openapi.json">OpenAPI document</a> lists the tool endpoints under <code>/api/tools/</code>; <a href="/.well-known/convertlyft-capabilities.json">the capabilities list</a> covers the rest of the REST API, such as starting a crawl and reading its pages.</p>
+<span class="file">curl</span>
+<div class="snip"><pre><code>curl -s "https://convertlyft.example/api/tools/cvl_whoami" \
+  -H "Authorization: Bearer $CONVERTLYFT_TOKEN"</code></pre></div>
+<span class="file">Python (standard library)</span>
+<div class="snip"><pre><code>import json, os, urllib.request
+
+req = urllib.request.Request(
+    "https://convertlyft.example/api/tools/cvl_whoami",
+    headers={"Authorization": "Bearer " + os.environ["CONVERTLYFT_TOKEN"]},
+)
+print(json.load(urllib.request.urlopen(req)))</code></pre></div>
+<span class="file">JavaScript (Node 18+)</span>
+<div class="snip"><pre><code>const res = await fetch("https://convertlyft.example/api/tools/cvl_whoami", {
+  headers: { Authorization: `Bearer ${process.env.CONVERTLYFT_TOKEN}` },
+});
+console.log(await res.json());</code></pre></div>
+<span class="file">Google Apps Script · keep the token in Script Properties</span>
+<div class="snip"><pre><code>function whoami() {
+  const token = PropertiesService.getScriptProperties().getProperty("CONVERTLYFT_TOKEN");
+  const res = UrlFetchApp.fetch("https://convertlyft.example/api/tools/cvl_whoami", {
+    headers: { Authorization: "Bearer " + token },
+  });
+  Logger.log(res.getContentText());
+}</code></pre></div>
+<span class="file">MCP itself, no token: list the tools</span>
+<div class="snip"><pre><code>curl -s https://mcp.convertlyft.example/mcp \
+  -H "content-type: application/json" \
+  -H "accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre></div>
+</details>
+<details class="doc" id="d-ci"><summary><h2 id="ci">CI</h2></summary>
+<p>Create a personal access token on the Developer page in the app with only the scopes the job needs, store it as a CI secret named <code>CONVERTLYFT_TOKEN</code>, and call the REST API or the MCP server with it as above.</p>
+<h3>Headless sign-in (device code, RFC 8628)</h3>
+<p>The API also has a device-code flow, for a machine that has no browser. Step 1 asks for a code:</p>
+<div class="snip"><pre><code>curl -s -X POST https://convertlyft.example/api/tokens/device/code \
+  -H "content-type: application/json" \
+  -d '{"client_id":"my-ci-job","scopes":["reports:read","sessions:read"]}'
+# → {"device_code","user_code","verification_uri","verification_uri_complete","expires_in","interval"}</code></pre></div>
+<p>Step 2: a person opens <code>verification_uri</code> (<code>https://convertlyft.example/app/device</code>, or <code>verification_uri_complete</code> with the code filled in), signs in, checks that the code matches <code>user_code</code>, picks the site and presses Allow. Codes last ten minutes and work once. Step 3 polls every <code>interval</code> seconds until the token arrives:</p>
+<div class="snip"><pre><code>curl -s -X POST https://convertlyft.example/api/tokens/device/token \
+  -H "content-type: application/json" \
+  -d '{"device_code":"&lt;device_code&gt;","client_id":"my-ci-job"}'
+# → 400 {"error":"authorization_pending"} until approved, then
+# → 200 {"access_token":"cvl_pat_…","token_type":"bearer","scope":"…"}</code></pre></div>
+<p>Polling faster than <code>interval</code> answers <code>slow_down</code> with a longer interval; use it. A refusal on the page answers <code>access_denied</code>, and a code left too long answers <code>expired_token</code>. The token is read-only unless the person ticks a write on the page, lasts 90 days, and is listed under AI apps, where it can be revoked.</p>
+</details>
+<details class="doc" id="d-teams"><summary><h2 id="teams">Teams and companies</h2></summary>
+<ul>
+<li><strong>Claude Team and Enterprise:</strong> an Owner adds the connector once in <strong>Organization settings → Connectors</strong> (Add → Custom → Web, then the address above). Each member then finds it under Customize → Connectors and presses Connect, which signs them in to Convertlyft as themselves. <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Claude's help article</a>.</li>
+<li><strong>ChatGPT Business and Enterprise:</strong> workspace admins create the app from the workspace settings and publish it to members. OpenAI's <a href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt">help article</a> has the current steps for each plan.</li>
+</ul>
+<p>Each person who connects signs in and picks one site, so they see only the sites they belong to.</p>
+</details>
+<details class="doc" id="d-free-checks"><summary><h2 id="free-checks">Free checks for agent builders</h2></summary>
+<p>The same crawler that feeds the MCP server runs three free checks on any public site, no account needed:</p>
+<ul>
+<li>The <a href="/webmcp">WebMCP checker: test the WebMCP tools your own pages expose</a>, with a plain-English guide to adding them.</li>
+<li>The <a href="/agent-readiness">free agent readiness check (robots.txt per AI agent, llms.txt, agent files)</a>.</li>
+<li>The <a href="/seo-audit">free SEO audit, no account</a>: up to 25 pages, with what the scan could not check.</li>
+</ul>
+</details>
+<details class="doc" id="d-discovery"><summary><h2 id="discovery">For crawlers and registries</h2></summary>
+<ul>
+<li><a href="/bot">ConvertlyftBot</a>: the crawler behind the audits, its user agent, and how to slow it down or block it.</li>
+<li><a href="/.well-known/ai-catalog.json">/.well-known/ai-catalog.json</a> and <a href="/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a>: the MCP server card (SEP-2127).</li>
+<li><a href="/.well-known/convertlyft-capabilities.json">The capabilities list</a>: every tool and the scopes it needs.</li>
+<li><a href="/.well-known/skills/index.json">/.well-known/skills/index.json</a>: the skills, for <code>npx skills add https://convertlyft.example</code>.</li>
+<li><a href="/llms.txt">llms.txt</a>: what Convertlyft is, for a model. <a href="/api/public/llms">The API guide — the short version</a>, and <a href="/llms-full.txt">llms-full.txt</a>: the read API's worked examples.</li>
+</ul>
+</details>
+<details class="doc" id="d-google-analytics-mcp"><summary><h2 id="google-analytics-mcp">Google Analytics MCP for Claude, and how this server differs</h2></summary>
+<p>Google publishes its own MCP server for Google Analytics. Its page says the server “connects your Analytics data to a Large Language Model (LLM) like Gemini”, and gives the steps for Claude Desktop, Claude Code and Cursor too.<a class="src" href="#ga-mcp-src">[1]</a></p>
+<ul>
+<li><strong>What Google’s server reads.</strong> A Google Analytics property: reports asked for in plain language, and the property’s configuration. Google says it is for read-only requests and “cannot modify your Google Analytics settings”.<a class="src" href="#ga-mcp-src">[1]</a></li>
+<li><strong>How Google’s server is set up.</strong> Your AI app starts it on your own computer. Google’s steps: install Python and pipx or uv, enable the Google Analytics Admin API and Data API, sign in with Google credentials that carry the read-only Analytics scope, then add the server to the app’s configuration.<a class="src" href="#ga-mcp-src">[1]</a></li>
+<li><strong>What Convertlyft’s server reads.</strong> Your site’s numbers, visits, errors and SEO, as Convertlyft recorded them.</li>
+<li><strong>How Convertlyft’s server is set up.</strong> It is a remote server: paste <code>https://mcp.convertlyft.example/mcp</code> into the app and sign in in your browser. Nothing to install or run on your computer.</li>
+</ul>
+<p>An AI app can hold both servers at once: Google’s for the reports in Google Analytics, Convertlyft’s for why visitors leave and what to change.</p>
+<p class="asof" id="ga-mcp-src">[1] Google for Developers, “Try the Google Analytics MCP server”, <a href="https://developers.google.com/analytics/devguides/MCP">developers.google.com/analytics/devguides/MCP</a>, as of 12 November 2026.</p>
+</details>
+</div>
+</section>
+<section class="band-paper">
+<div class="wrap split hiw-audit">
+<div class="split-t"><h2>Building WebMCP tools?</h2></div>
+<div>
+<p>Check the ones your site declares, free.</p>
+<form class="inputrow" action="/webmcp" method="get" toolname="check_webmcp" tooltitle="Check a site's WebMCP tools" tooldescription="Checks one website's WebMCP tools for free: the homepage's tool forms first, in seconds, then the tool forms across the site and what is wrong with each, plus robots.txt and llms.txt for AI agents. Opens the WebMCP checker, which gives a link where the result appears when the scan finishes. The person presses the button to start it.">
+<input inputmode="url" autocapitalize="none" aria-label="Your website address" class="field" type="text" name="url" placeholder="yoursite.com" autocomplete="url" required toolparamdescription="The website address to check, for example example.com">
+<button type="submit" class="btn ghost">Check my WebMCP</button>
+</form>
+<p class="body"><a class="tlink" href="/agent-readiness">AI agent readiness check</a> · <a class="tlink" href="/webmcp">WebMCP checker</a></p>
+</div>
+</div>
+</section>
+<section class="close">
+<div class="wrap">
+<h2>Start on Pro, free for 14 days</h2>
+<p>Your new account gets 10,000 visits a month, no card needed. After 14 days it moves to Free, up to 5,000 visits a month with every feature, unless you choose Pro.</p>
+<div class="cta-row"><a class="btn brand" href="/start">Start free</a></div>
+</div>
+</section>
+
+<div class="stick-cta" id="stick-cta" data-after="main > section" hidden><span>Start free. No card needed.</span><a class="btn brand" href="/start">Start free</a></div>
+<script src="/compare-cta.js" defer></script>
+</main><footer class="foot wrap">
+<div class="foot-cols">
+<div><h2>Product</h2><a href="/product">Product</a><a href="/session-replay">Visit recordings</a><a href="/heatmaps">Heatmaps</a><a href="/funnel-analysis">Funnel analysis</a><a href="/error-tracking">Error tracking</a><a href="/page-speed">Page speed</a><a href="/rank-tracking">Rank tracking</a><a href="/search-console">Search Console</a><a href="/seo-content-brief">SEO content briefs</a><a href="/pricing#seo-reports">SEO reports</a><a href="/how-it-works">How it works</a><a href="/plugins">Plugins</a><a href="/pricing">Pricing</a><a href="/try">Demo</a><a href="/developers" class="cur" aria-current="page">Developers</a></div>
+<div><h2>Free tools</h2><a href="/seo-audit">Free SEO audit</a><a href="/agent-readiness">AI agent readiness check</a><a href="/webmcp">WebMCP checker</a><a href="/roas-calculator">ROAS calculator</a><a href="/free-tools">All free SEO tools</a></div>
+<div><h2>Compare</h2><a href="/hotjar-alternative">Hotjar alternative</a><a href="/google-analytics-alternative">Google Analytics alternative</a><a href="/microsoft-clarity-alternative">Microsoft Clarity alternative</a><a href="/mixpanel-alternative">Mixpanel alternative</a><a href="/posthog-alternative">PostHog alternative</a><a href="/mouseflow-alternative">Mouseflow alternative</a><a href="/amplitude-alternative">Amplitude alternative</a><a href="/hotjar-vs-microsoft-clarity">Hotjar vs Microsoft Clarity</a><a href="/cro-consultant-alternative">CRO consultant alternative</a></div>
+<div><h2>Resources</h2><a href="/blog">Blog</a><a href="/conversion-rate-optimization-tools">CRO tools</a><a href="/what-is-an-seo-audit">What is an SEO audit?</a><a href="/web-analytics-platforms">Web analytics platforms</a><a href="/product-analytics-tools">Product analytics tools</a><a href="/free-website-analytics">Free website analytics</a><a href="/ga4-terms">GA4 terms</a><a href="/research/platform-seo-benchmark">Platform SEO benchmark</a></div>
+<div><h2>Company and legal</h2><a href="/about">About</a><a href="/affiliates">Affiliates</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/subprocessors">Subprocessors</a><a href="/featured">Featured on</a><a href="mailto:support@convertlyft.example">support@convertlyft.example</a></div>
+</div>
+<p class="foot-ai">For AI tools: <a href="/llms.txt">llms.txt</a> · <a href="/bot">ConvertlyftBot</a> · <a href="https://www.google.com/preferences/source?q=convertlyft.example" target="_blank" rel="noopener">Add us on Google (preferred source)</a></p>
+<div class="foot-base"><a class="wordmark" href="/"><svg aria-hidden="true" class="markicon"><use href="#mark"></use></svg>convertlyft</a><span>© 2026 Convertlyft</span><span>Convertlyft LLC · Dubai, UAE</span><a href="/subprocessors">Hosted on Vercel (application servers in Germany); database on Supabase (Germany)</a></div>
+</footer>
+
+
+<script src="/page-developers.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1433",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_ranked_keywords is new (research, seo:write; REST POST /api/tools/cvl_seo_ranked_keywords): the searches any domain ranks for in the top 30 in one country, as the search-data provider's index holds them, biggest search first. Arguments: domain (required), limit (1–200, default 50), location_code, language_code, refresh, dry_run, confirm_cost. Rows {keyword, volume, difficulty, intent, position, url}; evidence modelled (provider estimates, not counts). Empty rows carry a reason naming cvl_seo_search_console for the site's own searches as Google reports them. Like the other research tools: inside the site's daily limit, the same question read back from the stored answer without buying again unless refresh is true."
+  ],
+  "note": "CVL-446 #19 (#1433). No PAT route moved, so the fingerprint is unchanged."
+}

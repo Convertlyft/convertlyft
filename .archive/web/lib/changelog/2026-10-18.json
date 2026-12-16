@@ -1,0 +1,10 @@
+{
+  "version": "2026-10-18",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "The tool list is append-only: a published tool is never renamed, moved or dropped, and a new one is added at the end of tools/list.",
+    "A tool being retired keeps answering for at least 30 days. GET and POST /api/tools/<name> then carry Deprecation (RFC 9745), Sunset (RFC 8594) and, when it has one, Link rel=\"successor-version\". The change is listed here first. No tool is deprecated today.",
+    "Every MCP tool and GET /api/tools/<name> counts a date alone (2026-08-01) as that whole day in UTC on every site, as the report routes already did; the window still names its time_zone. Before this, the catalogue tools used the site's report time zone."
+  ],
+  "note": "CVL-388 S0b: the route lock (route-lock.json) and the retirement rule. S0b moved no route; the fingerprint had moved on master after 2026-10-09 with no entry (363 is outside CI's include list) and is recorded here as it stands."
+}

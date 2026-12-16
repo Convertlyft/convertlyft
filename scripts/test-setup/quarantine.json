@@ -1,0 +1,4 @@
+{
+  "about": "Test files no CI config ran until 2026-10-19 and that were red when first collected (master 57cc5befc). Excluded from vitest.config.ts so the glob over .archive/web/tests can land; scripts/tests/test-collection.test.ts holds this list: it may only shrink. Each entry names its owner. Fix a file, delete its entry.",
+  "files": []
+}

@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1502",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_audit: while the Convertlyft flag seo_alerts_split is on, changes.groups count only the page's own changes (pages per change and finding), and two new counts say what is not the owner's: checker_updated (findings that moved because we updated a check: the crawler re-read the earlier crawl's stored page with the newer check) and unverified (changes on checks we updated that the stored page could not settle). The Issues tab's noise types are left out, and a finding type the room does not show yet is counted in withheld, never named. With the flag off, nothing changed."
+  ],
+  "note": "CVL-444 S20 (#1502). No PAT route moved, so the fingerprint is unchanged."
+}

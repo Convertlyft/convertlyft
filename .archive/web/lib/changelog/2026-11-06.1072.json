@@ -1,0 +1,11 @@
+{
+  "version": "2026-11-06.1072",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_error_brief: lane, how_sure and sentences (each sentence with sentence_source from_error or best_guess). Every captured address in the brief and its renderings is defanged (https[:]//host[.]example/…), so nothing pasted from it is a link to press.",
+    "The MCP prompt fix_error_with_your_ai (ref) is new: the owner's AI app reads the error through cvl_error_brief, signed in. No link that opens without signing in is minted any more.",
+    "cvl_todo_mark fix_claimed on an error's to-do also starts that error's fix clock, as cvl_error_fix_shipped does (Fixed — checking, then Confirmed fixed or Came back).",
+    "Error alerts are on a budget: sent at once only when an error came back, or a new error in the site's own code hit a money page in 5 or more visits. The rest wait for the Monday report."
+  ],
+  "note": "CVL-388 S21 (#1072), its own entry (append-only). No route moved."
+}

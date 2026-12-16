@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1373",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_kpi (MCP and REST /api/reports/kpi) text: a rate is written one decimal from 0.1% (\"2.3%\"), one significant digit below that (\"0.02%\"), and \"<0.01%\" below 0.01%. Only a true zero reads \"0.0%\", a rate short of all never reads \"100.0%\" (it reads \"99.9%\"), and a missing rate reads \"—\". Before, every rate was rounded to one decimal, so 1 sale in 5,330 visits read \"0.0%\". Numeric fields, field names and types are unchanged."
+  ],
+  "note": "CVL-388 #1373 (owner-approved 2026-10-22): one rateText helper. Text only; no route moved, so the fingerprint is unchanged."
+}

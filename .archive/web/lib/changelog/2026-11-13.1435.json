@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1435",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_keyword_ideas: mode now defaults to suggestions (searches that contain the seed) instead of ideas. A call without mode buys and answers suggestions, and answer.mode says so; mode: ideas and mode: related answer as before. The SEO room's Research tab is unchanged. A stored answer from before this change is keyed by its mode, so a call without mode no longer reads back an old ideas answer. Field names and types are unchanged."
+  ],
+  "note": "CVL-446 #1 (#1435). No PAT route moved, so the fingerprint is unchanged."
+}

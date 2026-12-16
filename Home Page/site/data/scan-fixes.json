@@ -1,0 +1,1478 @@
+{
+  "a11y-area-no-alt": {
+    "title": "A clickable area of an image has no description",
+    "fix": "Give every clickable area an alt that says where it leads."
+  },
+  "a11y-aria-hidden-body": {
+    "title": "Whole page hidden from screen readers",
+    "fix": "Remove aria-hidden from the body element."
+  },
+  "a11y-aria-hidden-focusable": {
+    "title": "Part of the page hidden from screen readers can still be reached with the keyboard",
+    "fix": "Remove the focusable element from the hidden part, give it tabindex=\"-1\", or drop the aria-hidden."
+  },
+  "a11y-aria-required-attr-missing": {
+    "title": "A custom control is missing its state",
+    "fix": "Add the attribute that carries the state, such as aria-valuenow on a slider or aria-checked on a checkbox, and keep it up to date. Using the standard HTML control instead avoids the problem entirely."
+  },
+  "a11y-aria-role-deprecated": {
+    "title": "Part of the page is given a retired screen-reader role",
+    "fix": "Use the role that replaced it (\"list\" instead of \"directory\"), or remove it."
+  },
+  "a11y-aria-role-invalid": {
+    "title": "Part of the page is given a screen-reader role that does not exist",
+    "fix": "Correct the role to one that exists, or remove the attribute."
+  },
+  "a11y-aria-role-not-allowed": {
+    "title": "Part of the page is given a screen-reader role that does not suit it",
+    "fix": "Use the element that already does the job, such as a real <button> for a button, or a role that this element may take."
+  },
+  "a11y-aria-structure-broken": {
+    "title": "Tabs, lists or menus built in pieces that do not fit",
+    "fix": "Put each item inside the container it belongs to, and give each container its items."
+  },
+  "a11y-aria-widget-unnamed": {
+    "title": "A pop-up, meter or similar has no name for screen readers",
+    "fix": "Give each one a name: an aria-label, or an aria-labelledby that points at the visible heading or text that already describes it."
+  },
+  "a11y-autocomplete-invalid": {
+    "title": "A form field has an autofill setting that does not exist",
+    "fix": "Use the standard value for the field, such as \"email\", \"given-name\", \"postal-code\" or \"tel\", or remove the attribute."
+  },
+  "a11y-blink": {
+    "title": "The page contains blinking text",
+    "fix": "Remove the <blink> element and use ordinary emphasis instead."
+  },
+  "a11y-broken-list": {
+    "title": "A list is built incorrectly",
+    "fix": "Keep only list items inside <ul> and <ol>, only terms and definitions inside <dl>, and every item inside its list."
+  },
+  "a11y-content-outside-landmark": {
+    "title": "Content outside every landmark",
+    "fix": "Move the text into the landmark it belongs to, usually <main> or the footer."
+  },
+  "a11y-duplicate-landmarks": {
+    "title": "Two banners, two footers, or landmarks with one name",
+    "fix": "Keep one page-level header and footer, and give each navigation menu its own aria-label."
+  },
+  "a11y-element-lang-invalid": {
+    "title": "Part of the page names a language that does not exist",
+    "fix": "Use a valid language code, such as \"fr\" or \"es\", or remove the attribute."
+  },
+  "a11y-empty-heading": {
+    "title": "Empty heading",
+    "fix": "Give the heading text, or remove it."
+  },
+  "a11y-empty-table-header": {
+    "title": "A table header cell is empty",
+    "fix": "Give the header text (it can be visually hidden), or make it an ordinary cell if it is not a header."
+  },
+  "a11y-frame-missing-title": {
+    "title": "An embedded frame has no title for screen readers (iframe)",
+    "fix": "Give each frame and iframe a short title that says what it holds, such as title=\"Map of the shop\"."
+  },
+  "a11y-html-xml-lang-mismatch": {
+    "title": "The page names two different languages for itself",
+    "fix": "Remove xml:lang, or make it name the same language as lang."
+  },
+  "a11y-image-button-no-alt": {
+    "title": "Image button with no text",
+    "fix": "Give the image button alt text that says what it does, such as alt=\"Search\"."
+  },
+  "a11y-inline-spacing-important": {
+    "title": "Text spacing locked with !important",
+    "fix": "Set the spacing in the stylesheet without !important, or remove it."
+  },
+  "a11y-inputs-without-labels": {
+    "title": "Form fields with no label",
+    "fix": "For an ordinary input, select or text area, connect a visible <label> to it. For an element built to act like a field, a <label> cannot name it: point an aria-labelledby at the visible text that describes it, or give it an aria-label. A choice in a custom list takes its name from its own text, so give it text."
+  },
+  "a11y-invalid-aria": {
+    "title": "Screen-reader settings on part of the page are not valid (ARIA)",
+    "fix": "Use the values the attribute allows (aria-pressed takes true, false or mixed), and remove attributes the element’s role does not support."
+  },
+  "a11y-label-title-only": {
+    "title": "A form field is named only by its hover tooltip",
+    "fix": "Give the field a visible label connected to it."
+  },
+  "a11y-landmark-not-top-level": {
+    "title": "Landmark nested inside another",
+    "fix": "Move the header, main and footer so they sit side by side at the top level of the page."
+  },
+  "a11y-link-not-distinguishable": {
+    "title": "Link told apart only by a faint colour",
+    "fix": "Underline links that sit inside text, or make their colour contrast 3 to 1 with the text and mark them some other way on focus."
+  },
+  "a11y-low-contrast": {
+    "title": "Text too faint against its background",
+    "fix": "Darken the text or lighten the background until the contrast reaches 4.5 to 1."
+  },
+  "a11y-multiple-main-landmarks": {
+    "title": "More than one main landmark",
+    "fix": "Keep one <main> and change the others to a <section> or a <div>."
+  },
+  "a11y-nested-interactive": {
+    "title": "A control inside another control",
+    "fix": "Keep the two controls side by side rather than one inside the other."
+  },
+  "a11y-no-main-landmark": {
+    "title": "No main landmark",
+    "fix": "Wrap the page’s main content in one <main> element."
+  },
+  "a11y-no-skip-link": {
+    "title": "No way to skip to the content",
+    "fix": "Any one of these is enough: wrap the content in <main>, give it a heading, or add a \"Skip to content\" link as the first link on the page."
+  },
+  "a11y-object-no-alt": {
+    "title": "An embedded object has no description",
+    "fix": "Add an aria-label or title describing what it shows. If it is only a picture, use an ordinary image with alt text instead."
+  },
+  "a11y-positive-tabindex": {
+    "title": "Tab order changed with a positive tabindex",
+    "fix": "Remove the positive tabindex, or set it to 0, and put elements in the order they should be reached."
+  },
+  "a11y-presentation-role-conflict": {
+    "title": "Part of the page meant to be skipped by screen readers is read anyway",
+    "fix": "Remove the label or the focusability, or remove the instruction to ignore the element."
+  },
+  "a11y-redundant-alt": {
+    "title": "Picture repeats the text beside it",
+    "fix": "Set the picture’s alt to \"\" if it only repeats the text, or describe what it adds."
+  },
+  "a11y-role-img-unnamed": {
+    "title": "An image built from code has no description",
+    "fix": "Give it an aria-label describing what it shows. An SVG can also carry a <title> as its first element."
+  },
+  "a11y-role-text-focusable": {
+    "title": "A link or button is announced as plain text",
+    "fix": "Remove role=\"text\" from anything that contains a link, a button or a form field."
+  },
+  "a11y-scrollable-region-not-focusable": {
+    "title": "Scrolling box a keyboard cannot reach",
+    "fix": "Give the box tabindex=\"0\" and a name (aria-label), or put a link or control inside it."
+  },
+  "a11y-summary-unnamed": {
+    "title": "Fold-out section with no name",
+    "fix": "Write the summary text, such as <summary>Opening times</summary>."
+  },
+  "a11y-table-duplicate-name": {
+    "title": "A table’s summary repeats its caption",
+    "fix": "Remove the summary, or use it to explain how the table is laid out."
+  },
+  "a11y-table-headers-attr-invalid": {
+    "title": "A table cell points at a header that is not there",
+    "fix": "Correct the header id the cell refers to, or remove the attribute."
+  },
+  "a11y-table-scope-invalid": {
+    "title": "Screen readers cannot tell which cells a table header belongs to",
+    "fix": "Use row, col, rowgroup or colgroup, on header cells only."
+  },
+  "a11y-viewport-zoom-limited": {
+    "title": "Zoom limited to less than five times",
+    "fix": "Remove maximum-scale from the viewport tag, or set it to 5 or more."
+  },
+  "a2a-agent-card-invalid": {
+    "title": "The site’s agent card is out of date or incomplete",
+    "fix": "Update the card at /.well-known/agent-card.json to the current A2A format; the report lists what is missing."
+  },
+  "accesskey-not-unique": {
+    "title": "One shortcut key for two things",
+    "fix": "Give each accesskey a different letter, or remove the ones nobody needs."
+  },
+  "agent-accessibility-tree": {
+    "title": "The page fails Lighthouse’s accessibility check for AI agents",
+    "fix": "Give every button, link, field and drop-down a name, use roles only as the standard defines them, label every field, and build lists and tables the standard way."
+  },
+  "agent-action-markup-malformed": {
+    "title": "Site search box details for search results do not match up (structured data)",
+    "fix": "Make the input name match the placeholder in the address template, or remove the action."
+  },
+  "ai-preferences-conflict": {
+    "title": "Your site’s rules for bots contradict each other on AI use (robots.txt)",
+    "fix": "Make the two lines agree."
+  },
+  "ajax-crawling-scheme": {
+    "title": "Uses the retired escaped-fragment scheme",
+    "fix": "Remove the fragment meta tag and serve the content at real addresses."
+  },
+  "ajax-crawling-scheme-urls": {
+    "title": "Links use the retired #! address style",
+    "fix": "Give each view its own ordinary address and link to that instead."
+  },
+  "alt-text-over-100": {
+    "title": "An image’s text description is over 100 characters (alt text)",
+    "fix": "Describe what the image shows in a short phrase, and put anything longer in the text beside it."
+  },
+  "amp-body-missing": {
+    "title": "This fast mobile copy does not mark where its content starts and ends (AMP body tag)",
+    "fix": "Wrap the page content in <body> and </body>."
+  },
+  "amp-boilerplate-invalid": {
+    "title": "This fast mobile copy’s required style block is missing or changed (AMP boilerplate)",
+    "fix": "Copy the AMP boilerplate unchanged from the AMP documentation into the page’s head."
+  },
+  "amp-canonical-missing": {
+    "title": "This fast mobile copy names a main address that is not valid (AMP canonical)",
+    "fix": "Correct the address in the page’s canonical link."
+  },
+  "amp-canonical-to-amp": {
+    "title": "This fast mobile copy names another fast copy as its original, not the ordinary page (AMP)",
+    "fix": "Change this page’s canonical link to the ordinary page it is the AMP version of."
+  },
+  "amp-charset-invalid": {
+    "title": "This fast mobile copy does not state its text encoding as required (AMP charset)",
+    "fix": "Add <meta charset=\"utf-8\"> as the first tag in the page’s head."
+  },
+  "amp-disallowed-html": {
+    "title": "This fast mobile copy uses code its format does not allow (AMP)",
+    "fix": "Replace each one with the matching AMP component, or remove it."
+  },
+  "amp-doctype-invalid": {
+    "title": "This fast mobile copy has the wrong first line (AMP doctype)",
+    "fix": "Make <!doctype html> the first line of the page template."
+  },
+  "amp-head-missing": {
+    "title": "This fast mobile copy does not mark where its settings start and end (AMP head tag)",
+    "fix": "Wrap the page’s meta tags, scripts and styles in <head> and </head>."
+  },
+  "amp-html-attr-missing": {
+    "title": "This page is listed as another page’s fast mobile copy but is not built as one (AMP)",
+    "fix": "Serve the AMP version of the page at this address, or remove the AMP link that points here."
+  },
+  "amp-indexable": {
+    "title": "A fast mobile copy competes in search with its own ordinary page (AMP)",
+    "fix": "Change this AMP page’s canonical link to point at the ordinary page."
+  },
+  "amp-return-link-missing": {
+    "title": "The ordinary page does not link back to its fast mobile copy (AMP)",
+    "fix": "Add an AMP link to the ordinary page pointing at this address, or correct this page’s canonical link if it names the wrong page."
+  },
+  "amp-script-invalid": {
+    "title": "This fast mobile copy loads its required code the wrong way (AMP script)",
+    "fix": "Load the AMP script once, in the head, exactly as the AMP documentation gives it. Move a script of the page’s own into an AMP component, or remove it; structured data and the AMP component scripts stay."
+  },
+  "amp-validation-error": {
+    "title": "This fast mobile copy fails its format check (AMP validation)",
+    "fix": "Check the page with AMP’s validator to see each error, and fix them in the page template."
+  },
+  "amp-viewport-invalid": {
+    "title": "This fast mobile copy is not set to fit the phone’s screen width (AMP viewport)",
+    "fix": "Add width=device-width to the content of the page’s viewport tag."
+  },
+  "amphtml-target-non-200": {
+    "title": "This page’s fast mobile copy cannot be loaded (AMP)",
+    "fix": "Point the page’s AMP link at the AMP address that loads, or remove the link if the page no longer has an AMP version."
+  },
+  "api-catalog-invalid": {
+    "title": "The site’s API catalog is not in the expected format",
+    "fix": "Publish the list in the standard linkset format; the report lists what is wrong."
+  },
+  "bad-content-type": {
+    "title": "HTML page sent without a content type",
+    "fix": "Send Content-Type: text/html; charset=utf-8 with every HTML page."
+  },
+  "blocked-page": {
+    "title": "Crawler was blocked",
+    "fix": "If you own this site, allowlist the \"ConvertlyftBot\" user agent in your WAF/bot-protection settings (on Cloudflare: a WAF custom rule that skips bot protection when the user agent contains \"ConvertlyftBot\"; on some free tiers you may need to relax bot protection). Then audit it again: a free scan of the same site shows its stored result for 24 hours."
+  },
+  "body-before-html": {
+    "title": "Body printed before the page starts",
+    "fix": "Find what prints before the html tag and move it inside the body."
+  },
+  "broken-internal-link": {
+    "title": "Broken internal link",
+    "fix": "Update the link to point at the correct live URL, or remove it. If the target was moved, prefer linking directly to the new URL rather than relying on a redirect."
+  },
+  "broken-links": {
+    "title": "Links to pages that are not there",
+    "fix": "Point each link at a page that exists, or remove it."
+  },
+  "broken-page": {
+    "title": "Page returns an error (4xx)",
+    "fix": "If the page should exist, restore it. If it is intentionally gone, remove it from the sitemap and internal links, and consider a 301 redirect to the closest live page."
+  },
+  "broken-resources": {
+    "title": "A file the page loads is missing",
+    "fix": "Fix the file’s address or restore the file, or remove the reference to it."
+  },
+  "canonical-chain": {
+    "title": "This page’s chosen main address names yet another main address (canonical chain)",
+    "fix": "Point the canonical directly at the final URL."
+  },
+  "canonical-conflict": {
+    "title": "This page’s chosen main address leads to an error page (canonical)",
+    "fix": "Point the canonical at the live page this one should be indexed as."
+  },
+  "canonical-contains-fragment": {
+    "title": "This page’s chosen main address has a # part search engines drop (canonical)",
+    "fix": "Remove the fragment from the canonical address."
+  },
+  "canonical-inconsistent": {
+    "title": "The page and the server name different main addresses (canonical)",
+    "fix": "Declare one canonical: the same address in both places, or in only one of them."
+  },
+  "canonical-is-relative": {
+    "title": "This page’s chosen main address is a path, not a full address (canonical)",
+    "fix": "Write the canonical as a full address, starting with https://."
+  },
+  "canonical-non-indexable": {
+    "title": "This page’s chosen main address is kept out of search or blocked (canonical)",
+    "fix": "Point the canonical at an indexable page search engines may fetch, or at this page itself."
+  },
+  "canonical-outside-head": {
+    "title": "This page’s chosen main address is in a part of the code Google ignores (canonical)",
+    "fix": "Move the canonical link into the head."
+  },
+  "canonical-to-redirect": {
+    "title": "This page’s chosen main address sends visitors on to another address (canonical redirect)",
+    "fix": "Point the canonical at the final page the redirect leads to, once that page answers 200."
+  },
+  "canonical-unlinked": {
+    "title": "This page’s chosen main address is a page nothing links to (canonical)",
+    "fix": "Link to the canonical page from the site’s own pages, or name a canonical the site does link to."
+  },
+  "canonicalised": {
+    "title": "Page names another page as its main address (canonical)",
+    "fix": "If this page should be indexed, make its canonical name itself. If not, have the site link to the canonical address instead."
+  },
+  "canonicalized-page": {
+    "title": "Canonicalized to another URL",
+    "fix": "If this page should rank on its own, set its canonical to itself. Otherwise no action is needed."
+  },
+  "charset-mismatch": {
+    "title": "Two different encodings declared",
+    "fix": "Declare one encoding in both places: serve the page as UTF-8 with charset=utf-8 in the header and <meta charset=\"utf-8\"> in the head."
+  },
+  "charset-not-first": {
+    "title": "Character encoding declared too late",
+    "fix": "Put <meta charset=\"utf-8\"> at the very top of the head, before any comment or script."
+  },
+  "charset-not-utf8": {
+    "title": "Character encoding is not UTF-8",
+    "fix": "Save the page as UTF-8 and declare <meta charset=\"utf-8\">."
+  },
+  "commoncrawl-urls-not-in-sitemap": {
+    "title": "Pages a public web index knows that the sitemap leaves out",
+    "fix": "Look through the listed addresses and add the live ones that matter to the sitemap."
+  },
+  "contains-plugins": {
+    "title": "Content needs a browser plugin",
+    "fix": "Replace it with HTML: a video or audio element, an image, or text."
+  },
+  "content-signal-header-contradicts-robots": {
+    "title": "Your server sends AI-use settings that contradict your rules for bots (robots.txt)",
+    "fix": "Send the header yourself with the same values robots.txt states."
+  },
+  "content-type-charset-invalid": {
+    "title": "Content-Type names an encoding that does not exist",
+    "fix": "Send charset=utf-8 in the Content-Type header."
+  },
+  "crawl-suite-disabled": {
+    "title": "Some checks did not run on this crawl",
+    "fix": "Nothing to change on your site. To get those results, start a crawl with those checks switched on."
+  },
+  "crawl-truncated": {
+    "title": "The crawl stopped before it read the whole site",
+    "fix": "Nothing to change on your site. To cover the rest, start a crawl that is allowed more pages or more time."
+  },
+  "critical-tags-past-2mb": {
+    "title": "Important instructions for Google sit past the first 2 MB, which Google does not read",
+    "fix": "Move those tags to the top of the page head, ahead of large inline scripts, styles or data, and bring the page under 2 MB."
+  },
+  "csp-allows-unsafe-inline": {
+    "title": "Security policy lets code written into the page run unchecked (Content-Security-Policy)",
+    "fix": "Move inline scripts into files, or give each one a nonce or a hash in the policy, then remove 'unsafe-inline'."
+  },
+  "declared-language-mismatch": {
+    "title": "Title, heading or description in another language",
+    "fix": "Translate the page, or set its language (the lang attribute on its html tag) to the language it is written in."
+  },
+  "deep-page": {
+    "title": "Page is deep in the site structure",
+    "fix": "Add links from higher-level pages (hubs, category pages, navigation) to flatten the path to this page."
+  },
+  "deprecated-html": {
+    "title": "Page uses retired HTML code",
+    "fix": "Replace the deprecated tags with their modern equivalents and move presentation into CSS."
+  },
+  "description-outside-head": {
+    "title": "Search result description is in a part of the code Google ignores (meta description)",
+    "fix": "Move the meta description into the head."
+  },
+  "double-escaped-entities": {
+    "title": "Symbols that show as code",
+    "fix": "Find where the template escapes text a second time, and escape it once. Check the title and meta description first, because they are what search results show."
+  },
+  "duplicate-content": {
+    "title": "Same content at another address",
+    "fix": "Redirect one address to the other with a 301, or add a canonical naming the one to keep."
+  },
+  "duplicate-description": {
+    "title": "Several pages share one search result description (meta description)",
+    "fix": "Write a unique meta description per page, or remove the duplicated one entirely — search engines will generate a snippet from page content, which beats a wrong duplicate."
+  },
+  "duplicate-ids": {
+    "title": "One id used twice",
+    "fix": "Give every element its own id."
+  },
+  "duplicate-meta-description": {
+    "title": "Several pages share one search result description (meta description)",
+    "fix": "Write a unique meta description per page, or remove the duplicated one entirely — search engines will generate a snippet from page content, which beats a wrong duplicate."
+  },
+  "duplicate-social-meta": {
+    "title": "Share cards that repeat across pages",
+    "fix": "Build each page’s share tags from its own title and description."
+  },
+  "duplicate-title": {
+    "title": "Several pages share one page title",
+    "fix": "Write a unique title for each page describing its specific content. For templated pages, include the distinguishing attribute (name, category, location) in the template."
+  },
+  "duplicate-urls-in-sitemap": {
+    "title": "Sitemap lists the same address twice",
+    "fix": "Make the generator list each address once per file."
+  },
+  "empty-buttons": {
+    "title": "Buttons or links with no name",
+    "fix": "Give every button visible text or an aria-label. For an input button, the name is its value attribute."
+  },
+  "entity-image-target-missing": {
+    "title": "A logo or image in the search result details is gone (structured data)",
+    "fix": "Point the logo or image at a picture that loads, or remove the property."
+  },
+  "entity-reference-target-missing": {
+    "title": "A link in the search result details leads to a page that no longer exists (structured data)",
+    "fix": "Point each url, sameAs and @id at an address that works, or remove the ones that no longer exist."
+  },
+  "excessive-dom-size": {
+    "title": "Page built from more than 1,500 parts (DOM size)",
+    "fix": "Simplify the markup, and show long lists or tables a page at a time."
+  },
+  "facet-no-results-200": {
+    "title": "A filter with nothing in it still loads as a normal page",
+    "fix": "Make empty filter combinations answer as not found (404), or stop linking to filter combinations that cannot list anything."
+  },
+  "form-on-http": {
+    "title": "Form on a page that is not secure (HTTP)",
+    "fix": "Serve the page over https and redirect its http address there."
+  },
+  "grammar-errors": {
+    "title": "Grammar slips in the text",
+    "fix": "Read each one in its sentence and correct it. Only these shapes are counted, and phrases that only look like them, such as \"would of course\", are left out."
+  },
+  "h1-duplicate": {
+    "title": "Same main heading as another page",
+    "fix": "Give each page a main heading that says what is different about it."
+  },
+  "h1-has-alt-text": {
+    "title": "Main heading includes an image’s text description (alt text in the H1)",
+    "fix": "Write the main heading as text. If an image only decorates it, give the image an empty alt (alt=\"\") so it adds nothing to the heading."
+  },
+  "h1-too-long": {
+    "title": "Main heading over 70 characters",
+    "fix": "Shorten the h1 to what the page is, and move the rest into the first paragraph."
+  },
+  "h2-duplicate": {
+    "title": "Two sections with the same heading",
+    "fix": "Give each section a heading that says how it differs from the others."
+  },
+  "h2-multiple": {
+    "title": "More than twenty section headings",
+    "fix": "Group related sections under fewer h2 headings, or split the page in two."
+  },
+  "h2-too-long": {
+    "title": "Section heading over 70 characters",
+    "fix": "Shorten the heading to the name of the section."
+  },
+  "hard-to-read": {
+    "title": "Hard to read",
+    "fix": "Only act if the audience is general: shorter sentences and plainer words. Ignore it where the subject demands precision."
+  },
+  "has-background-images": {
+    "title": "Picture set as a background, so it has no description",
+    "fix": "Keep backgrounds for decoration, and show a picture that matters with an img element and alt text."
+  },
+  "head-not-first": {
+    "title": "Page content before the head",
+    "fix": "Put the head first inside the html element, before the body."
+  },
+  "heading-hierarchy-broken": {
+    "title": "Headings skip a level",
+    "fix": "Use the next level down for each subsection: h1, then h2, then h3."
+  },
+  "heading-order-skip": {
+    "title": "Heading levels skip",
+    "fix": "Adjust heading levels so they descend one step at a time (H1 → H2 → H3) without skipping."
+  },
+  "high-crawl-depth": {
+    "title": "Page is deep in the site structure",
+    "fix": "Add links from higher-level pages (hubs, category pages, navigation) to flatten the path to this page."
+  },
+  "high-external-outlinks": {
+    "title": "More than 100 links to other sites",
+    "fix": "Check that the links to other sites are all needed, and remove the ones that are not."
+  },
+  "high-internal-outlinks": {
+    "title": "More than 200 links on one page",
+    "fix": "Keep the links visitors use, and move long lists to pages of their own."
+  },
+  "hreflang-inconsistent": {
+    "title": "Two language versions disagree about which is which",
+    "fix": "Use one code for each page, the same everywhere the page is listed: in its own tags and in every other version’s."
+  },
+  "hreflang-invalid-codes": {
+    "title": "Invalid language code",
+    "fix": "Use valid codes: a language, optionally a region, joined by a hyphen (en, en-GB, es-419)."
+  },
+  "hreflang-missing-return": {
+    "title": "Some pages' other-language versions don't point back to them",
+    "fix": "Make every language version name every other one."
+  },
+  "hreflang-missing-x-default": {
+    "title": "No default language version",
+    "fix": "Add an x-default entry naming the version to show everyone else."
+  },
+  "hreflang-multiple-entries": {
+    "title": "One language code points to two different pages",
+    "fix": "Keep one address for each code. If the versions are listed in more than one place, make every place list the same ones."
+  },
+  "hreflang-no-self-reference": {
+    "title": "Some pages don't list themselves among their own language versions",
+    "fix": "Add this page to its own set, under its own language code."
+  },
+  "hreflang-noindex-returns": {
+    "title": "A language version is hidden from search",
+    "fix": "Let that version be indexed, or remove it from the list of versions on every page that names it."
+  },
+  "hreflang-non-200-alternate": {
+    "title": "Language version does not answer",
+    "fix": "Point the annotation at the live address of that version."
+  },
+  "hreflang-non-canonical-return": {
+    "title": "A language version points to a different main address",
+    "fix": "List the main address of that version instead, on every page that lists it."
+  },
+  "hreflang-not-using-canonical": {
+    "title": "The language versions leave out this page’s main address",
+    "fix": "Put the list of language versions on the main page, and use the main address for this language in it."
+  },
+  "hreflang-outside-head": {
+    "title": "A language version link is outside the page head",
+    "fix": "Move the language version tags into the head, above anything that could end it."
+  },
+  "hsts-max-age-too-short": {
+    "title": "Secure-only rule for browsers runs out too soon (HSTS)",
+    "fix": "Raise max-age to at least 15552000 (180 days); a year, 31536000, is what the browsers’ HSTS preload list asks for."
+  },
+  "html-over-2mb": {
+    "title": "Page larger than Google reads",
+    "fix": "Bring the HTML under 2 MB: move inlined data and images out into files, and split very long lists into pages."
+  },
+  "http-refresh-redirect": {
+    "title": "Page sends visitors on with a timed reload, not a proper redirect (Refresh header)",
+    "fix": "Replace the Refresh header with a server-side 301 redirect."
+  },
+  "huge-page": {
+    "title": "Extremely large page",
+    "fix": "Split it into several pages, or paginate the long list or thread that is making up the bulk of it."
+  },
+  "image-oversized": {
+    "title": "Picture over 100 KB",
+    "fix": "Resize the picture to the size it is shown at and save it compressed, in WebP or AVIF where you can."
+  },
+  "images-missing-alt": {
+    "title": "Images have no text description (alt text)",
+    "fix": "Give each image that carries meaning a short text description (alt text). Leave the description empty only for images that are pure decoration (alt=\"\")."
+  },
+  "images-missing-size-attributes": {
+    "title": "Picture without a width and height",
+    "fix": "Give each img a width and height attribute, or an aspect ratio in its style."
+  },
+  "indexable-page-not-in-sitemap": {
+    "title": "Linked page missing from your sitemap",
+    "fix": "Add the page to your sitemap. If it should stay out of search results, tell search engines to skip it instead (noindex)."
+  },
+  "insecure-form-action": {
+    "title": "Form sends its data to an HTTP address",
+    "fix": "Point the form’s action at an https:// address."
+  },
+  "insecure-page": {
+    "title": "Page is not secure (HTTP)",
+    "fix": "Serve the page over HTTPS and 301-redirect the HTTP URL to it."
+  },
+  "internal-nofollow-links": {
+    "title": "Links to your own pages ask search engines not to follow (nofollow)",
+    "fix": "Remove rel=\"nofollow\" from links to your own pages."
+  },
+  "invalid-elements-in-head": {
+    "title": "An item in the page’s settings section ends it early, so later settings are ignored (head)",
+    "fix": "Move the element into the body, or below everything else in the head."
+  },
+  "invalid-structured-data": {
+    "title": "Search result details on the page have errors (structured data)",
+    "fix": "Run the page through Google’s Rich Results Test and fix the properties it names."
+  },
+  "irrelevant-keywords": {
+    "title": "Meta keywords do not match the page",
+    "fix": "Remove the meta keywords tag, or make it describe the page. Removing it is usually right."
+  },
+  "irrelevant-meta-keywords": {
+    "title": "Meta keywords do not match the page",
+    "fix": "Remove the meta keywords tag, or make it describe the page. Removing it is usually right."
+  },
+  "js-canonical-mismatch": {
+    "title": "This page’s chosen main address is changed by code in the browser (canonical)",
+    "fix": "Serve the final canonical in the page itself, and do not change it with scripts."
+  },
+  "js-canonical-only-rendered": {
+    "title": "This page’s chosen main address is only added by code in the browser (canonical)",
+    "fix": "Put the canonical link in the page your server sends."
+  },
+  "js-dependent-links": {
+    "title": "Some links are only added by code in the browser, so some crawlers miss them",
+    "fix": "Where a link matters for search engines to find your pages, such as menus, pagination and related pages, put it in the page your server sends as an ordinary link."
+  },
+  "js-description-only-rendered": {
+    "title": "The search result description is only added by code in the browser (meta description)",
+    "fix": "Put the meta description in the page the server sends."
+  },
+  "js-description-updated": {
+    "title": "Search result description is changed by code in the browser (meta description)",
+    "fix": "Put the final description in the page your server sends."
+  },
+  "js-errors": {
+    "title": "Part of the page’s code stops with an error",
+    "fix": "Open the page in a browser with the developer console open and reload it: each error is listed with the file and line it came from. Fix those, or ask whoever maintains the site’s code to."
+  },
+  "js-h1-only-rendered": {
+    "title": "The main heading is only added by code in the browser (H1)",
+    "fix": "Put the main heading text in the page your server sends."
+  },
+  "js-h1-updated": {
+    "title": "The main heading changes after the page loads",
+    "fix": "Put the final main heading in the page your server sends, so every reader gets the same one."
+  },
+  "js-nofollow-only-raw": {
+    "title": "Many crawlers still obey a don’t-follow-links rule that code removes later (nofollow)",
+    "fix": "If the links should be followed, remove nofollow from the page your server sends. If they should not, keep it in both."
+  },
+  "js-noindex-only-raw": {
+    "title": "Page is kept out of search: the keep-out rule is only removed later by code (noindex)",
+    "fix": "If the page should be indexed, remove the noindex from the page the server sends."
+  },
+  "js-redirect": {
+    "title": "Page redirects only after it loads, not from the server",
+    "fix": "Replace the script with a server-side 301 redirect."
+  },
+  "js-title-only-rendered": {
+    "title": "Page title is only added by code in the browser, so some search engines miss it",
+    "fix": "Put the title in the page the server sends."
+  },
+  "js-title-updated": {
+    "title": "The page title changes after it loads",
+    "fix": "Put the final title in the page your server sends, so every reader gets the same one."
+  },
+  "label-not-associated": {
+    "title": "A label is not attached to any field",
+    "fix": "Connect the label to its field with a for attribute, or put the field inside the label."
+  },
+  "lang-attr-invalid": {
+    "title": "Page language not a valid code",
+    "fix": "Use a standard language code, such as lang=\"en\" or lang=\"en-GB\"."
+  },
+  "large-page": {
+    "title": "Page HTML over 1 MB",
+    "fix": "Move inlined data, pictures and SVG out of the HTML into their own files, and show long lists a page at a time."
+  },
+  "link-relation-conflict": {
+    "title": "Conflicting link relations",
+    "fix": "Pick one relation for each target and use it consistently across the page."
+  },
+  "links-to-noindex-urls": {
+    "title": "Links to pages kept out of search",
+    "fix": "Check each target: remove the noindex where the page should be found, or the link where it should not."
+  },
+  "links-to-redirects": {
+    "title": "Links point at redirects",
+    "fix": "Point the links directly at the final URL."
+  },
+  "links-to-robots-blocked-urls": {
+    "title": "Links to pages your site’s rules for bots block (robots.txt)",
+    "fix": "Either remove the links, or remove the robots.txt rule that blocks those pages."
+  },
+  "links-to-unreachable-host": {
+    "title": "Links to a site that could not be reached",
+    "fix": "Open the linked site in a browser first. If it loads, there is nothing to change. If it does not, update or remove the links."
+  },
+  "links-without-anchor-text": {
+    "title": "Links with nothing to say",
+    "fix": "Give each link words that say where it goes, or a label (aria-label) if it is an icon."
+  },
+  "llms-txt-invalid": {
+    "title": "llms.txt is missing what it should contain",
+    "fix": "Start the file with a \"# Site name\" line and add at least one link to a page you want AI tools to read."
+  },
+  "llms-txt-server-error": {
+    "title": "The llms.txt address returns a server error",
+    "fix": "Serve the file at that address, or answer it with a plain \"not found\"."
+  },
+  "locale-variants-not-linked": {
+    "title": "Language versions linked but not declared",
+    "fix": "Add hreflang annotations naming each language version, this page included."
+  },
+  "lorem-ipsum": {
+    "title": "Placeholder text left on the page",
+    "fix": "Replace the placeholder with the page’s real text, or remove it."
+  },
+  "main-content-language-mismatch": {
+    "title": "The page’s main text is not in the language it says it is",
+    "fix": "Translate the main text, or change the page’s language setting (the lang attribute on its html tag) to the language it is written in."
+  },
+  "markdown-negotiation-without-vary": {
+    "title": "Markdown is served without telling caches",
+    "fix": "Add Vary: Accept to every response from this address."
+  },
+  "markup-heavy": {
+    "title": "Mostly code, little text",
+    "fix": "Usually nothing. If the word count is also low, treat it as thin content instead. If the markup is genuinely bloated, the render-blocking and page-weight issues are the ones worth acting on."
+  },
+  "mcp-ai-catalog-invalid": {
+    "title": "The site’s AI catalog is not valid",
+    "fix": "Fix the catalog entries the report lists."
+  },
+  "mcp-server-card-invalid": {
+    "title": "An AI server the site advertises has an invalid card",
+    "fix": "Fix the card as the report describes."
+  },
+  "meta-description-too-long": {
+    "title": "Search result description is too long (meta description)",
+    "fix": "Shorten the description, and put the main point in its first sentence."
+  },
+  "meta-description-too-short": {
+    "title": "Search result description is too short (meta description)",
+    "fix": "Write a description that sums up the page and gives a reason to visit; about 70 to 160 characters is the common guidance."
+  },
+  "meta-refresh-redirect": {
+    "title": "Page sends visitors on with a timed reload, not a proper redirect (meta refresh)",
+    "fix": "Replace it with a server-side 301 redirect to the destination."
+  },
+  "meta-robots-nofollow": {
+    "title": "Page asks for its links not to be followed",
+    "fix": "Remove nofollow from the robots tag, unless no link on the page should be followed."
+  },
+  "meta-robots-noimageindex": {
+    "title": "Page asks for its images not to be indexed",
+    "fix": "Remove noimageindex if the images on this page should be found in image search."
+  },
+  "meta-robots-none": {
+    "title": "Page asks to be neither indexed nor followed",
+    "fix": "If the page should be found, remove none. If it should stay out of search, noindex says so without also cutting off the pages it links to."
+  },
+  "meta-robots-nosnippet": {
+    "title": "Search results show no text for this page",
+    "fix": "If you only wanted a shorter snippet, replace nosnippet with max-snippet and a length. If it was not meant at all, remove nosnippet from the robots tag."
+  },
+  "meta-robots-notranslate": {
+    "title": "Search engines are told not to offer a translation",
+    "fix": "Keep it where a translation could do harm, such as exact legal wording. Remove it where people who read other languages are customers you want."
+  },
+  "meta-robots-obsolete": {
+    "title": "Page carries old search-engine instructions nothing reads",
+    "fix": "Remove noodp and noydir from the robots tag. No search result changes when you do."
+  },
+  "meta-robots-unavailable-after": {
+    "title": "Page is set to leave search results on a date",
+    "fix": "Check the date. If this page should stay in search results, remove unavailable_after from its robots tag."
+  },
+  "missing-alt-attribute": {
+    "title": "Images have no text description (alt text)",
+    "fix": "Give each image that carries meaning a short text description (alt text). Leave the description empty only for images that are pure decoration (alt=\"\")."
+  },
+  "missing-body-tag": {
+    "title": "Page code does not mark where its content starts (no body tag)",
+    "fix": "Wrap the page’s content in a <body> element."
+  },
+  "missing-csp": {
+    "title": "No Content-Security-Policy",
+    "fix": "Send a Content-Security-Policy that lists where scripts, styles and other files may load from. Start in report-only mode to see what a strict policy would block."
+  },
+  "missing-doctype": {
+    "title": "Page is missing the line that tells browsers its type (doctype)",
+    "fix": "Add <!doctype html> as the first line of the document."
+  },
+  "missing-favicon": {
+    "title": "No favicon",
+    "fix": "Add a favicon and reference it from the page head."
+  },
+  "missing-h1": {
+    "title": "Page has no main heading (H1)",
+    "fix": "Add one main heading (H1) that states what the page is about, in line with the page title."
+  },
+  "missing-h2": {
+    "title": "Long page with no section headings",
+    "fix": "Split the text into sections, each under an h2 that names what it covers."
+  },
+  "missing-head-tag": {
+    "title": "Page code does not mark where its settings start (no head tag)",
+    "fix": "Wrap the title, meta tags and links in one head element at the top of the page."
+  },
+  "missing-hsts": {
+    "title": "Browsers are not told to use only the secure address (HSTS)",
+    "fix": "Send Strict-Transport-Security: max-age=31536000 on every https response, and add includeSubDomains once every subdomain serves https."
+  },
+  "missing-image-title": {
+    "title": "Images have no hover text (title attribute)",
+    "fix": "Add title attributes where they add genuine context, or leave them off; do not duplicate the alt text into them."
+  },
+  "missing-lang-attr": {
+    "title": "Page language not declared",
+    "fix": "Add the page’s language to the html element, such as <html lang=\"en\">."
+  },
+  "missing-meta-description": {
+    "title": "Page has no search result description (meta description)",
+    "fix": "Write a summary of about 70 to 160 characters that says what the page offers and gives a reason to click, and set it as the page's search result description (meta description)."
+  },
+  "missing-referrer-policy": {
+    "title": "Page does not limit what it tells linked sites about its address (Referrer-Policy)",
+    "fix": "Send Referrer-Policy: strict-origin-when-cross-origin, or a stricter policy."
+  },
+  "missing-security-headers": {
+    "title": "X-Frame-Options or X-Content-Type-Options missing",
+    "fix": "Send X-Content-Type-Options: nosniff and X-Frame-Options: SAMEORIGIN on every response."
+  },
+  "missing-social-meta": {
+    "title": "Share card incomplete",
+    "fix": "Add the missing tags to the head, using the page’s own title, description and main image."
+  },
+  "missing-structured-data": {
+    "title": "Page has no details for search results, such as opening hours or FAQs (structured data)",
+    "fix": "Add JSON-LD for what the page actually is. Check the result in Google’s Rich Results Test — the crawler here reports only whether markup is present, never whether the right type was used or whether Google accepted it."
+  },
+  "missing-title": {
+    "title": "Missing page title",
+    "fix": "Add a unique, descriptive <title> of roughly 50–60 characters that includes the page's primary topic."
+  },
+  "mixed-content": {
+    "title": "Secure page loads something over HTTP",
+    "fix": "Load every file the page uses from an https:// address, or from the site’s own path."
+  },
+  "mixed-content-links": {
+    "title": "Secure page links to HTTP addresses",
+    "fix": "Point the links at the https version of each address where the other site offers one."
+  },
+  "mobile-alternate-link": {
+    "title": "Separate page for phones",
+    "fix": "Serve one page that adapts to the screen. If you keep the phone copies, make sure each links back with a canonical."
+  },
+  "multiple-body-tags": {
+    "title": "Page code marks the start of its content twice (two body tags)",
+    "fix": "Remove the second <body> tag so the page has exactly one."
+  },
+  "multiple-canonicals": {
+    "title": "More than one main address (canonical)",
+    "fix": "Keep exactly one canonical link, in the head."
+  },
+  "multiple-descriptions": {
+    "title": "Page has more than one search result description (meta description)",
+    "fix": "Keep one meta description and remove the others."
+  },
+  "multiple-h1": {
+    "title": "More than one main heading",
+    "fix": "Keep one h1 for what the page is about, and make the others h2 headings."
+  },
+  "multiple-head-tags": {
+    "title": "Page code has two settings sections (two head tags)",
+    "fix": "Keep exactly one head, and move what is in the second into it."
+  },
+  "multiple-rel-next": {
+    "title": "Two different next pages",
+    "fix": "Name exactly one next page."
+  },
+  "multiple-rel-prev": {
+    "title": "Two different previous pages",
+    "fix": "Name exactly one previous page."
+  },
+  "multiple-titles": {
+    "title": "More than one page title",
+    "fix": "Keep one title tag, in the head, and remove the others."
+  },
+  "near-duplicate-content": {
+    "title": "Nearly the same content as another page",
+    "fix": "Give each page something of its own to say, or merge them and redirect one to the other."
+  },
+  "near-orphan-page": {
+    "title": "Hardly linked from page content",
+    "fix": "Link to it from the body of related pages. Adding it to the menu or footer does not change this."
+  },
+  "no-caching-headers": {
+    "title": "Browsers download the page in full on every visit (no caching)",
+    "fix": "Send Cache-Control with a lifetime that suits the page — a short max-age, or no-cache with an ETag, for a page that changes often."
+  },
+  "no-charset-declared": {
+    "title": "No character encoding declared",
+    "fix": "Add <meta charset=\"utf-8\"> as the first element in the head."
+  },
+  "no-compression": {
+    "title": "Text compression is off",
+    "fix": "Enable gzip or brotli compression for text responses at the server or CDN."
+  },
+  "no-internal-outlinks": {
+    "title": "Page links to nothing else on the site",
+    "fix": "Link to related pages, and give the page the site’s usual navigation."
+  },
+  "no-outgoing-links": {
+    "title": "Page has no outgoing links",
+    "fix": "Add links to related pages, the parent category, or the homepage. If the page's navigation is rendered by JavaScript, make sure it also exists in the server-rendered HTML."
+  },
+  "no-response": {
+    "title": "The server did not answer",
+    "fix": "Check that the server is up and reachable for this address, and that no firewall or bot rule is dropping requests to it."
+  },
+  "no-sitemap-found": {
+    "title": "No sitemap",
+    "fix": "Publish a sitemap of the site’s live pages, and add a Sitemap: line naming it to robots.txt."
+  },
+  "no-structured-data": {
+    "title": "Page has no details for search results, such as opening hours or FAQs (structured data)",
+    "fix": "Add JSON-LD for what the page actually is. Check the result in Google’s Rich Results Test — the crawler here reports only whether markup is present, never whether the right type was used or whether Google accepted it."
+  },
+  "noindex-and-canonical": {
+    "title": "Page says both \"leave me out of search\" and \"use the other page\" (noindex + canonical)",
+    "fix": "Use one: noindex to keep the page out, or a canonical to merge it into the other page."
+  },
+  "noindex-page": {
+    "title": "Page is noindex",
+    "fix": "If this page should rank, remove the noindex directive. If it's intentional (admin, thank-you, filter pages), no action is needed."
+  },
+  "non-descriptive-anchor-text": {
+    "title": "Links that say \"click here\"",
+    "fix": "Make the linked words name the destination, for example \"see our class times\"."
+  },
+  "non-indexable-inlinks-only": {
+    "title": "Linked only from pages kept out of search",
+    "fix": "Link to this page from at least one indexable page."
+  },
+  "nonexistent-url-returns-200": {
+    "title": "Addresses that do not exist show a page instead of “not found”",
+    "fix": "Set the site to answer an unknown address with “not found” (status 404). The not-found page visitors see can stay exactly as it is: only the status it is sent with changes."
+  },
+  "og-declared-with-name": {
+    "title": "Share card details written the wrong way (Open Graph)",
+    "fix": "Change name= to property= on the og: tags. Their values stay as they are."
+  },
+  "og-description-too-long": {
+    "title": "Share card description over 200 characters",
+    "fix": "Shorten the og:description to a sentence or two."
+  },
+  "og-title-too-long": {
+    "title": "Share card title over 60 characters",
+    "fix": "Shorten the og:title, and put the words that matter most at the start."
+  },
+  "orphan-page": {
+    "title": "No other page on your site links here (orphan page)",
+    "fix": "Link to this page from relevant pages (navigation, related content, hub pages), or remove it from the sitemap if it shouldn't be indexed."
+  },
+  "outbound-http-links": {
+    "title": "Secure page links to HTTP addresses",
+    "fix": "Point the links at the https version of each address where the other site offers one."
+  },
+  "outlinks-to-localhost": {
+    "title": "Links to a developer’s machine",
+    "fix": "Replace localhost addresses with the live site’s address."
+  },
+  "pagination-canonical-to-first": {
+    "title": "A later page of a list says the first page is its main version",
+    "fix": "Make each page of the list name itself as its main version."
+  },
+  "pagination-fragment-page-numbers": {
+    "title": "Page numbers come after a # in the address",
+    "fix": "Give each page of the list its own address, such as ?page=2, and link to it with an ordinary link."
+  },
+  "pagination-loop": {
+    "title": "Paged listing that runs in a circle",
+    "fix": "Make the last page of the listing name no next page."
+  },
+  "pagination-next-not-in-anchor": {
+    "title": "This page does not link to its next page with an ordinary link",
+    "fix": "Add an ordinary link to the next and previous pages, for example numbered page links or a Next link, alongside any button."
+  },
+  "pagination-non-200": {
+    "title": "Next or previous page does not answer",
+    "fix": "Point the link at the live page, or remove it."
+  },
+  "pagination-sequence-broken": {
+    "title": "Paged listing out of order",
+    "fix": "Make each page name its immediate neighbours, both ways."
+  },
+  "pagination-unlinked": {
+    "title": "The next page of a list is not linked from anywhere",
+    "fix": "Link to the next and previous pages with ordinary links, at least from this page."
+  },
+  "protocol-relative-links": {
+    "title": "Files loaded from addresses with no scheme",
+    "fix": "Write the full https:// address for every file the page loads."
+  },
+  "readability-difficult": {
+    "title": "Hard going for a general reader",
+    "fix": "If the page is for a general audience, shorten the longest sentences and use the everyday word where one exists. Leave it where the subject needs precise terms."
+  },
+  "redirect-chain": {
+    "title": "Redirect chain",
+    "fix": "Point the first URL (and any internal links) directly at the final destination so there is at most one redirect."
+  },
+  "redirect-loop": {
+    "title": "Redirect loop",
+    "fix": "Trace the redirect rules for this URL and break the cycle so the chain terminates at a real 200 page."
+  },
+  "redirected-page": {
+    "title": "Address redirects",
+    "fix": "Update the site’s own links to point straight at the address the redirect leads to."
+  },
+  "referrer-policy-unsafe": {
+    "title": "Referrer-Policy shares full page addresses with other sites",
+    "fix": "Set Referrer-Policy to strict-origin-when-cross-origin, which is what browsers do when no policy is set, or to a stricter value."
+  },
+  "render-blocking-resources": {
+    "title": "Files hold up the page before it can show (render-blocking)",
+    "fix": "Defer or async non-critical scripts, and inline the small amount of CSS needed for the top of the page while loading the rest asynchronously."
+  },
+  "render-resources-robots-blocked": {
+    "title": "Your site’s rules for bots block files the page needs (robots.txt)",
+    "fix": "Allow the folders that hold the site’s stylesheets and scripts in robots.txt."
+  },
+  "resource-over-2mb": {
+    "title": "A script or style file the page loads is larger than Google reads (over 2 MB)",
+    "fix": "Split the file into smaller ones, or remove code the page does not use, until each file is under 2 MB uncompressed."
+  },
+  "rich-result-blocked": {
+    "title": "Search result details miss a part Google requires (structured data)",
+    "fix": "Run the page through Google’s Rich Results Test to see which required property is missing, and add it to the same markup. If the page cannot honestly supply it — a product with no price, say — remove that type from the markup rather than invent a value."
+  },
+  "robots-header-meta-conflict": {
+    "title": "The server and the page give search engines opposite instructions",
+    "fix": "Decide what the page should do, then remove the instruction that says otherwise. A server-wide header left over from a staging server is a common cause."
+  },
+  "robots-txt-blocks-sitemap-urls": {
+    "title": "Your site’s rules for bots block pages the sitemap lists (robots.txt)",
+    "fix": "Decide which file is right: remove the pages from the sitemap, or remove the rule that blocks them."
+  },
+  "robots-txt-disallow-all": {
+    "title": "Your site’s rules for bots block the whole site (robots.txt)",
+    "fix": "If this is the live site, remove the \"Disallow: /\" rule."
+  },
+  "robots-txt-malformed": {
+    "title": "Some of your site’s rules for bots are ignored (robots.txt)",
+    "fix": "Put every rule under the User-agent line it is meant for, and delete lines that do not fit the format."
+  },
+  "robots-txt-sitemap-unreachable": {
+    "title": "Your site’s rules for bots point at a sitemap that is down (robots.txt)",
+    "fix": "Point the Sitemap: line at the live sitemap’s address, or remove the line."
+  },
+  "robots-txt-too-large": {
+    "title": "Your site’s rules for bots are longer than Google reads (robots.txt)",
+    "fix": "Shorten the file until it is under 500 KiB: group similar rules, and use wildcards instead of listing addresses one by one."
+  },
+  "robots-txt-unreachable": {
+    "title": "Your site’s rules for bots cannot be fetched (robots.txt)",
+    "fix": "Make robots.txt answer with a 200, or with a 404 if the site does not need one."
+  },
+  "semantically-similar": {
+    "title": "Pages that say much the same thing",
+    "fix": "Make each page about something different, or merge them and redirect the one you remove."
+  },
+  "server-error": {
+    "title": "Server error (5xx)",
+    "fix": "Check the server logs for this URL and fix the underlying error. If the page is gone, return a 404/410 or redirect it to a relevant page instead of erroring."
+  },
+  "sitemap-coverage-is-a-sample": {
+    "title": "This crawl read only part of your sitemap",
+    "fix": "Nothing to change on your site. To cover more of the sitemap, start a crawl that is allowed more pages."
+  },
+  "sitemap-cross-host-urls": {
+    "title": "A sitemap lists addresses on another site",
+    "fix": "List those addresses in a sitemap on their own site instead."
+  },
+  "sitemap-family-mostly-non-indexable": {
+    "title": "Most of a sitemap section is kept out of search",
+    "fix": "Take the section’s non-indexable pages out of the sitemap, or make them indexable."
+  },
+  "sitemap-lastmod-behind-page": {
+    "title": "Sitemap says a page is older than it is",
+    "fix": "Have the sitemap use the same last-modified time the server sends for the page."
+  },
+  "sitemap-lastmod-in-future": {
+    "title": "Sitemap date in the future",
+    "fix": "Write the real time the page last changed, in UTC with an explicit offset."
+  },
+  "sitemap-lastmod-invalid": {
+    "title": "Sitemap date that is not a date",
+    "fix": "Write dates as YYYY-MM-DD, or as a full time with a timezone."
+  },
+  "sitemap-lastmod-not-credible": {
+    "title": "Sitemap dates look generated, not real",
+    "fix": "Give each page the date its content last changed, or leave the date out."
+  },
+  "sitemap-priority-invalid": {
+    "title": "Sitemap priority out of range",
+    "fix": "Keep priority between 0.0 and 1.0, or leave it out."
+  },
+  "sitemap-too-large": {
+    "title": "A sitemap file is larger than 50 MB",
+    "fix": "Split it into several sitemap files and list them in a sitemap index."
+  },
+  "sitemap-too-many-urls": {
+    "title": "A sitemap file lists more than 50,000 addresses",
+    "fix": "Split it into several sitemap files and list them in a sitemap index."
+  },
+  "sitemap-url-broken": {
+    "title": "The sitemap lists pages that return an error",
+    "fix": "Remove those addresses from the sitemap, or bring the pages back."
+  },
+  "sitemap-url-not-canonical": {
+    "title": "The sitemap lists pages that name a different main version",
+    "fix": "List the main address in the sitemap instead of the one that points to it."
+  },
+  "sitemap-url-redirects": {
+    "title": "Sitemap lists addresses that redirect",
+    "fix": "List the address each redirect leads to instead."
+  },
+  "slow-page": {
+    "title": "Slow to load",
+    "fix": "Look at server response time first, then the size of the page and anything that holds the server up."
+  },
+  "slow-response": {
+    "title": "Server slow to answer",
+    "fix": "Look at the server’s and the database’s time for this page first, then cache it, or serve it from a CDN."
+  },
+  "soft-404": {
+    "title": "A page says “not found” but tells search engines it exists",
+    "fix": "If the page is gone, make the address answer “not found” (status 404), or “gone” (410) if it was removed on purpose, or redirect it to the page that replaced it. If the page should exist, give it the content its title promises."
+  },
+  "spelling-errors": {
+    "title": "Misspelled words",
+    "fix": "Correct the words the page detail lists."
+  },
+  "start-page-noindex": {
+    "title": "Your home page asks to be left out of search",
+    "fix": "Take the instruction to stay out of search off the home page (the noindex in its robots meta tag or X-Robots-Tag header), unless the whole site is meant to stay out of search."
+  },
+  "structured-data-dangling-reference": {
+    "title": "Search result details point at a missing part (structured data)",
+    "fix": "Add the missing part with that @id, or change the reference to an @id the page does define."
+  },
+  "structured-data-microdata-error": {
+    "title": "Part of the search result details is ignored (microdata)",
+    "fix": "Write each itemtype as a full address, such as https://schema.org/Product, on the same element as itemscope; point every itemref at an id the page really has; and put any stray itemprop inside the item it describes, or remove it where its element is the item itself."
+  },
+  "structured-data-parse-error": {
+    "title": "Search result details on the page have errors (structured data)",
+    "fix": "Run the page through Google’s Rich Results Test and fix the properties it names."
+  },
+  "structured-data-rdfa-error": {
+    "title": "Part of the search result details is ignored (RDFa)",
+    "fix": "Add vocab=\"https://schema.org/\" — the full address, final slash included — on the element that holds the markup or on one above it, or write each word with the schema: prefix, so it no longer depends on a vocabulary."
+  },
+  "structured-data-recommended-missing": {
+    "title": "Search result details lack parts Google recommends (structured data)",
+    "fix": "Add the properties the page detail names where the page can honestly supply them, and leave them out where it cannot."
+  },
+  "structured-data-vocabulary-error": {
+    "title": "Search result details use words that are not defined (schema.org)",
+    "fix": "Look the type up on schema.org — its page lists every property the type takes — then correct the spelling, capital letters included, or move the property onto the type that takes it: a price belongs on the offer, not on the product."
+  },
+  "table-missing-headers": {
+    "title": "Table with no header cells",
+    "fix": "If it holds data, add <th> cells and a <caption>; if it lays out the page, mark it role=\"presentation\" or use CSS instead."
+  },
+  "thin-content": {
+    "title": "Page has very little text (thin content)",
+    "fix": "Add what a visitor would need to know, merge the page into a fuller one, or keep it out of search (noindex) if it is not meant to be found."
+  },
+  "third-party-scripts-heavy": {
+    "title": "More than five pieces of code from other sites",
+    "fix": "Remove the scripts the page no longer needs, and load the rest with async or defer."
+  },
+  "title-duplicate": {
+    "title": "Several pages share one page title",
+    "fix": "Write a unique title for each page describing its specific content. For templated pages, include the distinguishing attribute (name, category, location) in the template."
+  },
+  "title-outside-head": {
+    "title": "Page title is in the wrong part of the page’s code (outside the head tag)",
+    "fix": "Move the title tag into the head."
+  },
+  "title-same-as-h1": {
+    "title": "Title repeats the main heading",
+    "fix": "Consider a title written for the search result, with the main heading kept for the page itself."
+  },
+  "title-too-long": {
+    "title": "Page title is too long to show in full in search results",
+    "fix": "Shorten the title, and put the words that matter most at the start."
+  },
+  "title-too-short": {
+    "title": "Page title is too short to say what the page is",
+    "fix": "Write a descriptive title that says what the page offers; about 30 to 60 characters is the common guidance."
+  },
+  "ucp-profile-invalid": {
+    "title": "The site’s shopping profile for AI agents is incomplete",
+    "fix": "Fix the profile at /.well-known/ucp as the report describes. A private key in it should be replaced straight away."
+  },
+  "uncrawlable-links": {
+    "title": "Links search engines cannot follow",
+    "fix": "Give each link a real href address, and keep the script for behaviour only."
+  },
+  "unfriendly-url": {
+    "title": "Address is not search-friendly",
+    "fix": "Where it is cheap, use a short lowercase path made of words from the page. Do not rename an established URL for this alone: the redirect and lost history cost more than the signal is worth."
+  },
+  "unreachable-from-start": {
+    "title": "Can't be reached from your home page",
+    "fix": "Link to the group from a page your home page leads to: the menu, the footer or a related page. A link to one of these pages opens every page it links on to."
+  },
+  "unsafe-cross-origin-links": {
+    "title": "Links open another site in a new tab without noopener",
+    "fix": "Add rel=\"noopener\" to every link that opens another site in a new tab."
+  },
+  "url-contains-space": {
+    "title": "Space in the address",
+    "fix": "Use hyphens instead of spaces, and redirect the old address."
+  },
+  "url-ga-tracking": {
+    "title": "Address carries campaign tags",
+    "fix": "Keep campaign tags off the site’s own links, and add a canonical naming the clean address."
+  },
+  "url-has-parameters": {
+    "title": "Address carries a query string",
+    "fix": "Use plain paths for pages that should be found, and a canonical on filtered and sorted views."
+  },
+  "url-has-session-id": {
+    "title": "Visit id in the address",
+    "fix": "Keep visit ids in cookies, not in the address."
+  },
+  "url-has-underscores": {
+    "title": "Underscores in the address",
+    "fix": "Use hyphens between words in new addresses, and redirect the old ones."
+  },
+  "url-has-uppercase": {
+    "title": "Capital letters in the address",
+    "fix": "Use lower case in addresses, and redirect the old spellings."
+  },
+  "url-is-internal-search": {
+    "title": "Search results page",
+    "fix": "Keep search results out of search engines with noindex, and do not link to them from content."
+  },
+  "url-many-params": {
+    "title": "Address with more than five parts after the ?",
+    "fix": "Keep the filters a page links to few, and canonicalise filtered views to the listing they filter."
+  },
+  "url-multiple-slashes": {
+    "title": "Two slashes in a row in the address",
+    "fix": "Fix the link or template that writes the double slash."
+  },
+  "url-non-ascii": {
+    "title": "Accented or non-Latin characters in the address",
+    "fix": "Use plain ASCII words in addresses where the site’s readers will see them, and redirect the old ones."
+  },
+  "url-over-115-chars": {
+    "title": "Address over 115 characters",
+    "fix": "Use a shorter path made of the page’s few key words."
+  },
+  "url-repetitive-path": {
+    "title": "A folder repeated in the address",
+    "fix": "Find the relative link that compounds and write it as a path from the site root."
+  },
+  "url-too-long": {
+    "title": "Address over 2,000 characters",
+    "fix": "Shorten the address, and move long values out of the query string."
+  },
+  "url-tracking-parameters": {
+    "title": "Address records where the visitor came from",
+    "fix": "Keep these parameters off the site’s own links, and add a canonical naming the clean address."
+  },
+  "uses-flash": {
+    "title": "Page uses Flash",
+    "fix": "Replace the Flash content with HTML, video or images."
+  },
+  "uses-frames": {
+    "title": "Page uses frames",
+    "fix": "Move the content into the page itself rather than a frame."
+  },
+  "variant-duplicate-case": {
+    "title": "Same page under another letter case",
+    "fix": "Serve one case, redirect the others to it with a 301, and add a canonical."
+  },
+  "variant-duplicate-query": {
+    "title": "Any query string returns this page",
+    "fix": "Add a canonical naming the clean address."
+  },
+  "variant-duplicate-trailing-slash": {
+    "title": "Same page with and without a trailing slash",
+    "fix": "Choose one form, redirect the other to it with a 301, and add a canonical naming it."
+  },
+  "variant-redirect-http-downgrade": {
+    "title": "Another spelling of the address redirects through a page that is not secure (HTTP)",
+    "fix": "Make the redirect point straight at the final https:// address."
+  },
+  "viewport-not-scalable": {
+    "title": "Zooming switched off on phones",
+    "fix": "Remove the setting that turns zoom off from the viewport tag, and any maximum-scale below 5."
+  },
+  "viewport-not-set": {
+    "title": "Page not set up to fit phone screens (viewport)",
+    "fix": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> to the head."
+  },
+  "webmcp-autosubmit-consequential": {
+    "title": "A tool for AI assistants sends itself and looks like a payment, order, booking or deletion",
+    "fix": "Remove the auto-submit setting from forms that pay, order, book, delete or subscribe."
+  },
+  "webmcp-consequential-tool-without-hint": {
+    "title": "A payment, order or booking tool for AI assistants is not marked as committing the visitor",
+    "fix": "Mark the tool as consequential when you register it."
+  },
+  "webmcp-declarative-tool-not-registered": {
+    "title": "A form meant as a tool for AI assistants never becomes one",
+    "fix": "Give the script’s tool a different name, or keep the form on the page."
+  },
+  "webmcp-param-description-over-budget": {
+    "title": "A tool for AI assistants has a field description longer than advised",
+    "fix": "Shorten the field’s description."
+  },
+  "webmcp-param-without-description": {
+    "title": "A tool for AI assistants has a field with no label or description",
+    "fix": "Add a visible label for the field, or a short description of what it expects."
+  },
+  "webmcp-param-without-name": {
+    "title": "A tool for AI assistants has a field they cannot fill",
+    "fix": "Give the field a name attribute, or switch it off if it is not part of the tool."
+  },
+  "webmcp-required-param-without-name": {
+    "title": "A tool for AI assistants has a required field they cannot fill",
+    "fix": "Give the required field a name attribute."
+  },
+  "webmcp-script-tool-description-over-budget": {
+    "title": "A tool for AI assistants has a longer description than advised",
+    "fix": "Say what the tool does and what it needs in fewer words."
+  },
+  "webmcp-script-tool-name-over-budget": {
+    "title": "A tool for AI assistants has a longer name than advised",
+    "fix": "Shorten the tool’s name."
+  },
+  "webmcp-script-tool-negative-description": {
+    "title": "A tool for AI assistants is described by what not to do",
+    "fix": "Rewrite the description to say what the tool does and when it is the right one."
+  },
+  "webmcp-script-tool-opaque-enum": {
+    "title": "A tool asks AI assistants to choose between unexplained codes",
+    "fix": "Use words as the choices, such as express and standard, or give each choice a title."
+  },
+  "webmcp-script-tool-param-over-budget": {
+    "title": "A tool for AI assistants describes a value at more length than advised",
+    "fix": "Shorten the value’s name or description."
+  },
+  "webmcp-script-tool-param-without-description": {
+    "title": "A tool for AI assistants has a value with no description",
+    "fix": "Add a one-line description to every value the tool takes."
+  },
+  "webmcp-script-tool-schema-invalid": {
+    "title": "A tool for AI assistants asks for things that cannot all be true",
+    "fix": "Correct the tool’s input description so every required value is defined."
+  },
+  "webmcp-script-tool-schema-not-object": {
+    "title": "A tool for AI assistants describes what it needs the wrong way",
+    "fix": "Describe the tool’s input as an object whose properties are the values it takes."
+  },
+  "webmcp-too-many-tools": {
+    "title": "The page offers AI assistants more than 40 tools",
+    "fix": "Offer only the tools this page is for, and move the rest to the pages they belong on."
+  },
+  "webmcp-tool-asks-for-password": {
+    "title": "A tool for AI assistants asks for a password",
+    "fix": "Take the password field out of the tool, or stop marking this form as a tool."
+  },
+  "webmcp-tool-asks-for-sensitive-data": {
+    "title": "A tool for AI assistants asks for sensitive personal details",
+    "fix": "Ask only for what the tool needs to do its job."
+  },
+  "webmcp-tool-description-over-budget": {
+    "title": "A tool for AI assistants has a longer description than advised",
+    "fix": "Say what the tool does and what it needs in fewer words."
+  },
+  "webmcp-tool-form-sandboxed": {
+    "title": "Tool forms for AI assistants sit where the browser ignores them",
+    "fix": "Allow scripts in that sandbox, or move the tool forms out of it."
+  },
+  "webmcp-tool-hidden-param": {
+    "title": "A tool lets AI assistants set a value the visitor never sees",
+    "fix": "Remove the description from the hidden field, or set the value on your server where nobody can choose it."
+  },
+  "webmcp-tool-injection-markers": {
+    "title": "A tool’s text gives orders to AI assistants",
+    "fix": "If your site wrote it, remove it. If it did not, find which script adds the tool and remove that script."
+  },
+  "webmcp-tool-name-duplicate": {
+    "title": "Two tools for AI assistants on one page share a name",
+    "fix": "Give each tool form its own name."
+  },
+  "webmcp-tool-name-invalid": {
+    "title": "A tool for AI assistants has characters in its name that Chrome may refuse",
+    "fix": "Use only letters, numbers, underscores, dots and hyphens in the tool name, for example search_flights instead of \"Search flights\"."
+  },
+  "webmcp-tool-name-over-budget": {
+    "title": "A tool for AI assistants has a longer name than advised",
+    "fix": "Shorten the tool name."
+  },
+  "webmcp-tool-read-only-mutating-name": {
+    "title": "A read-only tool for AI assistants is named for changing something",
+    "fix": "If the tool changes anything, take the read-only mark off. If it does not, rename it."
+  },
+  "webmcp-tool-registered-by-third-party": {
+    "title": "Code from another website adds a tool for AI assistants that can act",
+    "fix": "Check that the script is meant to do this. If it is not, remove the script or switch the feature off in its own settings."
+  },
+  "webmcp-tool-untrusted-content-without-hint": {
+    "title": "A tool for AI assistants seems to return reviews or messages and is not marked as such",
+    "fix": "Mark the tool as returning untrusted content when you register it."
+  },
+  "webmcp-tool-without-description": {
+    "title": "A tool for AI assistants has a name but no description",
+    "fix": "Say what the form does and what it needs, in one sentence, as the tool description."
+  },
+  "webmcp-tool-without-name": {
+    "title": "A form is marked as a tool for AI assistants but has no name",
+    "fix": "Give the form a short, stable tool name, for example search_catalogue."
+  },
+  "webmcp-tool-without-parameters": {
+    "title": "A tool for AI assistants has nothing to fill in",
+    "fix": "Check the form has the fields you expect in the page as it is first sent."
+  },
+  "webmcp-tool-without-submit": {
+    "title": "A tool for AI assistants has no way to be submitted",
+    "fix": "Add a submit button to the form, or set it to submit itself if that is safe for what it does."
+  },
+  "webmcp-tools-disabled-by-origin-cluster": {
+    "title": "Your server switches off this page’s tools for AI assistants (Origin-Agent-Cluster header)",
+    "fix": "Remove the Origin-Agent-Cluster: ?0 header, or stop marking this page’s forms as tools."
+  },
+  "webmcp-tools-disabled-by-policy": {
+    "title": "Your server switches off this page’s tools for AI assistants (Permissions-Policy header)",
+    "fix": "Allow tools on this page in the Permissions-Policy header, or stop marking its forms as tools."
+  },
+  "webmcp-tools-on-insecure-page": {
+    "title": "Tools for AI assistants on a page that is not secure",
+    "fix": "Serve the page over https."
+  },
+  "webmcp-trial-token-expiring": {
+    "title": "Chrome’s trial key for your tools for AI assistants runs out soon (origin trial token)",
+    "fix": "Renew the token if the trial is extended, and plan for the tools going quiet if it is not."
+  },
+  "webmcp-trial-token-invalid": {
+    "title": "Chrome’s trial key for your tools for AI assistants does not work (origin trial token)",
+    "fix": "Register this site for the WebMCP trial and replace the token on the page."
+  },
+  "x-content-type-options-invalid": {
+    "title": "X-Content-Type-Options has a value browsers ignore",
+    "fix": "Set the header to exactly: X-Content-Type-Options: nosniff."
+  },
+  "x-frame-options-invalid": {
+    "title": "X-Frame-Options has a value browsers do not act on",
+    "fix": "Set the header to DENY or SAMEORIGIN, or use a Content-Security-Policy frame-ancestors rule instead."
+  }
+}

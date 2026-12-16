@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1450",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_ai_mentions: reason (new, string) when rows is empty — the provider's tracked prompt panel returned no answers for this domain; it is a sample of answers, so this is not a measured zero; the answer is stored and refresh: true asks again. A lookup the provider refused or did not finish inside an OK reply is now refused (unreadable) and not stored, instead of reading as an empty answer. Other field names and types are unchanged."
+  ],
+  "note": "CVL-446 #16 (#1450). No PAT route moved, so the fingerprint is unchanged."
+}

@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-07.1146",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_attribution takes group source (also GET /api/reports/attribution?group=source): one row per source of Traffic › Sources — paid, direct, organic_search, organic_shopping, social, campaign, ai_tools, referral, email, unknown. The paid splits are paid, a free shopping listing is organic_shopping, both AI codes are ai_tools, and a visit with no channel is unknown (never direct). cvl_conversion_paths takes group source too (also GET /api/reports/conversion-paths?group=source): each step’s channel is one of those sources, mapped the same way.",
+    "cvl_sessions_summary answers sources: the nine sources, plus organic_shopping (free shopping listings) where the window has such visits, each with source, label, visits, conversions and rate, over its window (all time by default); their visits add up to sessions.",
+    "cvl_page_conversions takes source (one of those ten): that source’s landing pages, each with visits, conversions, rate, page_type, and vs_source_average {source_rate, ratio, expected} with gate compared — or null with gate too_few when page visits × the source’s rate is under 5. With source the answer has source, label, source_visits, source_conversions and source_rate, and no counts or purchase_stage_mapped."
+  ],
+  "note": "CVL-388 S15a (Pane 3 design, PR #1146). Version by the append-only rule: date + .<PR number>, above the served 2026-11-06.1071. Tool arguments and answers moved, no GET route did: fingerprint unchanged."
+}

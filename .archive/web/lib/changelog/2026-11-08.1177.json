@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-08.1177",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todo_detail: todo.element (new, nullable) is, for a rage or dead-click to-do, the newest counted click's element as the page has it: tag, id, first class and link (href), from the last 7 days. Null for every other to-do, or when none was read in time. It is read when one to-do is opened; cvl_todos_list does not carry it."
+  ],
+  "note": "CVL-392, redo of #1160 (#1177): read on open, never in a room's query. No route moved, so the fingerprint is unchanged."
+}

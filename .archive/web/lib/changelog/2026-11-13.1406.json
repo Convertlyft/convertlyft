@@ -1,0 +1,11 @@
+{
+  "version": "2026-11-13.1406",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_site_pages: a row the crawl fetched that is a file, not a page (/llms.txt, /openapi.json, /.well-known/*.json, images, scripts, feeds — or a row whose content type is not HTML) is no longer listed in pages, and is never indexable: true. New field files_left_out: how many such rows this answer's window skipped. rows, total and next_cursor still count and walk every row the crawl stored, as before.",
+    "cvl_error_brief: how_sure can now be file_only — the error comes from the site's own file, but no source map placed any frame of its stack, so the file is known and the exact line is not. exact_spot now means a frame was placed. brief.where.pages is ['site-wide'] when the error happened on more than one page in the brief's window (as cvl_issue_detail's site_wide), instead of only the last page.",
+    "Receipts (receipt_id on every read with a figure): an answer over 20,000 characters is now stored with its numbers and the words that name them (name, title, score, display, state, direction, evidence, model_owner, page_type), marked truncated: true, instead of only its key names; cvl_check_claim can check those figures. An answer still over the cap stores its keys only, as before.",
+    "cvl_check_claim: a numeral a to-do or finding title states is certified only when the sentence quotes that whole title, word for word and standing alone (at the sentence's start or after punctuation, at its end or before punctuation), and does not negate it; a site audit score given as text (score: \"95\") is read as its number. Any other number, or the same number said of something else, is refused as before."
+  ],
+  "note": "CVL-399 B (#1406). No route moved, so the fingerprint is unchanged."
+}

@@ -1,0 +1,10 @@
+{
+  "version": "2026-10-06",
+  "fingerprint": "ae22d2f7e6b8a7ff",
+  "changes": [
+    "GET /api/tools/<name> (served since 2026-09-02, dated here): any read tool of the catalogue by its name, as JSON, with the scopes that tool needs. Arguments ride the query string.",
+    "A window whose from is after its to is now a 400 (\"the window runs backwards\") on every route that takes from/to. It used to answer 200 with all-zero figures.",
+    "llms-full.txt now lists the paths a token reaches through a 307 to GET /api/tools/<name> (the SEO readings, whoami, workspaces, install-verify, replays, proposals, connections), and the session_required and key_invalid refusals."
+  ],
+  "note": "GET /api/tools/[name] joined PAT_ROUTES on 2026-09-02 (01a807d8) with no dated entry, so the fingerprint had moved and 2026-08-21 kept being served as the version. This entry dates it, with the change made today."
+}

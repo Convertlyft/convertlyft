@@ -1,0 +1,7 @@
+step,count,how
+domains_tried,174192,sample.csv
+set_aside_total,171586,sum of sample.csv set_aside rows
+accepted_at_cut,2391,sample.jsonl rows with tried_at <= domains_tried
+tried_not_resolved,215,counted as tried but neither accepted nor set aside: in flight when the sampler saved its count or restarted
+crawled_at_cut,892,"outcomes-by-platform.csv crawled, all platforms"
+queued_not_crawled_at_cut,1499,accepted but not started before the v1 cut 2026-11-07T08:42:14Z

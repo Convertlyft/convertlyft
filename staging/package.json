@@ -1,0 +1,9 @@
+{
+  "name": "convertlyft-staging",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "^8.22.0",
+    "@resvg/resvg-wasm": "2.6.2"
+  }
+}

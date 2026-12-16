@@ -1,0 +1,167 @@
+# Strings that may not appear in anything an owner reads.
+# One regex per line, `#` comments and blank lines ignored. Matched against
+# apps/web/src and packages/db/src (since S27, where the alert copy is
+# composed) — see scripts/tests/banned-copy.test.ts. (It scanned
+# apps/web-w7/{app,components,lib} until 2026-08-29, when W7 was archived; the
+# gate went on passing while reading nothing, so the scope moved with it.)
+#
+# Case-INSENSITIVE by default. A line prefixed `cs:` is matched case-SENSITIVELY.
+# That prefix is not decoration: the one thing wrong with the grep in DESIGN.md §13
+# is that `rg -i "…|ConvertLyft"` also matches "Convertlyft" and the lowercase
+# wordmark `convertlyft`, i.e. it fires on the two spellings that are CORRECT. Only
+# the capital-L form is banned, so only a case-sensitive match can express it.
+#
+# WHY THIS FILE EXISTS. docs/DESIGN.md §3.2 (decision D10) removes the verify loop —
+# predicting a number, setting a date, re-reading it, printing an outcome — from every
+# surface. Production holds 25 findings, all `pending`, 0 verified: the mechanism has
+# never once completed, so shipping the claim would be exactly the behaviour this
+# product exists to argue against. The owner reinstates it himself when there is data.
+#
+# WHAT IS *NOT* BANNED, AND MUST NOT BE ADDED HERE:
+#   - the word "verdict" on its own. The W7 *page verdict* — the big plain sentence at
+#     the top of every room, "More people came, and more of them paid." — is law and
+#     appears everywhere. A grep for "verdict" MUST have hits. Only the *verification*
+#     verdict is removed.
+#   - "receipt". API receipts are traceability and survive. Only the before/after
+#     receipt goes.
+
+# --- the verification verdict -------------------------------------------------
+# WORD-BOUNDARY AND CASE-SENSITIVE, both deliberately. Matched as a bare
+# case-insensitive substring, "Checked —" also fires on ordinary correct English:
+# "It is still being checked — only the message is held back" and "is currently
+# unchecked —" both hit it during Phase 4. The banned string is the VERDICT
+# opener, which is capitalised and starts a word.
+cs:\bChecked —
+cs:\bChecked --
+we'll re-check
+we will re-check
+we'll check on
+we will check on
+it moved the way we said
+39 → 21
+39 -> 21
+
+# --- banned vocabulary (DESIGN.md §9, §11.3, voice.md) ------------------------
+# Credits are framed as deliberate abundance: a big number that goes down slowly.
+questions left
+# Every dollar-quoted AI button is retired; AI actions are priced in credits.
+\$[0-9.]+ per (question|answer)
+daily search-data ceiling
+# One word, single capital C. A capital L isolates the Lyft trademark.
+# Case-sensitive: "Convertlyft" (prose) and "convertlyft" (wordmark) are correct.
+cs:ConvertLyft
+# "people", not "users" — see voice.md. Checked separately; too many false
+# positives as a bare grep (userId, useRef, user_code).
+
+# --- the website only (MVP-LAUNCH S12, decisions D7 and D9, 2026-09-20) -------
+# A `site:` line is matched against `Home Page/site/*.html` and nowhere else; an
+# `app:` line against apps/web/src only; no prefix binds both. The prefix comes
+# BEFORE `cs:` when a line needs both.
+#
+# D7 — there is no trial. Everything is free for now ("Early access"), so the
+# door reads "Start free". A trial implies a charge at the end of it.
+site:free trial
+# D7 — nothing can be bought, so nothing can be cancelled, prorated or discounted.
+site:cancel anytime
+# Pricing v2 (owner decisions Q3, 2026-10-16): yearly = 10x monthly, said as "2 months free" on the v2
+# pricing page, so that phrase is no longer banned. Nothing else in D7 changes.
+site:prorat
+# D9 — the re-check leaves the pitch: measure -> find -> ship. No claim that a
+# change is measured before and after, re-read, checked on a date, or verified to
+# have worked. API receipts are traceability and stay (see the note at the top).
+# Not the bare words: terms.html asks a customer to test the tag "before and after
+# deployment", which is a duty of theirs and not a claim of ours.
+site:before(/|-and-)after
+site:(the|a|measured|receipted) before and after
+site:re-?check
+site:re-read
+site:we(('|’| wi)ll)? check
+site:check date
+site:date (we|it) (will )?checks?
+site:whether it worked
+site:checked[,:] it moved
+site:and measures it
+site:measured before
+
+# --- destinations production cannot send to (2026-09-29) ----------------------
+# Measured 2026-09-29 on production (deploy faee2b5d). Each line is lifted on its
+# own, when its lane is wired AND one real delivery sits in destination_deliveries
+# (0 rows ever, 0 destinations ever, at the time of writing).
+#
+# Telegram — no bot credential exists: no TELEGRAM_* name on the Vercel
+# `convertlyft` production env or on any Railway service; telegram_links holds 0
+# rows. "Send findings to Telegram" was false the day it was published.
+site:findings to telegram
+# Email as a DESTINATION — the production /connect wrapper
+# (staging/api/connect/[provider].mjs) builds the connect server without
+# `sendEmail`, so the room reports email unavailable and an email destination
+# answers "Email sending is not set up on this installation". RESEND_API_KEY on
+# Vercel does not change that: nothing hands it to the destination transport.
+# This does not touch the daily digest email, which is a different sender.
+site:findings to (telegram or )?(to )?an email
+
+# --- change alerts: crawl state only (SEO-1 S27, grill Q18, 2026-10-05) -------
+# A change alert says what one crawl saw and the crawl before it did not, or
+# the other way round, by the crawls' dates: "No longer detected on 3 pages on
+# the 5 Oct crawl." Never a figure moving between them, never a "because" (the
+# crawl cannot see why a page changed), never a date something will be checked
+# again (DESIGN.md D10). `app:` binds apps/web/src and packages/db/src, where
+# packages/db/src/seo-change-copy.ts composes every alert sentence. Numbers in
+# copy are mostly template slots, so `(\d|\$\{)` matches a numeral or a `${`.
+# Tied to alert wording or to an explicit before/after, so that date ranges
+# ("from 1 Oct to 7 Oct") and funnel steps stay legal. Proven non-vacuous on
+# planted sentences in scripts/tests/banned-copy.test.ts.
+app:detected[^.]*\b(down|up|dropped|fell|rose|climbed|improved|grew|went|from) +(from +|by +|to +)?(\d|\$\{)
+app:\bbefore:? +(\d|\$\{)[^.]{0,40}\bafter:? +(\d|\$\{)
+app:\bwas +(\d|\$\{)[^.;]{0,30}\bnow +(\d|\$\{)
+app:\bfrom +(\d|\$\{)[^.;]{0,30}\bto +(\d|\$\{)[^.]*\b(since|after) (you|your|the) (fix|change)
+app:\b(since|after) (you|your|the) (fix|change)[^.]*\bfrom +(\d|\$\{)[^.;]{0,30}\bto +(\d|\$\{)
+app:detected[^.]*\b(because|thanks to|as a result|since (you|your|the) (fix|change))
+app:detected[^.]*\b(fixed|resolved|worked)\b
+app:\b(re-?check(ed)?|check(ed)? again|crawl(ed)? again)\b[^.]{0,20}\b(on|by|next)\b
+
+# --- CVL-388 S33: the website says only what is true today (2026-10-18) -------
+# Appendix C part 1. Each line is a claim the product no longer makes, or never
+# could: A/B and copy tests and Try a change (C1, hidden in S30), share links and
+# agency white-label (C2), backlinks, AI visibility, keyword research and drafts
+# in the app (C3), "the fix" as something we hand over (C10, D17), "fixed rules,
+# not a model" (C9), "every figure receipted" and "pick a goal" (C16), and the
+# heatmap "two weeks before and after a change" (C5). /developers still lists the
+# MCP seo tools by name, which do exist, so the backlinks lines are phrased to
+# catch the marketing sentences only.
+site:a/b test
+site:\bcopy tests?\b
+site:\bas a test\b
+site:\btry a change\b
+site:testing the change
+site:share link
+site:white.?label
+site:its own name[^.]{0,30}domain
+site:print it as a pdf
+site:reports you can share
+site:competitors and backlinks
+site:backlinks, keyword research
+site:keyword research
+site:\bai visibility\b
+site:keywords to go after
+site:fix (for you )?to ship
+site:hands over the fix
+site:names one fix
+site:the fix, not just
+site:the fix, named
+site:fixes, not just a list
+site:you get the fix
+site:a fix with its numbers
+site:\bto (the|a) fix\b
+site:named fixes
+site:fixed rules
+site:not a model
+site:receipted
+site:pick a goal
+site:two weeks before and after
+
+# CVL-388 S22: the daily email is opt-in; the Monday report is the email everyone gets.
+site:first daily email
+site:sends a daily email
+site:ride the daily email
+site:at 06:00 utc a daily email

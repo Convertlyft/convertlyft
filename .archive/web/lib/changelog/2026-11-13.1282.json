@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1282",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_usage and GET /connect/usage (Pricing v2 only): three new fields for the in-app upgrade prompts. plan {name, visits}: the plan this site's account is on. next {visits, keywords, briefs} or null: the next step up's visits a month, keywords tracked and SEO content briefs a month (null on the top step, on an older plan, or with no plan on file). upgrade {to, url}: where moving up a step happens — to 'billing' (url '#/billing', Plans & billing) or 'shopify' (url = Shopify's own plan page for the app, for an account billed through Shopify); url null when the seat asking has no billing right. No price and no credits in any of them. Every other field is unchanged."
+  ],
+  "note": "CVL-388 S38 in-app upgrade prompts (#1282). No route moved, so the fingerprint is unchanged."
+}

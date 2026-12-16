@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-07.1141",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todo_detail: todo.do (new, nullable) names the change and the check for a to-do with no finding (an error, the one error to-do, a live alert): it names the page, the element or the error and its file, and the metric and window that prove the fix. Null for a finding, whose own fix and contract say it, and for the owner's own to-dos."
+  ],
+  "note": "CVL-388 name-the-fix (#1141). No route moved, so the fingerprint is unchanged."
+}

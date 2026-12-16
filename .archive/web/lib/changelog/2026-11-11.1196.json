@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-11.1196",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_set_capture (new, write, seo:write): \"Record every visit\" (every_visit, the default) or only the visits that matter (problems_only: an error, a rage or dead click, a form left, or a key page such as checkout or contact). A preview unless confirm: true; it answers status, capture, before, changed and message.",
+    "GET /api/public/tracker-config: replay.capture (new) is every_visit or problems_only, the site's choice."
+  ],
+  "note": "Owner decision 2026-10-20 (#1196). The tool is appended at the end of the published list; no route moved."
+}

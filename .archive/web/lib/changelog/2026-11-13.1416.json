@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-13.1416",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_ai latestPull: costUsd is no longer sent (removed). What a pull cost is shown in the SEO room, never quoted per call.",
+    "cvl_seo_keyword (a search on file) and cvl_seo_opportunities: estimates (new, object) — {evidence: \"modelled\", fields, owner, note}, the same block cvl_seo_keywords and cvl_seo_competitors carry. It names the search-data provider's estimates in the answer by field name wherever it sits in the answer (cvl_seo_keyword: volume, difficulty, intent, volumeByMonth; cvl_seo_opportunities: volume, difficulty, intent, and priority, which is scored from them): say \"estimated\". cvl_check_claim reads this block from 2026-11-13.1410. Other field names and types are unchanged."
+  ],
+  "note": "CVL-401 D24 + provider estimates (#1416). No route moved, so the fingerprint is unchanged."
+}

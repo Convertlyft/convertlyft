@@ -1,0 +1,13 @@
+{
+  "version": "2026-11-15.1870",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_audit: on the summary answer (no limit or cursor), the first 10 findings carry sample_paths: up to 3 of the finding's sample pages as paths, never a page the count leaves out (a noindex expected on cart, checkout or account, or a page the owner marked Not a problem). Additive: no key was removed or renamed.",
+    "cvl_seo_search_console: the window ends on the newest day each capture finished (gsc_capture_coverage), never on a day still being written; with page, properties counts the properties holding that page. No key changed.",
+    "cvl_site_pages: each page row that answered 2xx carries in_links (links to it from other pages the crawl read) and orphan (true when the crawler proved nothing links to it, null when it could not tell), when the crawl kept its link graph. Additive.",
+    "cvl_seo_overview: when from_search.tracked is false, next says what to check, worded by what the mapping and the stamps show, counted as cvl_kpi counts orders (the team's own left out): nothing set to count as a result, a step no visitor outside the team ever reached, or results only before the 56 days (next: cvl_event_meanings); or results in the 56 days that came with no visit to tie them to (next: cvl_kpi). next is declared in the output schema. Additive.",
+    "cvl_seo_competitors and every competitor read: specs, standards and documentation hosts (w3.org, github.io, readthedocs.io, docs. hosts and the like) are in the authority lane, never business rivals.",
+    "cvl_seo_drafts: the list breaks ties by id, so its pages never skip or repeat a draft. No key changed."
+  ],
+  "note": "CVL-463 (#1870), versioned above master's newest (.1801) so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-09.1194",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todos_list: waiting (new) is {google: N}, the open Found on Google to-dos not in the list yet. That group shows three at a time and the rest wait their turn; they are not dropped.",
+    "cvl_todos_list / cvl_todo_detail: a finding's contract.at_stake now counts what it is about where that is not visits: a crawl finding's pages (unit pages), the crawl roll-up's problem types, the recordings that show a problem (unit recordings). It read 0 for these before.",
+    "A paths.exit-spike finding keeps one key per page (insight:paths:exit:<page>); a to-do stored under the old insight:paths:exit:<page>:usual key moves to it with its id, history and mark."
+  ],
+  "note": "CVL-388 IR-1..5 (#1194). No route moved, so the fingerprint is unchanged."
+}

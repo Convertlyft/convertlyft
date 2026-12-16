@@ -1,0 +1,11 @@
+{
+  "version": "2026-11-13.1474",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Stored research is read only while fresh: a results page (cvl_seo_serp) for 7 days, every other research answer (cvl_seo_keyword_metrics, cvl_seo_keyword_ideas, cvl_seo_backlink_profile, cvl_seo_ai_mentions, cvl_seo_domain_overview and the rest) for 30 days. An older one is bought again on the next call, as refresh: true does, and a dry run's stored reads false for it. Before, a stored answer was read however old it was.",
+    "cvl_seo_make_brief: a brief with too few ranked pages on file reads a results page this site bought (cvl_seo_serp) or checked (a rank or research check) for the same search, market and device within 7 days, instead of buying one; fresh: true still buys it. Its dry run carries serp_stored (new): { tool, fetched_at } of the page it would read if it needs one, or null (it would buy one if it needs one; a brief whose ranked pages are already on file needs none).",
+    "cvl_seo_keyword: a search with no figures on file reads them from the newest cvl_seo_keyword_metrics answer for its market, as cvl_seo_keywords rows do (#1437); tiles carries volumeFrom and volumeOn (new). top10 now lists the stored rank or research check's page; it was empty whenever one existed.",
+    "cvl_seo_run_flow: the keywords step copies figures bought with cvl_seo_keyword_metrics in the last 30 days instead of buying them again."
+  ],
+  "note": "CVL-446 #8 b–e (#1474), stacked on #1437. No PAT route moved, so the fingerprint is unchanged."
+}

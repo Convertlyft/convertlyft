@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-13.1467",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Tracking searches (cvl_seo_track_keywords, POST /api/tools/cvl_seo_track_keywords, the SEO room): the monthly cap on new searches (429 swap_cap) now counts every search started in rank tracking this UTC month across the account, including one untracked since; the same search tracked again in the month counts once. Its reason reads \"You can start tracking up to N new searches a month on your plan, and one you untrack still counts. This resets on <day>.\" Before, untracking a search gave its slot back.",
+    "Adding a market (cvl_seo_add_market, POST /api/tools/cvl_seo_add_market) and saving a market's searches in setup (set-rank-targets): the searches they start are counted by the same cap and refused with the same 429 swap_cap; a search already started this month in that market is not counted again.",
+    "cvl_usage (Pricing v2): allowance_meanings.keywords says the same. Field names and types are unchanged."
+  ],
+  "note": "CVL-446 #17b (#1467), migration 0452. No PAT route moved, so the fingerprint is unchanged."
+}

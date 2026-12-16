@@ -1,0 +1,27 @@
+{
+  // Root TypeScript that belongs to no workspace, and was therefore covered by
+  // no `tsc` at all: the two unattended crons (scripts/digest-cron.ts,
+  // scripts/heatmap-capture.ts) and the test harness config (vitest.config.ts).
+  //
+  // `npm run typecheck` walks the workspaces; these files sit above them, so
+  // the only code in the repo that runs with SERVICE-ROLE credentials and
+  // nobody watching was the only code the gate did not check. The root
+  // `typecheck` script now runs this project too.
+  //
+  // The crons reach across the tree (packages/db/src, apps/web/lib) by relative
+  // path, exactly as vite-node loads them in production, so this project checks
+  // those files under these options as well.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    // heatmap-capture runs page.evaluate() bodies in a browser context.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    // Joined 2026-09-01, the day the archived MCP door started resolving the
+    // live catalogue (`.archive/web/lib/mcp/catalogue-bridge.ts`): scripts/
+    // mcp-eval.ts reaches that door, the catalogue reaches the connect-server
+    // turn engine, and those files write .ts-suffixed relative imports their
+    // own tsconfig requires. Same flag, same reason, as apps/mcp-server.
+    "allowImportingTsExtensions": true
+  },
+  "include": ["scripts/**/*.ts", "vitest.config.ts"]
+}

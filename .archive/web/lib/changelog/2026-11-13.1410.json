@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1410",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_check_claim certifies more true sentences and refuses more false ones. A row the answer labels in owner words (cvl_kpi home tiles: Visits, Sign-ups, Sign-up rate) is a figure named by its label in two shapes only: as the subject that starts the sentence, followed by its verb (\"Visits were 184.\"), or as the count a rate is out of (\"of 184 visits\"); it carries its own state, page type and direction (value against previous). A browser or platform named with its version that the answer carries (Chrome 91) is not read as a figure. A sentence that starts lower-case is checked on its own. A field the answer declares a provider estimate (estimates.fields) must be said as estimated, naming its owner. The receipt_ids_required and receipt_not_found refusals gain a remedy: a public, no-account scan returns no evidence id, so to certify site-audit figures, sign in and crawl in a workspace, then read cvl_seo_audit. Unchanged on purpose: \"top N\" is read as a number, and a date is checked only against the answer's own top-level window. No other output key changes."
+  ],
+  "note": "CVL-401 B11-B13 (#1410). No route moved, so the fingerprint is unchanged."
+}

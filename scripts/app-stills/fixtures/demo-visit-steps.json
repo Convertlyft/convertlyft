@@ -1,0 +1,200 @@
+{
+ "demo-v-1": {
+  "duration": 412461,
+  "engagedMs": 236840,
+  "steps": [
+   {
+    "ms": 0,
+    "key": "pageview",
+    "path": "/search",
+    "detail": null
+   },
+   {
+    "ms": 5533,
+    "key": "rageclick",
+    "path": "/search",
+    "detail": "Search"
+   },
+   {
+    "ms": 15463,
+    "key": "rageclick",
+    "path": "/search",
+    "detail": "Search"
+   },
+   {
+    "ms": 25397,
+    "key": "rageclick",
+    "path": "/search",
+    "detail": "Search"
+   },
+   {
+    "ms": 95009,
+    "key": "pageview",
+    "path": "/products/linen-shirt",
+    "detail": null
+   },
+   {
+    "ms": 175020,
+    "key": "pageview",
+    "path": "/search",
+    "detail": null
+   },
+   {
+    "ms": 215015,
+    "key": "pageview",
+    "path": "/products/canvas-tote",
+    "detail": null
+   },
+   {
+    "ms": 285020,
+    "key": "pageview",
+    "path": "/products/linen-trousers",
+    "detail": null
+   },
+   {
+    "ms": 345028,
+    "key": "pageview",
+    "path": "/cart",
+    "detail": null
+   }
+  ]
+ },
+ "demo-v-2": {
+  "duration": 184447,
+  "engagedMs": 133648,
+  "steps": [
+   {
+    "ms": 0,
+    "key": "pageview",
+    "path": "/products/linen-shirt",
+    "detail": null
+   },
+   {
+    "ms": 60011,
+    "key": "pageview",
+    "path": "/cart",
+    "detail": null
+   },
+   {
+    "ms": 90009,
+    "key": "pageview",
+    "path": "/checkout",
+    "detail": null
+   },
+   {
+    "ms": 97705,
+    "key": "purchase",
+    "path": "/checkout",
+    "detail": null
+   },
+   {
+    "ms": 160020,
+    "key": "pageview",
+    "path": "/cart",
+    "detail": null
+   }
+  ]
+ },
+ "demo-v-3": {
+  "duration": 184447,
+  "engagedMs": 141467,
+  "steps": [
+   {
+    "ms": 0,
+    "key": "pageview",
+    "path": "/search",
+    "detail": null
+   },
+   {
+    "ms": 5533,
+    "key": "dead_click",
+    "path": "/search",
+    "detail": "Search"
+   },
+   {
+    "ms": 12081,
+    "key": "rageclick",
+    "path": "/search",
+    "detail": "Search"
+   },
+   {
+    "ms": 19014,
+    "key": "rageclick",
+    "path": "/search",
+    "detail": "Search"
+   },
+   {
+    "ms": 54995,
+    "key": "pageview",
+    "path": "/products/linen-shirt",
+    "detail": null
+   },
+   {
+    "ms": 95000,
+    "key": "pageview",
+    "path": "/checkout",
+    "detail": null
+   },
+   {
+    "ms": 100447,
+    "key": "exception",
+    "path": "/checkout",
+    "detail": "Cannot read properties of undefined (reading 'total')"
+   },
+   {
+    "ms": 144999,
+    "key": "pageview",
+    "path": "/cart",
+    "detail": null
+   }
+  ]
+ },
+ "demo-v-5": {
+  "duration": 64443,
+  "engagedMs": 51127,
+  "steps": [
+   {
+    "ms": 0,
+    "key": "pageview",
+    "path": "/products/linen-shirt",
+    "detail": null
+   },
+   {
+    "ms": 24998,
+    "key": "pageview",
+    "path": "/products/linen-trousers",
+    "detail": null
+   },
+   {
+    "ms": 45004,
+    "key": "pageview",
+    "path": "/cart",
+    "detail": null
+   }
+  ]
+ },
+ "demo-v-6": {
+  "duration": 22552,
+  "engagedMs": 22552,
+  "steps": [
+   {
+    "ms": 0,
+    "key": "pageview",
+    "path": "/products/linen-shirt",
+    "detail": null
+   },
+   {
+    "ms": 11220,
+    "key": "dead_click",
+    "path": "/products/linen-shirt",
+    "detail": null
+   },
+   {
+    "ms": 14557,
+    "key": "rageclick",
+    "path": "/products/linen-shirt",
+    "detail": "Apply"
+   }
+  ]
+ }
+}

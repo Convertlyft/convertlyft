@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-14.1568",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "The page allowance is named \"Pages scanned\" everywhere it is said (was \"Pages of your site scanned\"), including the cvl_crawl_start description and every plan or limit sentence that quotes it: a competitor's full site audit spends the same allowance. Only the words changed; no field, count or key moved.",
+    "tools/list: the cvl_crawl_start description adds one sentence, that a full audit of a competitor's site is this tool too, only on an explicit ask, and that the problems it finds never enter the workspace's to-dos, score or alerts. No input or answer changed."
+  ],
+  "note": "CVL-461 S52 (#1568), owner D30 (2026-10-24). No PAT route moved, so the fingerprint is unchanged."
+}

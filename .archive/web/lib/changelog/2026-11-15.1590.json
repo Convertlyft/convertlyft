@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.1590",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_brief: after.worked's result now goes by priority (owner, 2026-10-25): views decide; when views are flat (under a 20% move) or too few, position decides (3+ places); when that is flat or too few too, clicks decide (20%+). The first usable signal that moved decides: worked when it went up, worse when it went down. Before, any usable signal down made it worse and any up (with none down) made it worked. Example: views +50% with clicks −25% is now worked. No field changed; state, signals and waitingFor keep their meaning."
+  ],
+  "note": "CVL-482 follow-up to 2026-11-14.1585 (#1596). Shape unchanged, fingerprint unchanged; versioned one above master's newest (2026-11-15.1589)."
+}

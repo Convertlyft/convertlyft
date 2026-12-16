@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-12.1308",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_sessions_summary: the direct row of sources carries likely_bots (new), the visits of the same window that came in direct and looked like bots, left out of every count.",
+    "cvl_sessions_summary and GET /api/sessions-summary: sessions, converted, crashed, crash_free_rate, the engaged time and by_channel now leave out likely bots (Home's visit), as sources already did, so sources add up to sessions."
+  ],
+  "note": "CVL-388 S5 R-S5-B01 (#1308). No route moved, so the fingerprint is unchanged."
+}

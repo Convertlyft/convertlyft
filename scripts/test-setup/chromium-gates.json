@@ -1,0 +1,8 @@
+{
+  "files": [
+    { "file": "apps/web/tests/agent-readiness-axe.test.ts", "why": "layout shift of /agent-readiness under real Chromium (0.112 at 1280 on cvl-pr-3, 9 Nov, #2414 run 42628279793)" },
+    { "file": "apps/web/tests/scan-form-flow-cls.test.ts", "why": "layout shift of a scan from the form, start to fold, on a 4x throttled CPU too (0.655 on cvl-arm-1 and a 10 s wait on cvl-arm-12, 9 Nov)" },
+    { "file": "apps/web/tests/seo-audit-result-link-cls.test.ts", "why": "layout shift of a reopened result link under real Chromium" },
+    { "file": "scripts/tests/perf-real-cvl808.test.ts", "why": "real LCP and FCP in Chromium against a 2.5 s budget" }
+  ]
+}

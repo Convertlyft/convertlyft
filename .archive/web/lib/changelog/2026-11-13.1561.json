@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1561",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_audit: while the seo_layout_items flag is on, the answer adds layouts: { <id>: { pattern, label, layout_pages, findings: [issue id] } }, once per layout the listed findings are template-wide in (on the summary answer; a page of rows asked for with limit or cursor leaves it out): one fix in that layout covers those findings on its pages. Off, the key does not appear. Additive: no key was removed or renamed."
+  ],
+  "note": "CVL-461 S12 (#1561). No PAT route moved, so the fingerprint is unchanged."
+}

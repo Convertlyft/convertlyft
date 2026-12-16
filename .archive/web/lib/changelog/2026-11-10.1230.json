@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-10.1230",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_dead_clicks: each target now has swipes (new), the dead swipes on it (a swipe on a phone that moved nothing), counted apart from clicks, which stay dead clicks only. A swipe needs the card or carousel to move; a click needs the control to answer. The to-do and the Friction page count both. cvl_replay_moment with kind dead opens either.",
+    "cvl_dead_clicks / cvl_rage_clicks: a target’s label is its text only when that reads whole (40 characters or fewer, spaces folded), else its name, id or tag. It was the full text, which on a carousel was a whole slide. A target with no element still says \"element not recorded\".",
+    "cvl_todos_list / cvl_todo_detail: a dead-click, dead-swipe or rage finding names the newest element text that reads whole (What was clicked), so its title quotes the element instead of saying \"something\"."
+  ],
+  "note": "CVL-388 dead element names (#1230). No route moved, so the fingerprint is unchanged."
+}

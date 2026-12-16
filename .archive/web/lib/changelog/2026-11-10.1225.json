@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-10.1225",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_issues_list: each group (in issues and not_yours_to_fix) carries visits, the visits it happened in all time, and buying_page_visits, how many of those it hit a page where people buy or get in touch (a product, cart, checkout, contact, booking or sign-up page). Internal traffic left out.",
+    "cvl_issues_list: on each page, the groups that hit a buying page are listed first, then the rest by when each was last seen. impact_note (new) says so.",
+    "cvl_error_brief: window counts its days in UTC on every site, as every other API and MCP answer does. Before, it used the site's zone, so on a site whose zone is not UTC the window and its counts move."
+  ],
+  "note": "CVL-388 S20 (#1225). No route moved, so the fingerprint is unchanged."
+}

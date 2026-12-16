@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/Convertlyft/convertlyft/security/advisories/new
+    about: Please report security problems privately, not as a public issue.
+  - name: Help with the hosted service
+    url: https://convertlyft.com/
+    about: For your account on convertlyft.com, write to support@convertlyft.com.
+  - name: Skills for AI tools
+    url: https://github.com/Convertlyft/skills
+    about: The skills live in their own repository.

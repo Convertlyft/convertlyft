@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-14.1583",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "MCP without a token: tools/list, prompts/list, resources/list and resources/read are limited to 60 calls a minute from one address. Past that the answer is HTTP 429 with Retry-After and a body naming the limit (limit: address_minute), the same shape as the no-account tool limits. initialize and ping are not counted, and a signed-in caller is never limited by this."
+  ],
+  "note": "CVL-481 S1 (#1583), pentest 2026-10-24 F2. No PAT route moved, so the fingerprint is unchanged."
+}

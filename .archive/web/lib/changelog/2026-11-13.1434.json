@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1434",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_skill_read: unlisted_reads (new, string[]) — the read tools the skill's text names that the default tools/list leaves out (outside the core set) and this credential's scopes can run; run each with call_unlisted_with (new, \"cvl_call_read\") as {name, arguments}. Writes are always listed, so they never appear in it. Other field names and types are unchanged."
+  ],
+  "note": "CVL-446 #18 (#1434). No PAT route moved, so the fingerprint is unchanged."
+}

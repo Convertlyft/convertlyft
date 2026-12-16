@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-06.1093",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_draft is new (write; seo:write and the Use AI & paid scans right, as cvl_seo_make_brief): drafts a page for one search with Convertlyft's own writer, the same path as Generate brief then Send to Drafts. Async: it answers brief_id, status (queued, crawling, writing, ready, not_enough_evidence, failed), stage, poll_after_s and est_ready_s, and draft_id once Ready. page_url names the page on the site's own domain. dry_run buys nothing and answers would_reuse, briefs_left, site_type and warnings. REST twin POST /api/tools/cvl_seo_draft.",
+    "cvl_seo_draft_status is new (read; reports:read): by brief_id or keyword (and market), the draft as stored: title and meta (text, chars, keyword_in_title), h1, outline [{level, text}], body, faq, schema, fill_ins {count, list}, gate {kept, blanked, dropped, note} with each refused sentence as refused_text (unverified), why, brief_evidence and draft_id. evidence is modelled. REST twin GET /api/tools/cvl_seo_draft_status."
+  ],
+  "note": "CVL-388 draft path A2 (#1093): its own entry, versioned 2026-11-05.<PR#> (append-only changelog)."
+}

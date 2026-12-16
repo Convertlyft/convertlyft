@@ -1,0 +1,37 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:convertlyft.example:mcp:convertlyft",
+      "type": "application/mcp-server-card+json",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "com.convertlyft/convertlyft",
+        "version": "1.0.0",
+        "title": "Convertlyft",
+        "description": "Web analytics that shows why visitors don't buy and what to change: funnels, recordings and SEO.",
+        "websiteUrl": "https://convertlyft.example",
+        "icons": [
+          {
+            "src": "https://convertlyft.example/favicon.svg",
+            "mimeType": "image/svg+xml",
+            "sizes": [
+              "any"
+            ]
+          }
+        ],
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://mcp.convertlyft.example/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

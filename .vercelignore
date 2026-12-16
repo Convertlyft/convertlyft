@@ -1,0 +1,81 @@
+# WHAT THIS FILE PREVENTS
+#
+# Vercel does NOT read .gitignore. The CLI has its own built-in skip list, and
+# `.gitignore` appears on it only as a file it declines to UPLOAD — its contents
+# are never applied. Measured 2026-08-27: without this file a root
+# [removed when published: a note that named a real site or a private business detail]
+# files and 1 GB. It would SUCCEED, which is worse than failing, and it would
+# ship `scratchpad/.rank-env` — a real DATABASE_URL and real DataForSEO
+# credentials. That file is git-ignored, and being git-ignored protects it from
+# git and from nothing else.
+#
+# With this file: 843 files / 7.62 MB.
+#
+# SCOPE — WIDENED 2026-08-28, and this is now the file that protects staging.
+# The CLI reads `.vercelignore` from its cwd only. It used to govern root-cwd
+# deploys alone (apps/web-w7's preview) and could not affect either workflow,
+# because both ran `vercel deploy --cwd staging`. `deploy-staging.yml` now
+# deploys `apps/web-w7` from the REPO ROOT, so this file is load-bearing on
+# every staging deploy — it is what keeps `staging/.env.local` out of an upload
+# that would otherwise succeed. `deploy-prod.yml` still runs `--cwd staging` and
+# is still unaffected.
+#
+# Re-measure with `vercel deploy --dry --format=json` before narrowing anything
+# here, and read the `files` array rather than the byte count.
+#
+# `apps/web-w7/.vendor` (23 MB, the bundled API surface) and the generated
+# `pages/` and `api-lib/` are git-ignored but MUST upload — that is the one
+# place where "git-ignored protects it from git and nothing else" works in our
+# favour, and nothing below may start excluding them.
+#
+# DO NOT ignore `apps/` or `packages/`. Every workspace package.json must reach
+# the builder or `npm ci` fails its lockfile sync check — the dependencies of
+# apps/web-w7 are hoisted to the root node_modules, so the whole workspace
+# graph has to resolve.
+
+# Real credentials, and large working state.
+scratchpad
+.pgdata
+.pgdata-eval
+.pixel-harness
+.mcp-eval
+.impeccable
+.pytest_cache
+coverage
+tmp
+
+# Three nested git worktrees holding an OLDER copy of this repo (61 MB). They
+# read as real source and are not — see docs/mistakes.md.
+.claude
+
+# The retired app, still compiled into production from here, but nothing the
+# new app's build needs.
+.archive
+
+# Not a workspace: assembled by scripts/build-staging.mjs and deployed
+# separately with its own --cwd.
+staging
+
+# Documentation, research and the previous static marketing build. None of it
+# is a build input for apps/web-w7.
+docs
+Home Page
+Financial Work
+Python
+skills
+.github
+
+# Build output that the builder regenerates.
+dist
+*.tsbuildinfo
+
+# LOCAL Next output and its webpack cache. Vercel runs `next build` itself, so
+# every byte of this is uploaded and then thrown away. Measured 2026-08-28 on
+# the first root-cwd staging deploy: `apps/web-w7/.next-mirror` alone was
+# 207 MB of a 245 MB upload, and the per-lane `.next-*` directories mean there
+# can be several at once. The glob covers `.next` and every lane variant.
+apps/*/.next
+apps/*/.next-*
+
+# Lighthouse run output — a report, never a build input.
+.lighthouseci

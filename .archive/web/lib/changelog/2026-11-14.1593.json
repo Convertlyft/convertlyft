@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-14.1593",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_page_content: rendered_because is new and append-only — one sentence saying why the crawler did or did not load the page in a browser; absent when the crawl did not record it, and a reason code without words is given as the crawler sent it. Two new reasons can appear in it once the crawler sends them: loaded in a browser to find links, and read as sent once those loads found no new address."
+  ],
+  "note": "CVL-461 S27 (#1593). No PAT route moved, so the fingerprint is unchanged."
+}

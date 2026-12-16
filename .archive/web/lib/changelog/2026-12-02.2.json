@@ -1,0 +1,9 @@
+{
+  "version": "2026-12-02.2",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_breakdown (changed): revenue, read only when a call asks for it. New argument revenue (true or false, default false); measure also takes \"revenue\", which asks for it too. When it is read, total, before and each row carry revenue: one entry per currency with currency, amount, orders and average_order (the amount over the orders; null where there are no orders), the largest amount first. Amounts are never added across currencies. measure \"revenue\" orders the groups by one currency, named in ranked_by_currency: USD when the total has it, else the first by its code, A to Z. A group with nothing in that currency comes last. Where nothing was bought the groups are ordered by visitors and no currency is named; a call with no group_by keeps its days in order and names none either. Without filters, purchases of the days made outside any counted visit are in the total and listed under revenue_not_in_a_counted_visit, in no group and in no day’s row. revenue_state says read, not_asked or unavailable. unavailable: revenue was asked for and could not be read; revenue_reason says so, the other figures are whole, and a call ordered by revenue is ordered by visitors, with measure saying visitors. A call that does not ask answers as before, with revenue_state not_asked. Refused with code bad_revenue when revenue is not true or false.",
+    "cvl_breakdown_fields (changed): measures also lists revenue."
+  ],
+  "note": "CVL-994 C8 R2. Additive: one new argument, one new measure value and five new answer keys of cvl_breakdown (revenue inside total, before and rows; revenue_state, revenue_reason, ranked_by_currency, revenue_not_in_a_counted_visit). No PAT route moved, so the fingerprint is unchanged. The second entry of 2 December UTC: 2026-12-02.1 is CVL-388 B2 (#2756), which merges before this one."
+}

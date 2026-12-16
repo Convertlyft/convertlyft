@@ -1,0 +1,21 @@
+type = "web_pixel_extension"
+name = "convertlyft-pixel"
+runtime_context = "strict"
+uid = "9bc3b16f-a41b-1f1a-a47b-ac4606727a57ac1cd231"
+
+# Loads only with the visitor's analytics consent; all four must be declared
+# to override Shopify's defaults (pixel-privacy).
+[customer_privacy]
+analytics = true
+marketing = false
+preferences = false
+sale_of_data = "disabled"
+
+[settings]
+type = "object"
+
+[settings.fields.accountKey]
+name = "Workspace key"
+description = "Your Convertlyft workspace's public key. Set by the app; you do not need to change it."
+type = "single_line_text_field"
+validations = [ { name = "min", value = "1" } ]

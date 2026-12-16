@@ -1,0 +1,14 @@
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": ["/app", "/app/*", "/api/*", "/r/*", "/s/*", "/oauth/*", "/connect/*", "/seo/*", "/mcp*", "/login", "/signin", "/sign-in"] } },
+          { "not": { "selector_matches": "[rel~=nofollow], [download]" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}

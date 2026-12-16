@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1431",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_search_console is new (read, reports:read; REST GET /api/tools/cvl_seo_search_console): the Google searches that showed this site and the pages that got them, from the stored Search Console capture (web), for the 28 days ending on the newest day both the page and the search captures hold, in Google's Pacific-time days (cvl_seo_overview ends on the page capture alone). by: query (default) gives one row per search {query, clicks, impressions, ctr, position}, position averaged weighted by impressions; page narrows the rows and the totals to one page, its address as by: page lists it (a query string is ignored). by: page gives one row per page {page, clicks, impressions, ctr, position}, the address without its query string. totals {clicks, impressions, named_impressions, unnamed_impressions}: unnamed_impressions is the impressions Google keeps anonymous (page totals minus the named searches, never below 0); both are null until the search capture has run. properties: how many Search Console properties the totals sum. Most clicks first; limit (default 50, at most 200) and cursor page the rows (rows_total, truncated, next_cursor). With nothing captured yet, window and totals are null and reason says why."
+  ],
+  "note": "CVL-446 #3 (#1431). No PAT route moved, so the fingerprint is unchanged."
+}

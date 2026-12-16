@@ -1,0 +1,8 @@
+platform,crawled,completed,partial,blocked,robots_refused,robots_unreadable,no_pages_read,failed,capped_at_max_pages,usable,own_page
+Shopify,125,117,7,1,0,0,0,0,80,114,yes
+WooCommerce,127,115,8,1,0,2,0,1,70,109,yes
+WordPress,128,113,13,1,0,0,0,1,63,107,yes
+Webflow,128,123,3,1,1,0,0,0,30,116,yes
+Wix,128,123,4,1,0,0,0,0,22,94,no
+Squarespace,129,126,2,0,0,0,0,1,30,113,yes
+Custom-built,127,112,11,2,1,0,1,0,53,90,no

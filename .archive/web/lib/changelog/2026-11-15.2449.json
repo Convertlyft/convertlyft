@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-15.2449",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_install_verify: counts.real_events (events other than bot reports) counts up to 100,000 and no further; bot_filtered stays exact; events_total is their sum. The new counts.events_capped is true when it stopped there: events_total and real_events are then floors (at least that many). Under the cap every count is exact. The verdict is unchanged. Additive.",
+    "cvl_live_feed: total_events counts visitor events up to 100,000 (bot reports exactly); the new total_events_capped is true when it stopped there, and total_events is then a floor. The counts note says so. Additive."
+  ],
+  "note": "CVL-863 C3 (#2449), versioned above master's newest so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

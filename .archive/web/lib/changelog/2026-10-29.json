@@ -1,0 +1,8 @@
+{
+  "version": "2026-10-29",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "A source filter of organic_shopping (Google’s free shopping listings, CVL-340’s detail channel) is refused as a channel, with the sources the site’s visits carried, as paid or organic_search are."
+  ],
+  "note": "CVL-388 owner decision (Free shopping listings, #1023). Version assigned by the Orchestrator (#993 = 10-28); moved from the API_CHANGELOG array after #1049. No route moved."
+}

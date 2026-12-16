@@ -1,0 +1,111 @@
+/* CVL-466: the blog's own reading styles. Tables and source marks follow the comparison pages' inline rules. */
+/* CVL-580 blog redesign (owner-approved plan, pattern study 2026-10-29): a centred group of a ~68ch reading column and,
+   from 1200px, a sticky right rail ("On this page" + the free audit card). Below 1200px the rail is gone and the
+   contents fold open at the top. */
+.post-layout { max-width: 68ch; margin-left: auto; margin-right: auto; padding-top: 32px; }
+.post { min-width: 0; }
+.post h1 { max-width: none; } /* the h1 takes the column, not the site's 13.81em cap (it wrapped to 3 short lines) */
+.post h2 { margin-top: 40px; }
+.post .body, .post .lede { max-width: 68ch; }
+.post .body { margin-top: 12px; }
+.post-meta { font-size: 13.5px; color: var(--mute); margin-bottom: 12px; }
+.byline { font-size: 13.5px; color: var(--mute); margin-top: 14px; }
+.post h2[id], .post .src, #sources li { scroll-margin-top: 96px; } /* clear the sticky header on a jump */
+
+.rail { display: none; }
+@media (min-width: 1200px) {
+  .post-layout { max-width: calc(68ch + 56px + 264px); display: grid; grid-template-columns: minmax(0, 68ch) 264px; gap: 56px; align-items: start; }
+  .rail { display: block; position: sticky; top: 96px; padding-top: 6px; }
+  .toc-top { display: none; }
+  .post .audit-card { display: none; } /* the rail carries the card here: never two side by side (review 1756 #1) */
+}
+/* Body text at 17px/1.6 from 861px: ~74 characters a line in the 68ch column (it ran 82-84 at 15px; review 1756 #6). */
+@media (min-width: 861px) { .post .body, .post .move li, .post ul li { font-size: 17px; line-height: 1.6; } }
+
+/* On this page: h2 headings only. The rail marks the section being read (blog-toc.js sets aria-current). */
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc a { display: block; color: var(--mute); text-decoration: none; font-size: 13.5px; line-height: 1.35; }
+.toc a:hover { color: var(--ink); }
+.toc-h { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: var(--faint); margin-bottom: 8px; }
+.toc-rail ol { border-left: 1px solid var(--line); }
+.toc-rail a { padding: 6px 0 6px 12px; margin-left: -1px; border-left: 2px solid transparent; }
+.toc-rail a[aria-current] { color: var(--ink); border-left-color: var(--ink); } /* colour and bar only: bold re-wrapped a long item and moved the rail */
+.toc-top { margin-top: 20px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); }
+.toc-top summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 12px 14px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.toc-top summary::-webkit-details-marker { display: none; }
+/* The Questions block's +/- (site.css .faq-acc), not the browser's marker (review 1756 #7). */
+.toc-top summary::after { content: "+"; color: var(--brand-500); font-weight: 400; font-size: 22px; line-height: 1; }
+.toc-top details[open] summary::after { content: "\2212"; }
+.toc-top ol { padding: 0 14px 10px; }
+.toc-top a { padding: 12px 0; min-height: 44px; border-top: 1px solid var(--line-soft); }
+
+/* The free audit card: the end box's sentence, form and button, inline once in the body and again in the rail. */
+.audit-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+.post .audit-card { margin-top: 40px; }
+.audit-card-h { font-size: 15px; font-weight: 650; color: var(--ink); }
+.audit-card-t { font-size: 14px; color: var(--mute); margin-top: 4px; }
+.audit-card .inputrow { margin-top: 12px; }
+.audit-card > .btn { margin: 12px 0 16px; } /* CVL-761: Start free leads the card; the audit follows */
+.rail .audit-card { margin-top: 28px; padding: 16px; }
+.rail .audit-card .inputrow .field, .rail .audit-card .inputrow .btn { min-width: 100%; width: 100%; }
+
+/* Post cards: the index grid and Read next. Text only; the whole card is the link, with one visible focus ring. */
+section.block.blog-index { max-width: 1040px; margin-left: auto; margin-right: auto; padding-top: 32px; }
+.blog-head .lede { max-width: 37em; }
+/* CVL-478: 400px keeps the four cards two to a row on a computer (three would leave empty slots), one on a phone. */
+.post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 24px; margin-top: 32px; }
+.post-card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 24px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.post-card:hover { border-color: var(--faint); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+.post-card-t { font-size: 22px; line-height: 1.25; margin: 0; }
+.post-card-t a { color: var(--ink); text-decoration: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
+.post-card-m { font-size: 13px; color: var(--mute); margin-top: 8px; }
+.post-card-x { font-size: 15px; color: var(--mute); margin-top: 10px; }
+.post-card-go { margin-top: auto; padding-top: 16px; font-size: 14px; font-weight: 600; color: var(--brand-500); }
+.post-card:hover .post-card-go { color: var(--brand-600); }
+@supports selector(:has(*)) {
+  .card-link:focus-visible { outline: none; }
+  .post-card:has(.card-link:focus-visible) { outline: 2px solid var(--brand-400); outline-offset: 2px; }
+}
+.read-next { margin-top: 48px; }
+.read-next .post-card { margin-top: 16px; }
+.read-next .post-card-t { font-size: 18px; }
+
+.tbl-wrap { max-width: 100%; overflow-x: auto; }
+.cmp { border-collapse: collapse; width: 100%; margin-top: 20px; font-size: 14px; line-height: 1.45; }
+.cmp th, .cmp td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; vertical-align: top; }
+.cmp thead th { background: var(--paper); font-weight: 650; font-size: 13px; }
+.cmp tbody th { font-weight: 600; color: var(--ink); background: var(--white); }
+.cmp td { color: var(--mute); }
+.src { font-size: 11px; font-family: var(--mono); color: var(--brand-500); text-decoration: none; margin-left: 2px; vertical-align: super; line-height: 0; }
+.src:hover { text-decoration: underline; }
+.asof { font-size: 12.5px; color: var(--mute); margin-top: 10px; }
+.move { max-width: 68ch; margin-top: 12px; padding-left: 20px; font-size: 15px; color: var(--mute); }
+.move li { margin-top: 8px; }
+#sources { margin-top: 12px; padding-left: 20px; font-size: 13px; line-height: 1.5; color: var(--mute); }
+#sources li { margin-top: 6px; word-break: break-word; }
+#sources a { color: var(--brand-500); }
+/* The ↩ back-links: a row of their own under the source, never wrapped into stray rows (review 1756 #5). */
+#sources .back { display: flex; align-items: flex-start; gap: 0 2px; width: fit-content; margin-top: 2px; text-decoration: none; }
+/* The letters are their own wrapping row after the ↩, so a second row starts under the first letter, not under the ↩. */
+#sources .back .letters { display: flex; flex-wrap: wrap; gap: 0 2px; min-width: 0; }
+#sources .back .ret { line-height: 24px; }
+#sources .back a, #sources a.back { min-width: 24px; min-height: 24px; line-height: 24px; justify-content: center; text-align: center; text-decoration: none; }
+#sources .back a { display: inline-block; }
+@media (max-width: 640px) {
+  #sources .back a, #sources a.back, #sources .back .ret { min-height: 44px; line-height: 44px; } /* a thumb's 44px */
+  #sources .back a, #sources a.back { min-width: 44px; }
+  .cmp { font-size: 13px; }
+  .cmp th, .cmp td { padding: 8px 10px; }
+  /* A [n] mark is tiny type; on a phone its tap area is 24px square around it, its look unchanged. */
+  .src { position: relative; }
+  .src::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); }
+}
+.skip { position: absolute; left: -9999px; }
+.skip:focus { position: fixed; left: 16px; top: 12px; z-index: 100; background: #fff; color: #0b1017; padding: 10px 16px; border-radius: 6px; outline: 3px solid #026bd4; }
+.blog-about { max-width: 68ch; margin-top: 48px; }
+.blog-about h3 { margin-top: 24px; }

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Funnel Report: What Convertlyft Shows</title>
+<meta name="description" content="A sample funnel report on demo data from a fictional shop, and what Convertlyft measures once its snippet is on your site. Not a read of your site.">
+<!-- Owner, 2026-10-14: a sample on demo data, so it stays out of search and out of the sitemap. -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://convertlyft.example/funnel-audit">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sample Funnel Report: What Convertlyft Shows">
+<meta property="og:description" content="A sample funnel report on demo data from a fictional shop, and what Convertlyft measures once its snippet is on your site. Not a read of your site.">
+<meta property="og:site_name" content="Convertlyft">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://convertlyft.example/assets/og/funnel-audit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Convertlyft — See what a funnel report looks like">
+<meta property="og:url" content="https://convertlyft.example/funnel-audit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sample Funnel Report: What Convertlyft Shows">
+<meta name="twitter:description" content="A sample funnel report on demo data from a fictional shop, and what Convertlyft measures once its snippet is on your site. Not a read of your site.">
+<meta name="twitter:image" content="https://convertlyft.example/assets/og/funnel-audit.png">
+<meta name="twitter:image:alt" content="Convertlyft — See what a funnel report looks like">
+<link rel="preload" href="/fonts/SchibstedGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* funnel-audit page specifics — everything else is site.css */
+  .funnel-audit-result h2, .funnel-audit-explain h2 { font-size: 19px; }
+  @media (max-width: 480px) {
+    /* site.css .block.alt assumes .page padding 24px; at 480px it is 16px — compensate */
+    section.block.alt.funnel-audit-alt { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+  }
+  section.block.funnel-audit-explain { padding-top: 28px; } /* outranks section.block 76px */
+  .funnel-audit-explain { max-width: 37.9em; margin-left: auto; margin-right: auto; }
+  .funnel-audit-steps { padding-left: 1.4em; margin-top: 8px; }
+  .funnel-audit-steps li { margin-top: 4px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://convertlyft.example/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sample funnel report",
+          "item": "https://convertlyft.example/funnel-audit"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/webmcp-trial.js" defer></script>
+<script src="/site-webmcp.js" defer></script>
+<script src="/signed-in.js" defer></script>
+<script src="/nav-menu.js" defer></script>
+</head>
+<body>
+
+
+
+<div class="page">
+
+  <!-- ============ HEADER ============ -->
+  <header class="nav">
+    <a href="/" class="wordmark"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 16.82 A7.5 7.5 0 1 1 17.75 7.18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M19.34 3.29 L21.64 3.29 L21.64 5.59" fill="none" stroke="#0B7A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>convertlyft</a>
+    <input type="checkbox" id="menu" class="menu-check" hidden>
+    <label for="menu" class="menu-btn" aria-label="Menu">≡</label>
+    <nav class="links">
+      <details class="ng" name="site-nav"><summary>Product</summary><span class="ng-list">
+        <a href="/product">Product overview</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/session-replay">Visit recordings</a>
+        <a href="/heatmaps">Heatmaps</a>
+        <a href="/funnel-analysis">Funnel analysis</a>
+        <a href="/error-tracking">Error tracking</a>
+        <a href="/page-speed">Page speed</a>
+        <a href="/pricing#seo-reports">SEO reports</a>
+        <a href="/rank-tracking">Rank tracking</a>
+        <a href="/search-console">Search Console</a>
+        <a href="/seo-content-brief">SEO content briefs</a>
+      </span></details>
+      <a href="/seo-audit">Free SEO audit</a>
+      <details class="ng" name="site-nav"><summary>Free tools</summary><span class="ng-list">
+        <a href="/agent-readiness">AI agent readiness check</a>
+        <a href="/webmcp">WebMCP checker</a>
+        <a href="/free-tools">All free SEO tools</a>
+      </span></details>
+      <a href="/plugins">Plugins</a>
+      <a href="/developers">Developers</a>
+      <details class="ng" name="site-nav"><summary>Resources</summary><span class="ng-list">
+        <a href="/blog">Blog</a>
+        <a href="/conversion-rate-optimization-tools">CRO tools</a>
+        <a href="/what-is-an-seo-audit">What is an SEO audit?</a>
+        <a href="/web-analytics-platforms">Web analytics platforms</a>
+        <a href="/product-analytics-tools">Product analytics tools</a>
+        <a href="/free-website-analytics">Free website analytics</a>
+        <a href="/ga4-terms">GA4 terms</a>
+        <a href="/research/platform-seo-benchmark">Platform SEO benchmark</a>
+      </span></details>
+      <a href="/pricing">Pricing</a>
+      <a href="/try">Demo</a>
+      <form class="signin" action="/app" method="get"><button type="submit">Sign in</button></form>
+    </nav>
+    <a class="btn brand small" href="/start">Start free</a>
+  </header>
+
+  <main id="main">
+
+  <!-- ============ THE SAMPLE ============ -->
+  <!-- No engine reads a funnel from an address (TRUTH-B, 2026-10-14): funnel
+       numbers come from a site's own visitors. So this page shows the real
+       Funnels screen on demo data, says so, and sends people to the free check
+       that does read a site today. -->
+  <section class="block audit-hero">
+    <h1>See what a funnel report looks like</h1>
+    <p class="lede">Funnel numbers have to come from your own visitors, so no tool can read them from your address alone. Below is a sample report on demo data from a fictional shop, labelled as such. It is the same Funnels screen you get in Convertlyft once its snippet is on your site.</p>
+  </section>
+
+  <section class="block funnel-audit-result" id="result" style="padding-top:12px">
+    <div class="card">
+      <h2>Sample report: a checkout funnel <span class="flag demo">demo data</span></h2>
+      <figure class="still full">
+        <img class="still-light" src="/stills/app-funnels-crop.png" width="876" height="688" loading="lazy" alt="Funnels screen on demo data: a five-step shop funnel, the biggest loss at cart to checkout.">
+        <img class="still-dark" src="/stills/app-funnels-crop-dark.png" width="876" height="688" loading="lazy" alt="Funnels screen, dark theme, demo data: a shop funnel, the biggest loss at cart to checkout.">
+        <figcaption>Demo data from a fictional shop. Not a read of your site.</figcaption>
+      </figure>
+      <p class="body" style="margin-top:12px">How to read it: each step shows how many people reached it and how many went on to the next. The step where the most people leave is named at the top, with the count and the share of people it lost.</p>
+    </div>
+  </section>
+
+  <!-- ============ WHAT YOU CAN CHECK TODAY ============ -->
+  <section class="block funnel-audit-explain">
+    <h2>What you can check today, without adding code</h2>
+    <p class="body">The <a class="tlink" href="/seo-audit">free SEO audit runs a real crawl of up to 25 of your pages</a>, no account needed. The <a class="tlink" href="/agent-readiness">free AI agent readiness check</a> reads what AI agents can reach on the same crawl.</p>
+
+    <h2 style="margin-top:28px">What the real report shows, once the snippet is on</h2>
+    <ol class="body funnel-audit-steps">
+      <li>Each step of your funnel, from a page view or an event you choose, such as a landing page, the cart, checkout and payment.</li>
+      <li>How many people reach each step, and where they drop off between steps.</li>
+      <li>The same funnel split by device, so a leak that only happens on phones stands out.</li>
+      <li>The recordings from the days the report covers, to watch what people did.</li>
+    </ol>
+    <p class="body">Every figure says which days it covers. <b>A leak</b> is a step where more people drop off than usual, and the Monday report names it with the change to make.</p>
+  </section>
+
+  <!-- ============ BEYOND THE SAMPLE ============ -->
+  <section class="block alt funnel-audit-alt">
+    <h2>A sample shows the layout. Your own numbers show what to change.</h2>
+    <div class="grid c3">
+      <div class="card"><h3>Real visits, not a guess</h3><p>The snippet counts actual visits, clicks, errors and drop-off, with no sampling.</p></div>
+      <div class="card"><h3>What to do</h3><p>Each to-do names one change, with the numbers behind it.</p></div>
+      <div class="card"><h3>Hand it to your AI</h3><p>Do it with your AI copies the to-do as a prompt you paste into your AI tool.</p></div>
+    </div>
+    <p style="margin-top:20px"><a class="tlink" href="/try">Walk through the whole dashboard on demo data →</a></p>
+    <p class="body" style="margin-top:8px">Weighing <a class="tlink" href="/cro-consultant-alternative">an alternative to hiring a consultant for more sales and enquiries</a>? See what Convertlyft does every day, and when a consultant is the better choice.</p>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="block">
+    <div class="cta">
+      <h2>Start free</h2>
+      <p class="body cta-body">Put the snippet on your site and the Funnels screen fills with your own visitors: real visits, real drop-off, and a Monday report that names what leaked and the change to make.</p>
+      <a class="btn brand" href="/start">Start free</a>
+      <p class="risk">No credit card</p>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="fcol"><span class="fhead">Product</span>
+      <a href="/product">Product</a>
+      <a href="/session-replay">Visit recordings</a>
+      <a href="/heatmaps">Heatmaps</a>
+      <a href="/funnel-analysis">Funnel analysis</a>
+      <a href="/error-tracking">Error tracking</a>
+      <a href="/page-speed">Page speed</a>
+      <a href="/rank-tracking">Rank tracking</a>
+      <a href="/search-console">Search Console</a>
+      <a href="/seo-content-brief">SEO content briefs</a>
+      <a href="/pricing#seo-reports">SEO reports</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/plugins">Plugins</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/try">Demo</a>
+      <a href="/developers">Developers</a>
+    </div>
+    <div class="fcol"><span class="fhead">Free tools</span>
+      <a href="/seo-audit">Free SEO audit</a>
+      <a href="/agent-readiness">AI agent readiness check</a>
+      <a href="/webmcp">WebMCP checker</a>
+      <a href="/roas-calculator">ROAS calculator</a>
+      <a href="/free-tools">All free SEO tools</a>
+    </div>
+    <div class="fcol"><span class="fhead">Compare</span>
+      <a href="/hotjar-alternative">Hotjar alternative</a>
+      <a href="/google-analytics-alternative">Google Analytics alternative</a>
+      <a href="/microsoft-clarity-alternative">Microsoft Clarity alternative</a>
+      <a href="/mixpanel-alternative">Mixpanel alternative</a>
+      <a href="/posthog-alternative">PostHog alternative</a>
+      <a href="/mouseflow-alternative">Mouseflow alternative</a>
+      <a href="/amplitude-alternative">Amplitude alternative</a>
+      <a href="/hotjar-vs-microsoft-clarity">Hotjar vs Microsoft Clarity</a>
+      <a href="/cro-consultant-alternative">CRO consultant alternative</a>
+    </div>
+    <div class="fcol"><span class="fhead">Resources</span>
+      <a href="/blog">Blog</a>
+      <a href="/conversion-rate-optimization-tools">CRO tools</a>
+      <a href="/what-is-an-seo-audit">What is an SEO audit?</a>
+      <a href="/web-analytics-platforms">Web analytics platforms</a>
+      <a href="/product-analytics-tools">Product analytics tools</a>
+      <a href="/free-website-analytics">Free website analytics</a>
+      <a href="/ga4-terms">GA4 terms</a>
+      <a href="/research/platform-seo-benchmark">Platform SEO benchmark</a>
+    </div>
+    <div class="fcol"><span class="fhead">Company and legal</span>
+      <a href="/about">About</a>
+      <a href="/affiliates">Affiliates</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/dpa">DPA</a>
+      <a href="/subprocessors">Subprocessors</a>
+      <a href="/featured">Featured on</a>
+      <a href="mailto:support@convertlyft.example">support@convertlyft.example</a>
+    </div>
+    <div class="fai"><span class="fhead">For AI tools:</span> <a href="/llms.txt">llms.txt</a> <span class="fai-next"><span aria-hidden="true">·</span> <a href="/bot">ConvertlyftBot</a></span> <span class="fai-next"><span aria-hidden="true">·</span> <a href="https://www.google.com/preferences/source?q=convertlyft.example" target="_blank" rel="noopener">Add us on Google (preferred source)</a></span></div>
+    <div class="fbase"><a href="/" class="wordmark">convertlyft</a><span class="fmeta">© 2026 Convertlyft</span><span class="fmeta">Convertlyft LLC · Dubai, UAE</span>
+      <a class="fmeta" href="/subprocessors">Hosted on Vercel (application servers in Germany); database on Supabase (Germany)</a></div>
+  </footer>
+
+</div>
+
+</body>
+</html>

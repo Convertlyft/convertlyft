@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1449",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_site_pages and cvl_page_content: crawl_age (new, object or null) — {as_of, days_old, sentence}: the UTC day the crawl the read comes from finished (or started, while it runs), whole days since, and a sentence saying the live page may have changed since. Null when the crawl carries no date. Other field names and types are unchanged."
+  ],
+  "note": "CVL-446 #24 (#1449). No PAT route moved, so the fingerprint is unchanged."
+}

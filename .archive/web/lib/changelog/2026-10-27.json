@@ -1,0 +1,12 @@
+{
+  "version": "2026-10-27",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todos_list, cvl_todo_detail and GET /api/todos: an error to-do carries `error` (message, culprit, count, first_seen), its raw message as evidence; its title is plain words (\"A new script error (in theme.min.js) — 3 times\"), never the raw message (S9-4). Additive.",
+    "To-do titles from the watch: what was clicked is its visible label when it reads whole, else \"a button or link\", never \"an element\" (S9-4).",
+    "A to-do added by a screen, not typed by the owner, has area added_health (Site health) or added_ask (Ask); one the owner typed keeps area tasks (S9-4).",
+    "The fix words: the mark is \"I fixed it\", and a to-do so marked reads \"Fixed — checking\" until the next check (cvl_todo_mark, cvl_todos_list).",
+    "cvl_kpi answers home: Home's four figures — Visits, the result, its rate and From Google — with the result word for the site's type (result_word), and visits by device (phones, computers, unknown, with a note when any visit had no device). Null for a source or campaign filter or part days. GET /api/reports/kpi carries it too."
+  ],
+  "note": "CVL-388 S9-4 (#1013) + S10. 2026-10-26 was served (a4100346, ~04:40Z 10-19) before #1013's lines merged into it, and a served entry is never edited, so they move here with S10's. No GET route moved."
+}

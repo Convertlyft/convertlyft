@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.1621",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_audit: run.duplicate_fixes is new and append-only — each group of addresses the crawler found to be one page, as { addresses, more, main, settled_by }: main is the address to point the others at (null when it is not known: choose one), settled_by says whether the addresses alone showed it (addresses) or the crawler's page reader did (page_reader). Absent on runs that kept none."
+  ],
+  "note": "CVL-461 S32 (#1621), dated after 2026-11-15.1589 so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

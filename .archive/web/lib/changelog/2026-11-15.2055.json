@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2055",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_serp: the device argument's description now reads \"Default: the device this site’s Rankings use, else desktop\" (it read \"…rank tracking uses, else desktop\"). Wording only: an omitted device takes the same device as before."
+  ],
+  "note": "CVL-371 (#2055): the owner's word for rank tracking is Rankings. contract-guard reads a description's \"Default X\" words, so the rewording is announced here (contract-baseline.json allowed). No PAT route moved, so the fingerprint is unchanged."
+}

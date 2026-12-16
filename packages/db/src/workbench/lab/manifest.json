@@ -1,0 +1,37 @@
+{
+  "pin": "bca05b07e330773c20a8fc925b0ccebd43c2e905",
+  "files": {
+    "answer.js": {
+      "lab": "5169cb4c738831083579db569cd755f4be976cf359e785c15212157daeb48e58",
+      "here": "5169cb4c738831083579db569cd755f4be976cf359e785c15212157daeb48e58"
+    },
+    "days.js": {
+      "lab": "3be4538184aa8a7735c3b01a148593a5d2d171532e8ddd8a7258be6b9298f13c",
+      "here": "3be4538184aa8a7735c3b01a148593a5d2d171532e8ddd8a7258be6b9298f13c"
+    },
+    "defs.js": {
+      "lab": "add9b311adf45813a068fff809c89fb1f277b95eedb81117940ee7417855fac3",
+      "here": "add9b311adf45813a068fff809c89fb1f277b95eedb81117940ee7417855fac3"
+    },
+    "format.js": {
+      "lab": "862d9aac081f5a6bd26472d9b6baa2461fe90e60eea987efdd58d73bd6a30ed6",
+      "here": "862d9aac081f5a6bd26472d9b6baa2461fe90e60eea987efdd58d73bd6a30ed6"
+    },
+    "funnel.js": {
+      "lab": "c6f2d82a3d79012f5e6ec3d37c8234b5d629b31ef27b7ab3c20ea902f319726f",
+      "here": "c6f2d82a3d79012f5e6ec3d37c8234b5d629b31ef27b7ab3c20ea902f319726f"
+    },
+    "heat.js": {
+      "lab": "68e165c01acac2b87f8eab97e320da527a94ff9c7594f5767564872147ddf089",
+      "here": "68e165c01acac2b87f8eab97e320da527a94ff9c7594f5767564872147ddf089"
+    },
+    "live.js": {
+      "lab": "f7d03ffb8eb1303a4de7c212bdfa6189281846eb4db6c253401c334f874cd62a",
+      "here": "a396b367e4bb5309c169bbe280015f30c2fcaeb6be67da33051be738823081b2"
+    },
+    "state.js": {
+      "lab": "76be7ef24900bbfb3bf36fd0dd61c8ab95547a85ed6487977ef531ef4dff6b3e",
+      "here": "76be7ef24900bbfb3bf36fd0dd61c8ab95547a85ed6487977ef531ef4dff6b3e"
+    }
+  }
+}

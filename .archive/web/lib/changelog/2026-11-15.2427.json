@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2427",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_page_content: issues now holds what Site audit counts on that page, the same set cvl_seo_audit counts. A finding Site audit leaves out (marked on purpose site-wide, this page marked not a problem, a noindex expected on this kind of page, a check that is not a ranking factor, fires on every page of a template or is a known false positive, or an outside link only a bot wall answered) comes apart in the new not_in_audit, as {id, severity, title, detail, why}, never dropped. Additive: no key was removed or renamed."
+  ],
+  "note": "CVL-463 #15 (#2427), versioned above master's newest so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

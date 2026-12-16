@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1488",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_audit: a finding the crawler marks as not yet proven carries proof: \"not-yet-proven\", in findings and in issue. It is a warning that used to be critical: a real-site trial found the check can fire when nothing is broken (today: render-resources-robots-blocked). The field is absent on every other finding. Nothing else changed."
+  ],
+  "note": "CVL-444 S22 (#1488). No PAT route moved, so the fingerprint is unchanged."
+}

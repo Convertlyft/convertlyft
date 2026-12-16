@@ -1,0 +1,14 @@
+{
+  "version": "2026-11-13.1471",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Whatever the pricing model, every field named after the old usage meter keeps its name but is always null — on every MCP and REST tool answer and refusal (estimated_credits_max, max_credits, credits_used, credits_charged, creditsPerCheck, creditsPerMonth, limit_credits, used_credits, left_credits, balance, balance_after_max, credits, credits_note and the like). The published output schemas now allow null for each of them (type widened from integer or string to integer|null or string|null). No field was renamed. Where an answer still carries one of these fields it is null; the one answer that drops some is cvl_usage (next entry).",
+    "cvl_usage, GET /connect/usage: one shape for every account. credits, credits_note, daily_limit.limit_credits, daily_limit.used_credits and paid_today[].credits are not sent (as under Pricing v2 already); allowances, allowance_meanings, plan, next and upgrade always are (before, only under Pricing v2). daily_limit.used_percent still says how much of today's limit is used.",
+    "cvl_whoami: credits and credits_note are always present and null; daily_limit keeps used_percent, paused and resets_at.",
+    "Paid tools' dry runs (dry_run: true) always answer the plan's allowances and the included-in-plan note; estimated_credits_max is null. confirm_cost still refuses (over_confirm_cost) when the estimate is above it.",
+    "Tool and field descriptions no longer mention the old usage meter.",
+    "GET /connect/billing: credits, pack, the credits_per_month fields and fits.basis.credits are null and prices is []. GET /connect/billing/prices and GET /connect/billing/ledger answer 404; a top-up checkout (kind: topup) is refused with 409 packs_not_sold.",
+    "Promo codes: offer.credits, offer.trial_credits and promotions[].credits are always null. Redeeming a code that granted extra usage is refused with 409 offer_ended, and nothing is applied."
+  ],
+  "note": "CVL-448 (a): the usage meter is internal only. No PAT route moved, so the fingerprint is unchanged."
+}

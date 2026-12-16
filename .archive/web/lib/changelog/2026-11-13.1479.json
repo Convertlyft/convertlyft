@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-13.1479",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_public_seo_scan and cvl_public_seo_scan_result top_issues: worst first. Critical comes before warning, and warning before info; within a severity the order is unchanged (the score's fix-first order, then the crawler's). A warning or critical is never left out of the top 3 for a note.",
+    "A site-wide finding (one about the crawl rather than a page, such as a sitemap that lists URLs on another host) is now listed with site_wide true and pages_affected null. Before, the crawler counted it in issue_counts but never named it. Field names and types are unchanged. The /seo-audit page shows the same: the worst three of what the score prices and what it does not."
+  ],
+  "note": "CVL-446 (#1479), scan 69434b3f. Needs the crawler's matching change (site-crawler, scope 'run' on topIssues) to list site-wide findings; until then only the order changes. No PAT route moved, so the fingerprint is unchanged."
+}

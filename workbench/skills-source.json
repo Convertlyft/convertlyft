@@ -1,0 +1,14 @@
+{
+  "about": "Workbench skills: the operator's playbooks for the workbench, the same for every site and every person using it. Every folder under skills/ must be declared here; scripts/build-skills.mjs refuses one that is not.",
+  "internal": {
+    "getting-started-in-the-workbench": "internal \u2014 the operator workbench's own playbook, platform-wide (no site, no customer). Never published with the customer skills (Convertlyft/skills). CVL-1007, owner 24 Nov 2026.",
+    "finding-who-converts": "internal \u2014 the operator workbench's own playbook, platform-wide (no site, no customer). Never published with the customer skills (Convertlyft/skills). CVL-1007, owner 24 Nov 2026.",
+    "diagnosing-a-drop": "internal \u2014 the operator workbench's own playbook, platform-wide (no site, no customer). Never published with the customer skills (Convertlyft/skills). CVL-1007, owner 24 Nov 2026.",
+    "building-funnels": "internal \u2014 the operator workbench's own playbook, platform-wide (no site, no customer). Never published with the customer skills (Convertlyft/skills). CVL-1007, owner 24 Nov 2026.",
+    "reading-page-behaviour": "internal \u2014 the operator workbench's own playbook, platform-wide (no site, no customer). Never published with the customer skills (Convertlyft/skills). CVL-1007, owner 24 Nov 2026.",
+    "finding-recordings": "internal \u2014 the operator workbench's own playbook, platform-wide (no site, no customer). Never published with the customer skills (Convertlyft/skills). CVL-1007, owner 24 Nov 2026.",
+    "cleaning-data-with-previews": "internal \u2014 the operator workbench's own playbook, platform-wide (no site, no customer). Never published with the customer skills (Convertlyft/skills). CVL-1007, owner 24 Nov 2026.",
+    "keeping-the-notebook": "internal \u2014 the operator workbench's own playbook, platform-wide (no site, no customer). Never published with the customer skills (Convertlyft/skills). CVL-1007, owner 24 Nov 2026.",
+    "checking-numbers": "internal \u2014 the operator workbench's own playbook, platform-wide (no site, no customer). Never published with the customer skills (Convertlyft/skills). CVL-1007, owner 24 Nov 2026."
+  }
+}

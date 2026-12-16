@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1453",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_audit and cvl_page_content: a finding's severity is now the one the SEO room shows. render-resources-robots-blocked whose blocked files are ALL a platform's own (/checkouts/internal/, /cdn/wpm/, /cdn/shopifycloud/) reads warning instead of critical, in findings, counts.by_severity, issue and each page's issues; a file list the crawler cut short (\"and N more\", or not kept) keeps the crawler's severity. Field names and types are unchanged."
+  ],
+  "note": "CVL-444 S1 (#1453). No PAT route moved, so the fingerprint is unchanged."
+}

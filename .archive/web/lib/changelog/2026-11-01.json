@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-01",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todo_detail: a to-do from a weekly insight carries contract: the lever (what to change), the rate with its counts and what it counts (rate.what), the comparison (basis site with the site's own count, previous_period with its count, or bar: a fixed level the rule holds it to), what is at stake over the window's days (at_stake.days; estimated when it is), whether it is an early signal, the Do line and its playbook section (cvl_skill_read with section). Insights below the evidence gate (30 visits, 5 results) are not to-dos.",
+    "cvl_skill_read takes section (a playbook id, like PB-ERR-YOURS) and returns only that section; GET /api/skills/<name>?section=… and the resource convertlyft://skills/<name>#<id> serve the same text. An unknown id is code unknown_section, naming the ids the skill has."
+  ],
+  "note": "CVL-388 S11 (#1006), its own entry (Orchestrator's ledger date)."
+}

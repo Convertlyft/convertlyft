@@ -1,0 +1,391 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "regions": ["fra1"],
+  "functions": {
+    "api/scan/og.mjs": { "includeFiles": "{node_modules/@resvg/resvg-wasm/index_bg.wasm,api/_lib/og-font/**}" },
+    "api/seo-flow.mjs": { "maxDuration": 300 },
+    "api/seo-briefs-tick.mjs": { "maxDuration": 300 }
+  },
+  "skipMiddlewareRequestBody": true,
+  "crons": [
+    { "path": "/connect/billing/refill", "schedule": "20 0 * * *" },
+    { "path": "/connect/billing/sweep", "schedule": "*/5 * * * *" },
+    { "path": "/api/crawl-webhooks", "schedule": "*/5 * * * *" },
+    { "path": "/api/seo-flow", "schedule": "*/5 * * * *" },
+    { "path": "/api/seo-briefs-tick", "schedule": "*/1 * * * *" },
+    { "path": "/api/ops-alerts", "schedule": "*/5 * * * *" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/((?!app|api/|r/|s/|oauth/|connect/|seo/|mcp)(?!.*\\.(?:js|mjs|css|png|webp|avif|jpe?g|gif|ico|woff2?|mp4|webm|map)$).*)",
+      "missing": [{ "type": "host", "value": "admin.convertlyft.example" }],
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Speculation-Rules", "value": "\"/speculation-rules.json\"" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-EAmtbuOSfME9H2Zz4DrQtEVBMoAUzUUyUN17Ef/LUkA=' 'sha256-QgX/LFpq/oy7qDsj3HLHxMaaU1B2o9usD3b7JtkBq9g=' 'sha256-0zg/iuS2xsOX0PWyS21Ss/qty0Zzzbgoba2+RzSa3Ng=' 'sha256-19Ds8kryRkQdo2ON3XuQ4w5QyKiLzdkO0hexKTVfqTM=' 'sha256-zhj5utQdgNBa7LbqIZ+F/F2U4wu8gOGp6RNcSyJ+iEo=' 'sha256-GsYNqHege9sDWGo36GsDToYh/m70rzw4GArk59D3TWk=' 'sha256-/hWL/VVBB2JUwfhYw5fiigoLUf+zfy2kZt3asU1+uXg=' https://convertlyft.example https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://assets.dang.ai https://thesaasdir.com https://saaslineup.com https://whatisnew.today https://convertlyft.example https://www.googletagmanager.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.google.ae https://www.google.ad https://www.google.com.af https://www.google.com.ag https://www.google.al https://www.google.am https://www.google.co.ao https://www.google.com.ar https://www.google.as https://www.google.at https://www.google.com.au https://www.google.az https://www.google.ba https://www.google.com.bd https://www.google.be https://www.google.bf https://www.google.bg https://www.google.com.bh https://www.google.bi https://www.google.bj https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.bs https://www.google.bt https://www.google.co.bw https://www.google.by https://www.google.com.bz https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.co.ck https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.com.co https://www.google.co.cr https://www.google.com.cu https://www.google.cv https://www.google.com.cy https://www.google.cz https://www.google.de https://www.google.dj https://www.google.dk https://www.google.dm https://www.google.com.do https://www.google.dz https://www.google.com.ec https://www.google.ee https://www.google.com.eg https://www.google.es https://www.google.com.et https://www.google.fi https://www.google.com.fj https://www.google.fm https://www.google.fr https://www.google.ga https://www.google.ge https://www.google.gg https://www.google.com.gh https://www.google.com.gi https://www.google.gl https://www.google.gm https://www.google.gr https://www.google.com.gt https://www.google.gy https://www.google.com.hk https://www.google.hn https://www.google.hr https://www.google.ht https://www.google.hu https://www.google.co.id https://www.google.ie https://www.google.co.il https://www.google.im https://www.google.co.in https://www.google.iq https://www.google.is https://www.google.it https://www.google.je https://www.google.com.jm https://www.google.jo https://www.google.co.jp https://www.google.co.ke https://www.google.com.kh https://www.google.ki https://www.google.kg https://www.google.co.kr https://www.google.com.kw https://www.google.kz https://www.google.la https://www.google.com.lb https://www.google.li https://www.google.lk https://www.google.co.ls https://www.google.lt https://www.google.lu https://www.google.lv https://www.google.com.ly https://www.google.co.ma https://www.google.md https://www.google.me https://www.google.mg https://www.google.mk https://www.google.ml https://www.google.com.mm https://www.google.mn https://www.google.com.mt https://www.google.mu https://www.google.mv https://www.google.mw https://www.google.com.mx https://www.google.com.my https://www.google.co.mz https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.ne https://www.google.nl https://www.google.no https://www.google.com.np https://www.google.nr https://www.google.nu https://www.google.co.nz https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.pl https://www.google.pn https://www.google.com.pr https://www.google.ps https://www.google.pt https://www.google.com.py https://www.google.com.qa https://www.google.ro https://www.google.ru https://www.google.rw https://www.google.com.sa https://www.google.com.sb https://www.google.sc https://www.google.se https://www.google.com.sg https://www.google.sh https://www.google.si https://www.google.sk https://www.google.com.sl https://www.google.sn https://www.google.so https://www.google.sm https://www.google.sr https://www.google.st https://www.google.com.sv https://www.google.td https://www.google.tg https://www.google.co.th https://www.google.com.tj https://www.google.tl https://www.google.tm https://www.google.tn https://www.google.to https://www.google.com.tr https://www.google.tt https://www.google.com.tw https://www.google.co.tz https://www.google.com.ua https://www.google.co.ug https://www.google.co.uk https://www.google.com.uy https://www.google.co.uz https://www.google.com.vc https://www.google.co.ve https://www.google.co.vi https://www.google.com.vn https://www.google.vu https://www.google.ws https://www.google.rs https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.cat; font-src 'self'; media-src 'self'; connect-src 'self' https://convertlyft.example https://link.convertlyft.example https://crawler.convertlyft.example https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://www.googletagmanager.com https://*.google-analytics.com https://pagead2.googlesyndication.com https://www.google.ae https://www.google.ad https://www.google.com.af https://www.google.com.ag https://www.google.al https://www.google.am https://www.google.co.ao https://www.google.com.ar https://www.google.as https://www.google.at https://www.google.com.au https://www.google.az https://www.google.ba https://www.google.com.bd https://www.google.be https://www.google.bf https://www.google.bg https://www.google.com.bh https://www.google.bi https://www.google.bj https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.bs https://www.google.bt https://www.google.co.bw https://www.google.by https://www.google.com.bz https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.co.ck https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.com.co https://www.google.co.cr https://www.google.com.cu https://www.google.cv https://www.google.com.cy https://www.google.cz https://www.google.de https://www.google.dj https://www.google.dk https://www.google.dm https://www.google.com.do https://www.google.dz https://www.google.com.ec https://www.google.ee https://www.google.com.eg https://www.google.es https://www.google.com.et https://www.google.fi https://www.google.com.fj https://www.google.fm https://www.google.fr https://www.google.ga https://www.google.ge https://www.google.gg https://www.google.com.gh https://www.google.com.gi https://www.google.gl https://www.google.gm https://www.google.gr https://www.google.com.gt https://www.google.gy https://www.google.com.hk https://www.google.hn https://www.google.hr https://www.google.ht https://www.google.hu https://www.google.co.id https://www.google.ie https://www.google.co.il https://www.google.im https://www.google.co.in https://www.google.iq https://www.google.is https://www.google.it https://www.google.je https://www.google.com.jm https://www.google.jo https://www.google.co.jp https://www.google.co.ke https://www.google.com.kh https://www.google.ki https://www.google.kg https://www.google.co.kr https://www.google.com.kw https://www.google.kz https://www.google.la https://www.google.com.lb https://www.google.li https://www.google.lk https://www.google.co.ls https://www.google.lt https://www.google.lu https://www.google.lv https://www.google.com.ly https://www.google.co.ma https://www.google.md https://www.google.me https://www.google.mg https://www.google.mk https://www.google.ml https://www.google.com.mm https://www.google.mn https://www.google.com.mt https://www.google.mu https://www.google.mv https://www.google.mw https://www.google.com.mx https://www.google.com.my https://www.google.co.mz https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.ne https://www.google.nl https://www.google.no https://www.google.com.np https://www.google.nr https://www.google.nu https://www.google.co.nz https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.pl https://www.google.pn https://www.google.com.pr https://www.google.ps https://www.google.pt https://www.google.com.py https://www.google.com.qa https://www.google.ro https://www.google.ru https://www.google.rw https://www.google.com.sa https://www.google.com.sb https://www.google.sc https://www.google.se https://www.google.com.sg https://www.google.sh https://www.google.si https://www.google.sk https://www.google.com.sl https://www.google.sn https://www.google.so https://www.google.sm https://www.google.sr https://www.google.st https://www.google.com.sv https://www.google.td https://www.google.tg https://www.google.co.th https://www.google.com.tj https://www.google.tl https://www.google.tm https://www.google.tn https://www.google.to https://www.google.com.tr https://www.google.tt https://www.google.com.tw https://www.google.co.tz https://www.google.com.ua https://www.google.co.ug https://www.google.co.uk https://www.google.com.uy https://www.google.co.uz https://www.google.com.vc https://www.google.co.ve https://www.google.co.vi https://www.google.com.vn https://www.google.vu https://www.google.ws https://www.google.rs https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.cat; frame-src 'self' https://td.doubleclick.net https://bid.g.doubleclick.net https://www.googletagmanager.com https://challenges.cloudflare.com; form-action 'self' https://link.convertlyft.example https://xxxxxxxxxxxxxxxxxxxx.supabase.co https://accounts.google.com https://github.com; base-uri 'self'; object-src 'none'" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "convertlyft.example"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/speculation-rules\\.json",
+      "headers": [{ "key": "Content-Type", "value": "application/speculationrules+json" }]
+    },
+    {
+      "source": "/seo-audit",
+      "has": [{ "type": "query", "key": "scan" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/demo/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/r/:token",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/app/:path*",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "script-src 'self' https://convertlyft.example https://challenges.cloudflare.com; connect-src 'self' https://convertlyft.example https://*.sentry.io https://xxxxxxxxxxxxxxxxxxxx.supabase.co/storage/v1/object/sign/replays/; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' https://convertlyft.example https://challenges.cloudflare.com; connect-src 'self' https://convertlyft.example https://*.sentry.io https://xxxxxxxxxxxxxxxxxxxx.supabase.co/storage/v1/object/sign/replays/; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' data: https:; media-src 'self' blob: https:; frame-src 'self' https://challenges.cloudflare.com; worker-src 'self' blob:; form-action 'self'; object-src 'none'; base-uri 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/ai-catalog.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/ai-catalog+json" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, If-None-Match" },
+        { "key": "Access-Control-Expose-Headers", "value": "ETag" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/.well-known/api-catalog",
+      "headers": [
+        { "key": "Content-Type", "value": "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\"" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/.well-known/mcp/server-card.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/mcp-server-card+json" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, If-None-Match" },
+        { "key": "Access-Control-Expose-Headers", "value": "ETag" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/.well-known/skills/index.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, If-None-Match" },
+        { "key": "Access-Control-Expose-Headers", "value": "ETag" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/.well-known/skills/(.*).md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, If-None-Match" },
+        { "key": "Access-Control-Expose-Headers", "value": "ETag" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/mcp/server-card",
+      "has": [{ "type": "host", "value": "mcp.convertlyft.example" }],
+      "headers": [
+        { "key": "Content-Type", "value": "application/mcp-server-card+json" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, If-None-Match" },
+        { "key": "Access-Control-Expose-Headers", "value": "ETag" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/app/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/app/fonts/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/tracker.js",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/(tracker-swaps\\.js|site\\.css|frame\\.css|notify\\.js|app/fonts\\.css)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+    },
+    {
+      "source": "/([^/]+\\.css)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+    },
+    {
+      "source": "/(s-[0-9a-f]{10}\\.css)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/(tracker-main\\.js|rec\\.js|heatmap\\.js|picker\\.js|swap\\.js)",
+      "missing": [{ "type": "query", "key": "v" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+    },
+    {
+      "source": "/tracker-main\\.js",
+      "has": [{ "type": "query", "key": "v", "value": "3000a2526a" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/rec\\.js",
+      "has": [{ "type": "query", "key": "v", "value": "64cdae7f46" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/heatmap\\.js",
+      "has": [{ "type": "query", "key": "v", "value": "e4f5b9147c" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/picker\\.js",
+      "has": [{ "type": "query", "key": "v", "value": "b54ae6617a" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/swap\\.js",
+      "has": [{ "type": "query", "key": "v", "value": "49583d7ad6" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/((?!app/assets/|app/fonts/).*)",
+      "has": [{ "type": "host", "value": "admin.convertlyft.example" }],
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/login", "destination": "/app", "permanent": false },
+    { "source": "/signin", "destination": "/app", "permanent": false },
+    { "source": "/sign-in", "destination": "/app", "permanent": false },
+    { "source": "/logout", "destination": "/app", "permanent": false },
+    { "source": "/signup", "destination": "/start", "permanent": false },
+    { "source": "/sign-up", "destination": "/start", "permanent": false },
+    { "source": "/register", "destination": "/start", "permanent": false },
+    { "source": "/funnel-audit", "destination": "/try", "permanent": true },
+    { "source": "/sep-audit", "destination": "/seo-audit", "permanent": true },
+    { "source": "/agent", "destination": "/", "permanent": false },
+    { "source": "/go/:code([A-Za-z0-9_-]{1,64})", "destination": "https://partners.convertlyft.example/r/:code", "permanent": false },
+    {
+      "source": "/tracker.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "k"
+        }
+      ],
+      "destination": "/api/public/tracker?k=:k",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    { "source": "/pricing", "destination": "/api/pricing" },
+    { "source": "/pricing/credits", "destination": "/api/pricing?page=credits" },
+    {
+      "source": "/mcp",
+      "has": [
+        {
+          "type": "host",
+          "value": "mcp.convertlyft.example"
+        }
+      ],
+      "destination": "/api/mcp"
+    },
+    {
+      "source": "/mcp/w/:workspaceId",
+      "has": [
+        {
+          "type": "host",
+          "value": "mcp.convertlyft.example"
+        }
+      ],
+      "destination": "/api/mcp/w/:workspaceId"
+    },
+    {
+      "source": "/mcp/server-card",
+      "has": [
+        {
+          "type": "host",
+          "value": "mcp.convertlyft.example"
+        }
+      ],
+      "destination": "/.well-known/mcp/server-card.json"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource",
+      "has": [
+        {
+          "type": "host",
+          "value": "mcp.convertlyft.example"
+        }
+      ],
+      "destination": "/api/well-known/oauth-protected-resource"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource/mcp",
+      "has": [
+        {
+          "type": "host",
+          "value": "mcp.convertlyft.example"
+        }
+      ],
+      "destination": "/api/well-known/oauth-protected-resource/mcp"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource/mcp/w/:workspaceId",
+      "has": [
+        {
+          "type": "host",
+          "value": "mcp.convertlyft.example"
+        }
+      ],
+      "destination": "/api/well-known/oauth-protected-resource/mcp/w/:workspaceId"
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "destination": "/api/well-known/oauth-authorization-server"
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server/mcp",
+      "destination": "/api/well-known/oauth-authorization-server"
+    },
+    {
+      "source": "/oauth/:step(register|authorize|token)",
+      "destination": "/api/oauth/:step"
+    },
+    {
+      "source": "/llms-full.txt",
+      "destination": "/api/public/llms-full"
+    },
+    {
+      "source": "/.well-known/convertlyft-capabilities.json",
+      "destination": "/api/public/capabilities"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "/api/public/openapi"
+    },
+    {
+      "source": "/:path(live|summary|analytics|sources|sessions|sessions-did|session|session-search|events-recent|errors|errors-badge|errors-rows|page-types|page-types-badge|page-types-report|top-products|paths|page-flow|pages|page-detail|heatmap-pages|heatmap-list|heatmap-evidence|heatmap|heat-click|heat-markers|visit-rule-note|bots|replays|replay|replay-picks|recorded-share|team|flags|digests|insights|funnel|funnel-stopped|funnel-keys|friction|screenshot|connections|alerts|install-verify|workspaces|latest-page-views|install-live|overview)",
+      "destination": "/api/stats/:path"
+    },
+    {
+      "source": "/seo/:path*",
+      "destination": "/api/seo/:path*"
+    },
+    {
+      "source": "/connect/:path*",
+      "destination": "/api/connect/:path*"
+    },
+    {
+      "source": "/s/:token",
+      "destination": "/api/s/:token"
+    },
+    {
+      "source": "/r/:token",
+      "destination": "/app/report"
+    },
+    {
+      "source": "/app/device",
+      "destination": "/api/oauth/device?step=device"
+    },
+    {
+      "source": "/app",
+      "destination": "/app/index.html"
+    },
+    {
+      "source": "/app/:path((?!assets|.*\\..*).*)",
+      "destination": "/app/index.html"
+    },
+    {
+      "source": "/k/:k/tracker.js",
+      "destination": "/api/public/tracker?k=:k"
+    }
+  ]
+}

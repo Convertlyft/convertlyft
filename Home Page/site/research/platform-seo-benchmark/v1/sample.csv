@@ -1,0 +1,11 @@
+step,count
+domains_tried,174192
+set_aside_robots_refused,8452
+set_aside_robots_unreadable,58394
+set_aside_unreachable,7863
+set_aside_not_ok,20670
+set_aside_not_html,323
+set_aside_tiny,4371
+set_aside_dup_host,4
+set_aside_other_platform,4393
+set_aside_platform_full,67116

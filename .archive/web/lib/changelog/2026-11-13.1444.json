@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1444",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_usage (Pricing v2): allowance_meanings (new, object of strings) — what each allowance counts: page_plans (SEO content briefs made this month, account-wide, a brief in progress holding its place, reset on the 1st), keywords (searches tracked at once, every market and site; adding new ones is also capped each month at the same number; untracking one added this month gives its slot back), competitors (in use now), granted (support extra, already in limit), and research (no allowance: research runs inside today's limit, daily_limit.used_percent). Other field names and types are unchanged."
+  ],
+  "note": "CVL-446 #17 (#1444). No PAT route moved, so the fingerprint is unchanged."
+}

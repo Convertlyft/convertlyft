@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-06.1040",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "GET /api/reports/vitals: min_sample is the platform floor (30) or the workspace’s own higher one, as /api/reports/kpi already was; a workspace’s lower leak_min_sample no longer publishes a p75 below 30 readings, so the two reports give one verdict for the same data."
+  ],
+  "note": "CVL-388 (quarantine 384, #1040): the vitals door's floor is the KPI door's. Renumbered 2026-11-06.1040 before it was served: the newest served pin became 2026-11-06.972 (#972); moved from the API_CHANGELOG array after #1049. No route moved."
+}

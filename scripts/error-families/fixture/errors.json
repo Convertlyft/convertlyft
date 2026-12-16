@@ -1,0 +1,30 @@
+[
+  {"site": "shop-a", "run_id": "run-a", "errors": [
+    {"fingerprint": "a1", "kind": "exception", "owner": "platform", "title": "TypeError: x is undefined", "culprit": "? (cdn.shopify.com/extensions/0a1b2c/standard-actions-1.2.3.min.js:12)", "events": 40},
+    {"fingerprint": "a2", "kind": "exception", "owner": "platform", "title": "TypeError: y", "culprit": "load (cdn.shopify.com/shopifycloud/web-pixels-manager/2a3f9c/web-pixels.js:3:9)", "events": 4},
+    {"fingerprint": "a3", "kind": "exception", "owner": "browser", "title": "Script error from an extension", "culprit": null, "events": 9},
+    {"fingerprint": "a4", "kind": "resource", "owner": "ours", "title": "https://convertlyft.example/tracker.js", "culprit": null, "events": 2}
+  ]},
+  {"site": "shop-b", "run_id": "run-b", "errors": [
+    {"fingerprint": "b1", "kind": "exception", "owner": "platform", "title": "TypeError: x is undefined", "culprit": "? (cdn.shopify.com/extensions/9f8e7d/standard-actions-1.2.4.js:12)", "events": 11},
+    {"fingerprint": "b2", "kind": "exception", "owner": "yours", "title": "ReferenceError: init", "culprit": "init (/assets/theme.js:5)", "events": 3}
+  ]},
+  {"site": "shop-c", "run_id": "run-c", "errors": [
+    {"fingerprint": "c1", "kind": "exception", "owner": "platform", "title": "TypeError: x is undefined", "culprit": "? (cdn.shopify.com/extensions/77aa11/standard-actions-1.2.3.js:12)", "events": 7},
+    {"fingerprint": "c2", "kind": "exception", "owner": "apps", "title": "Error: hj", "culprit": "? (static.hotjar.com/c/hotjar-123456.js:1)", "events": 5}
+  ]},
+  {"site": "shop-d", "run_id": "run-d", "errors": [
+    {"fingerprint": "d1", "kind": "resource", "owner": "apps", "title": "https://cdn.polyfill.io/v3/polyfill.min.js", "culprit": null, "events": 6},
+    {"fingerprint": "d2", "kind": "request", "owner": "network", "title": "GET api.example.com 503", "culprit": null, "events": 1}
+  ]},
+  {"site": "store-e", "run_id": "run-e", "errors": [
+    {"fingerprint": "e1", "kind": "exception", "owner": "apps", "title": "Error: staq", "culprit": "? (staq-cdn.com/static/js/staq-2.1.0.js:88)", "events": 64},
+    {"fingerprint": "e2", "kind": "resource", "owner": "apps", "title": "https://cdn.polyfill.io/v3/polyfill.min.js", "culprit": null, "events": 2}
+  ]},
+  {"site": "store-f", "run_id": "run-f", "errors": [
+    {"fingerprint": "f1", "kind": "exception", "owner": "apps", "title": "Error: staq", "culprit": "? (staq-cdn.com/static/js/staq-2.2.0.js:91)", "events": 13}
+  ]},
+  {"site": "no-crawl", "run_id": null, "errors": [
+    {"fingerprint": "n1", "kind": "exception", "owner": "apps", "title": "Error: staq", "culprit": "? (staq-cdn.com/static/js/staq-2.2.0.js:91)", "events": 2}
+  ]}
+]

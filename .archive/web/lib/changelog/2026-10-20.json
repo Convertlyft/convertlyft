@@ -1,0 +1,13 @@
+{
+  "version": "2026-10-20",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todos_list is new (board:read): one tab of the site’s to-dos (to_do, good_news, fixed, hidden), broken first, at most 20, with counts per tab and checks_delayed. Also GET /api/todos (307 to GET /api/tools/cvl_todos_list).",
+    "cvl_todo_detail is new (board:read): one to-do with what found it and ai_prompt, the \"Do it with your AI\" text. Also GET /api/todos/<id> (307 to GET /api/tools/cvl_todo_detail?todo_id=<id>), and the MCP resource convertlyft://todos/<id>.",
+    "cvl_todo_mark is new, with the new scope board:write (a token minted before today lacks it): later, not_a_problem, fix_claimed or back to to_do; a preview unless dry_run is false; it never sets Confirmed fixed or Came back. On MCP and POST /api/tools/cvl_todo_mark.",
+    "cvl_board_list and cvl_recommendations are deprecated from today, sunset 2026-11-18, successor cvl_todos_list. Both keep answering until then and say deprecated: true; cvl_board_list also carries the To do tab as todos. GET /api/board keeps answering.",
+    "cvl_watch also answers as cvl_todos_list does with area urgent (tab, todos, counts, checks_delayed), beside its own keys, and no longer lists a trip the owner marked Not a problem.",
+    "The MCP prompt do_it_with_your_ai (todo_id) is new."
+  ],
+  "note": "CVL-388 S9: What to do on the API and MCP. 2026-10-19 is S0b-1's (#970), so this is the next day — two entries may not share a version. No GET route moved, so the fingerprint is unchanged."
+}

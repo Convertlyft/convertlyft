@@ -1,0 +1,486 @@
+/* Dashboard shell, ported verbatim from the binding design draft
+   (docs/design/page-draft/styles.css — app grid, sidebar, topbar, KPI row,
+   panels, tables, chips, notes, empty states) for CVL-67 / S4.
+
+   Scoped under .cvl-app for the same reason .cvl-auth exists: the draft's
+   token system and its .chip/.btn naming sit next to app/globals.css's older
+   system without either winning by load order. The scope drops when the whole
+   app has adopted the draft. Unlike the auth and landing scopes, this one
+   still renders globals.css components inside itself (the funnel bars, the
+   banners, the live stream) — see the de-leak block at the bottom.
+
+   Tokens and the brand lockup live in app/draft-tokens.css, shared with
+   .cvl-auth and .cvl-home. */
+
+.cvl-app {
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ---------- wow reskin (owner directive 2026-08-19) ----------
+   The signed-in app wears the wow site's palette and type: warm near-black
+   paper, lime accent, Space Grotesk heads / Inter body / JetBrains Mono
+   numerals. Scoped here so draft-tokens.css keeps the binding draft's values
+   for .cvl-auth / .cvl-home / .cvl-share untouched. Redefines BOTH token
+   layers — the draft names (--paper/--green) and globals.css's legacy names
+   (--bg/--accent) — because legacy components (funnel bars, banners, the live
+   stream) still render inside this scope and read the :root layer. */
+.cvl-app {
+  --paper: #0b0b08;
+  --bg: #0b0b08;
+  --card: #15150f;
+  --raise: #12120d;
+  --ink: #f2efe6;
+  --text: #f2efe6;
+  --muted: rgba(242, 239, 230, 0.56);
+  --line: rgba(242, 239, 230, 0.09);
+  --border: rgba(242, 239, 230, 0.09);
+  --green: #c4f042;
+  --accent: #c4f042;
+  --green-hover: #d3f96a;
+  --accent-hover: #d3f96a;
+  --green-strong: #d3f96a;
+  --green-ink: #10140a;
+  --accent-ink: #10140a;
+  --tint: rgba(196, 240, 66, 0.14);
+  --accent-tint: rgba(196, 240, 66, 0.14);
+  --amber: #f5b84c;
+  --amber-soft: rgba(245, 184, 76, 0.1);
+  --amber-line: rgba(245, 184, 76, 0.3);
+  --red: #f0624d;
+  --red-soft: rgba(240, 98, 77, 0.1);
+  --r: 14px;
+  /* Lime funnel ramp, lightest to deepest (replaces the draft's green one). */
+  --f1: #e9fbb0; --f2: #d3f96a; --f3: #c4f042; --f4: #9ec72e;
+}
+
+.cvl-app {
+  font-family: 'Inter', 'Dubai', system-ui, sans-serif;
+}
+.cvl-app h1, .cvl-app h2, .cvl-app h3,
+.cvl-app .brand .word { font-family: 'Space Grotesk', 'Inter', 'Dubai', sans-serif; letter-spacing: -.015em; }
+/* No mono on .kpi/.frow/.t: the v9 framework renders those same classes and
+   [removed when published: a note that named a real site or a private business detail] */
+.cvl-app .fix pre,
+.cvl-app .stack ol { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; }
+
+/* Wow touches: raised sidebar, pill controls, a quiet lime glow up top, and
+   the film grain the marketing site wears. */
+.cvl-app .side { background: var(--raise); }
+.cvl-app .main {
+  background: radial-gradient(60rem 22rem at 50% -10rem, rgba(196, 240, 66, 0.07), transparent 70%);
+}
+.cvl-app .btn2, .cvl-app .range { border-radius: 999px; }
+.cvl-app .panel { border-radius: 16px; }
+.cvl-app::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.cvl-app h1, .cvl-app h2, .cvl-app h3 { line-height: 1.18; margin: 0; font-weight: 700; }
+.cvl-app a { color: var(--green); text-decoration: none; }
+.cvl-app a:hover { color: var(--green-hover); text-decoration: underline; }
+.cvl-app button { font: inherit; cursor: pointer; }
+.cvl-app :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+.cvl-app svg { display: block; }
+.cvl-app .num { font-variant-numeric: tabular-nums; }
+
+/* ---------- shell ---------- */
+.cvl-app .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+.cvl-app .side {
+  background: var(--card); border-right: 1px solid var(--line);
+  padding: 18px 12px; display: flex; flex-direction: column; gap: 4px;
+}
+/* The sidebar lockup is the shared one (draft-tokens.css), a size down. */
+.cvl-app .side .brand { padding: 2px 8px 12px; }
+.cvl-app .side .brand svg { width: 23px; height: 23px; }
+.cvl-app .side .brand .word { font-size: 17px; }
+.cvl-app .ws {
+  display: flex; align-items: center; gap: 8px; margin: 0 4px 14px; padding: 9px 11px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 9px;
+  font-size: 13.5px; font-weight: 500; color: var(--ink); width: calc(100% - 8px); text-align: left;
+}
+.cvl-app .side .grp { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); padding: 12px 10px 5px; }
+.cvl-app .side a.item {
+  display: flex; align-items: center; gap: 10px; padding: 8.5px 10px; border-radius: 8px;
+  color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none;
+}
+.cvl-app .side a.item:hover { background: var(--paper); text-decoration: none; color: var(--ink); }
+.cvl-app .side a.item[aria-current="true"] { background: var(--tint); color: var(--green-strong); }
+.cvl-app .side a.item svg { width: 16px; height: 16px; stroke: currentColor; opacity: .85; }
+/* Sign out sits at the foot of the rail, below everything, and reads quieter
+   than the nav — it is the exit, not a section. */
+.cvl-app .side .signout {
+  display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 8.5px 10px;
+  border: 0; border-radius: 8px; background: none; color: var(--muted);
+  font-size: 14px; font-weight: 500; text-align: left;
+}
+.cvl-app .side .signout:hover { background: var(--paper); color: var(--ink); }
+.cvl-app .side .signout:disabled { opacity: .6; cursor: default; }
+.cvl-app .side .signout svg { width: 16px; height: 16px; stroke: currentColor; opacity: .85; }
+
+.cvl-app .main { padding: 0 clamp(16px, 3vw, 34px) 60px; min-width: 0; }
+.cvl-app .topbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 16px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+}
+.cvl-app .topbar h1 { font-size: 20px; font-weight: 700; }
+.cvl-app .range {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 12px; font-size: 13px; font-weight: 500; color: var(--ink);
+}
+.cvl-app .range svg { width: 13px; height: 13px; stroke: var(--muted); }
+.cvl-app .range[aria-expanded="true"] { border-color: var(--green); color: var(--green-strong); }
+
+/* The shipped filter bar rides in behind the range pill (PRD A1): the pill
+   stays the section's default face, the full bar opens under the topbar. */
+.cvl-app .filters { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 4px; }
+.cvl-app .filters .chip-btn {
+  border: 1px solid var(--line); background: var(--card); border-radius: 999px;
+  padding: 5px 13px; font-size: 13px; color: var(--ink);
+}
+.cvl-app .filters .chip-btn[aria-pressed="true"] { background: var(--tint); border-color: var(--tint); color: var(--green-strong); font-weight: 700; }
+.cvl-app .filters select {
+  font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--card); color: var(--ink);
+}
+
+/* ---------- KPI row ---------- */
+.cvl-app .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+/* The Errors section's three-tile row (draft tpl-errors). */
+.cvl-app .kpis.kpis--3 { grid-template-columns: repeat(3, 1fr); }
+.cvl-app .kpi { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 13px 15px; min-width: 0; }
+.cvl-app .kpi .l { font-size: 12px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.cvl-app .kpi .v { font-size: 22px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.cvl-app .kpi .v.stack { font-size: 17px; line-height: 1.35; }
+.cvl-app .kpi .d { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cvl-app .kpi .d.up { color: var(--green-strong); }
+.cvl-app .kpi .d.down { color: var(--amber); }
+.cvl-app .kpi .d.warn { color: var(--amber); }
+.cvl-app .kpi .d.mut { color: var(--muted); }
+.cvl-app .kpi .d svg { width: 10px; height: 10px; stroke: currentColor; }
+.cvl-app .kpi .z { margin-top: 4px; font-size: 12px; color: var(--muted); line-height: 1.4; white-space: normal; }
+
+/* ---------- panels ---------- */
+.cvl-app .grid2 { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; margin-top: 18px; align-items: start; }
+.cvl-app .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cvl-app .panel + .panel { margin-top: 18px; }
+/* The draft never draws a panel AFTER a .grid2 (its Overview ends there);
+   the Overview's carried-over invite/share/install panel does, and needs the
+   same 18px the pairing gives everything else. */
+.cvl-app .grid2 + .panel { margin-top: 18px; }
+.cvl-app .panel-h { display: flex; align-items: baseline; gap: 10px; row-gap: 8px; flex-wrap: wrap; padding: 15px 18px 12px; border-bottom: 1px solid var(--line); }
+.cvl-app .panel-h h2 { font-size: 15.5px; font-weight: 700; }
+.cvl-app .panel-h .sub { font-size: 12.5px; color: var(--muted); }
+.cvl-app .panel-h .more { margin-left: auto; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.cvl-app .panel-b { padding: 16px 18px; }
+
+/* ---------- bar rows (draft "funnel" block) ----------
+   The Behavior section's form start-vs-submit panel is drawn with the draft's
+   .frow/.fl/.bar/.fv grid (tpl-cro "Forms"). Ported verbatim; the Overview's
+   funnel keeps globals.css's own bars. */
+.cvl-app .frow { display: grid; grid-template-columns: 130px 1fr 74px; gap: 12px; align-items: center; padding: 6px 0; }
+.cvl-app .frow .fl { font-size: 13.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cvl-app .frow .bar { height: 22px; border-radius: 5px; min-width: 3px; }
+.cvl-app .frow .fv { font-size: 13.5px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* ---------- click heatmap (draft tpl-cro) ----------
+   .seg, .hm and .hm .spot ported verbatim from the draft (styles.css). The
+   draft's `.hm .wire` rectangles are NOT ported: they are its stand-in for a
+   screenshot, and this panel has the real one.
+
+   Two rules the draft did not need. `.hm img` because the frame now holds a
+   real capture: `object-position: top` keeps the top of the page pinned to the
+   top of the frame, since the click coordinates are measured from there. And
+   `.spot { transform: translate(-50%, -50%) }` because a dot is positioned by
+   its CENTRE — the coordinate the tracker reports — not by its top-left.
+
+   The frame's aspect ratio is set inline from the capture's own viewport
+   (1280x800 desktop is the draft's 16/10; mobile is not), so the declared
+   ratio here is the fallback for the states that have no capture to size to.
+
+   HEIGHT CAP: 560px, declared in the panel as FRAME_MAX_PX and applied inline
+   as the max-width that ratio implies (ratio x 560). Uncapped, the Device
+   toggle changes this panel's height about 3.5x — a 390x844 mobile capture is
+   a ~1250px frame in the drawn 1.1fr column against desktop's ~360px, which
+   strands the Friction signals / Forms column beside it and pushes the summary
+   and note a full screen below the fold. Capping the height and letting the
+   width follow keeps the image filling the frame exactly, so the
+   percentage-positioned dots stay on the pixels that were clicked. */
+.cvl-app .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.cvl-app .seg button { border: 0; background: var(--card); color: var(--muted); font-size: 12.5px; font-weight: 500; padding: 6px 13px; }
+.cvl-app .seg button[aria-pressed="true"] { background: var(--tint); color: var(--green-strong); font-weight: 700; }
+/* CVL-81 / T6: the attribution scope re-scopes the source/campaign filters,
+   so with neither set it changes no number. The control says so by being
+   unavailable rather than by quietly doing nothing. */
+.cvl-app .seg button:disabled { opacity: .5; cursor: not-allowed; }
+.cvl-app .hm { position: relative; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); overflow: hidden; aspect-ratio: 16/10; max-width: 100%; margin-inline: auto; }
+.cvl-app .hm img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.cvl-app .hm .spot {
+  position: absolute; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  /* The draft's DARK spot (amber e8a33d glow), verbatim from styles.css. */
+  background: radial-gradient(circle, rgba(232, 163, 61, .45) 0%, rgba(232, 163, 61, .18) 45%, transparent 70%);
+}
+/* The page picker sits in the panel head where the draft prints a single fixed
+   path — the cron captures N pages, so the label had to become a control. */
+.cvl-app .panel-h select {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 5px 10px; font-size: 12.5px; max-width: 220px;
+}
+
+/* ---------- digest findings (draft tpl-overview "Today from your team") ----
+   Ported verbatim from the draft's digest block (styles.css .finding/.dot);
+   the rows are direct children of the panel, so they run edge to edge with
+   their own padding and no .panel-b. The draft's `.digest` card shell is NOT
+   ported: in the app this block lives inside a `.panel`, which already is that
+   shell. Two rules are S11 additions the draft did not draw — the next-step
+   line (PRD A4c) and the row disclosure (A4d) — both built from the draft's
+   own muted-metadata and `.stack` disclosure treatments rather than a new
+   visual language. */
+.cvl-app .finding { display: flex; gap: 12px; padding: 15px 20px; border-bottom: 1px solid var(--line); }
+.cvl-app .finding:last-child { border-bottom: 0; }
+/* de-leak: globals.css .dot adds margin-right + vertical-align (same fix as
+   home-draft.css, so the app row and the landing row sit identically). */
+.cvl-app .finding .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; margin: 7px 0 0; }
+.cvl-app .dot.leak { background: var(--amber); }
+.cvl-app .dot.broken { background: var(--red); }
+.cvl-app .dot.lift { background: var(--green); }
+.cvl-app .dot.quiet { background: var(--muted); }
+.cvl-app .finding p { font-size: 14.5px; line-height: 1.5; }
+.cvl-app .finding p.next { margin-top: 5px; font-size: 13px; color: var(--muted); }
+.cvl-app .finding .meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 7px; font-size: 12.5px; }
+.cvl-app .finding .meta .path {
+  color: var(--muted); background: var(--paper); border: 1px solid var(--line);
+  border-radius: 6px; padding: 1px 7px;
+}
+.cvl-app .finding .meta a { font-weight: 500; }
+.cvl-app .finding .why { margin-top: 8px; }
+.cvl-app .finding .why summary { cursor: pointer; font-size: 12.5px; color: var(--green); }
+.cvl-app .finding .why ul {
+  margin: 7px 0 0; padding: 9px 12px; list-style: none; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.7;
+}
+
+/* ---------- digest email switch (CVL-76 / T1) ----------
+   Header metadata, not a row control: it sits in the `.panel-h`'s `.more`
+   slot on the right, in the same muted treatment as `.sub`, so it never reads
+   as a finding's affordance (PRD A4d governs rows). */
+.cvl-app .panel-h .emailpref {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12.5px; color: var(--muted); white-space: nowrap; cursor: pointer;
+}
+.cvl-app .panel-h .emailpref input { accent-color: var(--green); margin: 0; cursor: pointer; }
+
+/* ---------- change markers + verdicts (CVL-77 / T2) ----------
+   The draft's tpl-changes `.pr` row, ported for a panel that measures a change
+   the OWNER made. The draft's `.flowline` and its PR-queue chips are NOT
+   ported: they draw the Phase-3 approval flow the view is marked "Coming soon"
+   for. `.when` and `.next` are additions in the digest panel's own muted-
+   metadata treatment, and `.deep` reuses the digest row's disclosure exactly,
+   so the two panels read as one surface. */
+.cvl-app .pr { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 15px 20px; border-top: 1px solid var(--line); align-items: center; }
+.cvl-app .pr h3 { font-size: 14.5px; font-weight: 700; }
+.cvl-app .pr .when { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.cvl-app .pr .why { font-size: 13.5px; color: var(--ink); margin-top: 6px; line-height: 1.5; }
+.cvl-app .pr .next { margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.cvl-app .pr .st { grid-row: span 2; display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+.cvl-app .pr .deep { margin-top: 8px; }
+.cvl-app .pr .deep summary { cursor: pointer; font-size: 12.5px; color: var(--green); }
+.cvl-app .pr .deep ul {
+  margin: 7px 0 0; padding: 9px 12px; list-style: none; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.7;
+}
+
+/* ---------- builder fix instructions (CVL-78 / T3) ----------
+   Always inside a disclosure (see copy-fix.tsx). The block is monospace like
+   the stack detail because it is text to be copied verbatim, and it wraps
+   rather than scrolling sideways: a message you are about to paste into a chat
+   box has to be readable in one glance. */
+.cvl-app .fix { margin-top: 10px; }
+.cvl-app .fix pre {
+  margin: 0 0 8px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 8px; white-space: pre-wrap; word-break: break-word; color: var(--ink);
+  font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; line-height: 1.65;
+  max-height: 260px; overflow-y: auto;
+}
+
+/* ---------- action board (draft tpl-issues, CVL-79 / T4) ----------
+   The draft's own table, chips and note, plus five additions the draft did not
+   draw and the shipped board needs:
+
+   `.reading` — the figure each row was RANKED by, under its title in the
+   digest panel's muted-metadata treatment. The cap on the pending column only
+   makes sense if the order is checkable, so the number that decided it is on
+   the row.
+
+   `.ladder` — the status chip is a read-only label in the draft; here the rung
+   is the owner's own declaration, so a select sits beside it. Styled from the
+   heatmap page-picker rule above rather than a new control language.
+
+   `.ranking` — the ordering rule in one sentence, above the table.
+
+   `.overflow` — the rest of the pending queue, behind the draft's own
+   disclosure treatment (`.stack`/`.deep` summary), so a long queue is one
+   click away rather than a wall.
+
+   `.addrow` — the fields for a row of your own. The draft draws the board but
+   no way to put anything on it. */
+.cvl-app .topbar .seg { margin-left: auto; }
+.cvl-app .t td .reading { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.cvl-app .t td .next { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); line-height: 1.5; max-width: 44ch; white-space: normal; }
+.cvl-app .t td .ladder {
+  display: block; margin-top: 6px; font: inherit; font-size: 12px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 3px 8px; max-width: 150px;
+}
+.cvl-app .ranking { margin: 0; padding: 12px 18px 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.cvl-app .overflow { border-top: 1px solid var(--line); }
+.cvl-app .overflow > summary { cursor: pointer; padding: 11px 18px; font-size: 12.5px; color: var(--green); }
+.cvl-app .closed { border-top: 1px solid var(--line); }
+.cvl-app .closed h3 { padding: 13px 18px 0; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.cvl-app .addrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cvl-app .addrow .input { flex: 1 1 220px; min-width: 0; }
+
+/* ---------- friction list (draft tpl-cro "Friction signals") ---------- */
+.cvl-app .list { margin: 0; padding: 0; list-style: none; }
+.cvl-app .list li { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.cvl-app .list li:first-child { border-top: 0; }
+.cvl-app .list .path { color: var(--muted); font-size: 12.5px; }
+.cvl-app .list .cnt { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+
+/* ---------- tables ---------- */
+.cvl-app .t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.cvl-app .t th, .cvl-app .t td { text-align: left; padding: 10px 18px; border-top: 1px solid var(--line); }
+.cvl-app .t thead th { border-top: 0; font-size: 12px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.cvl-app .t td { font-variant-numeric: tabular-nums; }
+.cvl-app .t td:first-child { font-weight: 500; }
+.cvl-app .t .r { text-align: right; }
+.cvl-app .t th.r { text-align: right; }
+.cvl-app .tscroll { overflow-x: auto; }
+.cvl-app .money { display: block; white-space: nowrap; }
+
+/* ---------- stack detail (S6 addition — see errors/page.tsx) ----------
+   The draft's Errors table draws no stack, but PRD story 12 ships symbolicated
+   stacks, so the row carries one behind a disclosure. Styled from the draft's
+   own tpl-live `.raw` monospace treatment rather than a new visual language;
+   the rule itself re-lands with the Live events view that draws it. */
+.cvl-app .stack summary { cursor: pointer; font-size: 12.5px; color: var(--green); }
+.cvl-app .stack ol {
+  margin: 8px 0 0; padding: 10px 12px; list-style: none; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 8px; overflow-x: auto;
+  font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; line-height: 1.7;
+}
+.cvl-app .stack .orig { color: var(--green-strong); }
+.cvl-app .stack .min { color: var(--muted); }
+/* Why a frame stayed minified (CVL-156 S6). Italic so it reads as our aside
+   rather than as part of the frame the browser reported. Not `.note` — that is
+   a block panel with its own padding and border, and it belongs outside a
+   monospace stack line, not inside one. */
+.cvl-app .stack .reason { color: var(--muted); font-style: italic; }
+
+/* CVL-156 S10b — attention (pointer movement) under the click dots. Muted and
+   translucent on purpose: a click is the finding, attention is the context, and
+   context that competes with the finding is noise. */
+.cvl-app .hm .pointer-spot {
+  position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border-radius: 50%; background: var(--muted); pointer-events: none;
+}
+.cvl-app .hm-controls { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 12.5px; color: var(--muted); }
+
+.cvl-app .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 2.5px 9px; white-space: nowrap; }
+.cvl-app .chip.ok { background: var(--tint); color: var(--green-strong); }
+.cvl-app .chip.warn { background: var(--amber-soft); color: var(--amber); }
+.cvl-app .chip.bad { background: var(--red-soft); color: var(--red); }
+.cvl-app .chip.mut { background: var(--paper); color: var(--muted); border: 1px solid var(--line); }
+
+.cvl-app .note { padding: 12px 18px; background: var(--paper); border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+
+/* A failed write is the product broken, not a quiet aside: failure feedback
+   opts into this and wears the red state (BRAND.md: red = broken, never
+   decorative — and never muted when something the owner did was lost). */
+.cvl-app .fail { color: var(--red); }
+
+/* ---------- settings rows (draft tpl-settings) ----------
+   `.setrow` ported verbatim from the draft (styles.css) for CVL-80 / T5. The
+   draft's `.keymask` is not ported: nothing on the shipped Settings page
+   reveals a secret key, so there is no masked value to style. */
+.cvl-app .setrow { display: flex; align-items: baseline; gap: 14px; padding: 12px 18px; border-top: 1px solid var(--line); font-size: 14px; flex-wrap: wrap; }
+.cvl-app .setrow:first-of-type { border-top: 0; }
+.cvl-app .setrow b { font-weight: 500; min-width: 130px; }
+.cvl-app .setrow .val { color: var(--muted); }
+/* The draft's rows are all read-only values; two of ours are controls, so the
+   inline field group keeps the row's baseline instead of stretching it. */
+.cvl-app .setrow .addrow { flex: 1 1 240px; align-items: center; }
+
+/* ---------- empty state ---------- */
+.cvl-app .locked { padding: 30px 24px; text-align: center; }
+.cvl-app .locked svg { width: 26px; height: 26px; stroke: var(--muted); margin: 0 auto 10px; }
+.cvl-app .locked h3 { font-size: 15.5px; }
+.cvl-app .locked p { margin: 8px auto 0; font-size: 13.5px; color: var(--muted); max-width: 46ch; }
+.cvl-app .btn2 {
+  display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); font-size: 13.5px; font-weight: 500; transition: border-color .15s ease;
+}
+.cvl-app .btn2:hover { border-color: var(--green); }
+
+/* ---------- de-leak (globals.css) ----------
+   Unlike the auth and landing scopes, the dashboard still renders globals.css
+   components inside itself, and those components read the SAME token names
+   this scope redefines. The draft's --amber is the text-on-tint value
+   (#b45309, contrast-safe in .kpi and .chip); BRAND.md §Color gives large
+   graphic fills the brighter #f59e0b — the funnel leak ring and the warn
+   banner are exactly that role, so it is re-pinned on them. The success
+   banner needs no re-pin since 2026-08-12: --green is the brand green in
+   both layers (the old #10b981 emerald was never a brand colour). The re-pin
+   holds on BOTH themes: the binding draft defines no dark fill value for the
+   ring, and #f59e0b reads on dark paper. */
+.cvl-app .funnel-bar-leak,
+.cvl-app .banner-warn { --amber: #f59e0b; }
+/* globals' .chip is a clickable filter; the draft's chips are read-only
+   labels (the Paid-media Signal column), so they must not offer a pointer. */
+.cvl-app .chip { cursor: default; }
+/* Except the Errors status chip, which IS the resolve/unresolve control
+   (S6 addition — see errors/page.tsx). */
+.cvl-app button.chip { border: 0; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 700; }
+.cvl-app button.chip:hover { filter: brightness(.96); }
+
+@media (max-width: 1020px) {
+  .cvl-app .kpis { grid-template-columns: repeat(3, 1fr); }
+  .cvl-app .grid2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .cvl-app .pr { grid-template-columns: 1fr; }
+  .cvl-app .pr .st { grid-row: auto; margin-top: 8px; }
+}
+@media (max-width: 900px) {
+  .cvl-app .app { grid-template-columns: 1fr; }
+  .cvl-app .side {
+    flex-direction: row; align-items: center; overflow-x: auto; border-right: 0;
+    border-bottom: 1px solid var(--line); padding: 10px 14px; gap: 6px; scrollbar-width: none;
+  }
+  .cvl-app .side::-webkit-scrollbar { display: none; }
+  .cvl-app .side .brand { padding: 0 8px 0 0; }
+  .cvl-app .side .brand .word { display: none; }
+  .cvl-app .side .ws { margin: 0; width: auto; flex: none; }
+  .cvl-app .side .grp { display: none; }
+  .cvl-app .side a.item { flex: none; padding: 7px 11px; }
+  /* The rail is a horizontal scroller here — margin-top:auto would pin it
+     nowhere, so it simply rides at the end of the row. */
+  .cvl-app .side .signout { flex: none; margin-top: 0; padding: 7px 11px; }
+}
+@media (max-width: 560px) {
+  .cvl-app .kpis { grid-template-columns: repeat(2, 1fr); }
+  .cvl-app .kpis.kpis--3 { grid-template-columns: repeat(2, 1fr); }
+  .cvl-app .frow { grid-template-columns: 104px 1fr 64px; }
+}
+
+/* CVL-202 — motion is guarded where motion exists.
+   One transition in this sheet: `.cvl-app .btn2`'s border-color on hover.
+   Same reasoning as globals.css — additive, and it does not touch the rule a
+   live surface depends on. */
+@media (prefers-reduced-motion: reduce) {
+  .cvl-app .btn2 { transition: none; }
+}

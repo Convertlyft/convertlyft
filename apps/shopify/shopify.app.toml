@@ -1,0 +1,40 @@
+# [removed when published: a note that named a real site or a private business detail]
+
+client_id = "00000000000000000000000000000000"
+application_url = "https://stores.convertlyft.example"
+embedded = true
+name = "Convertlyft"
+
+[access_scopes]
+# [removed when published: a note that named a real site or a private business detail]
+scopes = "write_pixels,read_customer_events,read_themes"
+optional_scopes = [ ]
+use_legacy_install_flow = false
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = [ "app/scopes_update" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/subscriptions_update"
+  topics = [ "app_subscriptions/update" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/compliance"
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+
+[auth]
+redirect_urls = [ ]
+
+[build]
+# The LISTED app (approved 2026-11-03): `shopify app dev` must never rewrite its URLs. Develop against a separate dev
+# app linked as its own config (`shopify app config link --config dev`, then `shopify app dev --config dev`).
+# The CLI reads its token from SHOPIFY_SERVICE_ACCOUNT_TOKEN (SHOPIFY_CLI_PARTNERS_TOKEN is deprecated).
+automatically_update_urls_on_dev = false

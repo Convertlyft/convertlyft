@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2442",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_kpi, cvl_issue_detail, cvl_explain, cvl_behavior_report: a call with no dates (no from, to or window_handle) now answers the last 30 days, whole UTC days, the same window every other windowed tool falls back to, and its window says default: \"last_30_days\". It used to read all time. All time is now asked for by name with the new all_time: true, which is refused beside from, to or window_handle (code window_invalid). A to alone still reads from the first retained event. GET /api/tools/<name> follows the tool (all_time=true); /api/reports/* is unchanged."
+  ],
+  "note": "CVL-863 C2 (#2442, owner GO Q#21d), versioned above master's newest so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

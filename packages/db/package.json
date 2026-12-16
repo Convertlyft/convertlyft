@@ -1,0 +1,38 @@
+{
+  "name": "@convertlyft/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./replay-retention": "./src/replay-retention.ts",
+    "./quota-ceilings": "./src/quota-ceilings.ts",
+    "./transactional-email": "./src/transactional-email.ts",
+    "./verify-email-template": "./src/verify-email-template.ts",
+    "./reset-email-template": "./src/reset-email-template.ts",
+    "./lifecycle-email-send": "./src/lifecycle-email-send.ts",
+    "./server-errors": "./src/server-errors.ts",
+    "./driver": "./src/driver.ts",
+    "./shopify-sessions": "./src/shopify-sessions.ts",
+    "./shopify-install": "./src/shopify-install.ts",
+    "./shopify-plan": "./src/shopify-plan.ts",
+    "./owner-words": "./src/owner-words.ts",
+    "./shopify-shopper": "./src/shopify-shopper.ts",
+    "./shopify-link": "./src/shopify-link.ts",
+    "./runtime-flags": "./src/runtime-flags.ts"
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.4",
+    "pg": "8.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.0.0",
+    "@types/pg": "8.16.0",
+    "typescript": "5.8.3"
+  },
+  "license": "MIT"
+}

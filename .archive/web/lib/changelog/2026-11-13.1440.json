@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1440",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_make_brief: besides briefId and status, the answer now carries stage (new, the brief's stage in words), poll_after_s and est_ready_s (new, integer or null: when to look again and roughly when it will be ready, as cvl_seo_draft says them) and next (new): cvl_seo_brief with the keyword and market prefilled. A dry run and a refusal answer as before. Other field names and types are unchanged."
+  ],
+  "note": "CVL-446 #9 (#1440). No PAT route moved, so the fingerprint is unchanged."
+}

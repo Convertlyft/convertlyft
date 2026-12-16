@@ -1,0 +1,86 @@
+/* The SEO view (seo-view.js). Same tokens and controls as the users view. */
+.view-seg { flex: none; }
+.seo { min-width: 0; min-height: calc(100dvh - var(--bar-h) - var(--note-h, 37px)); container-type: inline-size; }
+.seo[hidden], .wb[hidden] { display: none; }
+.seo-head { position: sticky; top: var(--bar-h); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.seo-head h2 { margin: 0; font-size: 0.9375rem; font-weight: 600; }
+.seo-day { margin: 0 0 0 auto; color: var(--mute); font-size: 0.75rem; }
+
+/* Tabs: one row that scrolls when it does not fit; the chosen one wears an underline, not colour alone. */
+.seo-tabs { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.seo-tabs [role='tab'] { position: relative; flex: none; height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--mute); font-size: 0.8125rem; font-weight: 600; }
+.seo-tabs [role='tab']:hover { color: var(--ink); }
+.seo-tabs [aria-selected='true'] { color: var(--brand-ink); }
+.seo-tabs [aria-selected='true']::after { content: ''; position: absolute; inset: auto 8px 0; border-block-end: 3px solid var(--brand); }
+
+.seo-pad { padding: 16px; max-width: 1100px; }
+.seo-desc { margin: 0 0 12px; max-width: 80ch; color: var(--mute); font-size: 0.8125rem; }
+.seo-desc.seo-stop { color: var(--ink); border-left: 3px solid currentColor; padding-left: 10px; }
+.seo h3 { margin: 20px 0 8px; font-size: 0.875rem; font-weight: 600; }
+
+/* DataForSEO: the list on the left, the endpoint on the right. */
+.seo-dfs { display: grid; grid-template-columns: 340px minmax(0, 1fr); align-items: start; }
+.seo-side { position: sticky; top: calc(var(--bar-h) + 45px); display: flex; flex-direction: column; gap: 8px; max-height: calc(100dvh - var(--bar-h) - 45px); padding: 12px; border-right: 1px solid var(--line); background: var(--paper); }
+.seo-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.seo-filters .ctl { min-width: 0; width: 100%; }
+.seo-eps { flex: 1; min-height: 120px; margin: 0; padding: 0; overflow-y: auto; list-style: none; border: 1px solid var(--line-soft); border-radius: var(--r); }
+.seo-ep { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line-soft); background: transparent; color: var(--ink); text-align: left; }
+.seo-ep:hover { background: var(--hover); }
+.seo-ep[aria-current='true'] { background: var(--brand-wash); box-shadow: inset 3px 0 0 var(--brand); }
+.seo-m { flex: none; min-width: 34px; color: var(--faint); font: 600 0.6875rem/1.4 var(--mono); }
+.seo-m.is-post { color: var(--brand-ink); }
+.seo-p { min-width: 0; font: 400 0.75rem/1.4 var(--mono); overflow-wrap: anywhere; }
+.seo-none { padding: 12px; font-size: 0.8125rem; }
+.seo-source { margin: 0; }
+.seo-source a, .seo-desc a, .seo-books a { color: var(--brand-ink); }
+
+.seo-detail { display: grid; gap: 12px; min-width: 0; padding: 16px; }
+.seo-empty { max-width: 60ch; margin: 24px 0; }
+.seo-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.seo-detail .seo-desc { margin: 0; }
+.seo-price { margin: 0; padding: 8px 10px; border-radius: var(--r); background: var(--inset); color: var(--mute); font-size: 0.8125rem; }
+.seo-field { display: grid; gap: 4px; color: var(--mute); font-size: 0.8125rem; }
+.seo-json { min-height: 110px; font-family: var(--mono); resize: vertical; font-size: 0.75rem; line-height: 1.5; white-space: pre; overflow: auto; }
+.seo-result { display: grid; gap: 10px; min-width: 0; }
+.seo-result:empty { display: none; }
+.seo-meta { margin: 0; color: var(--mute); font-size: 0.8125rem; }
+.seo-tag { margin-right: 4px; padding: 2px 6px; border: 1px dashed var(--faint); border-radius: 999px; color: var(--mute); font: 600 0.6875rem/1 var(--mono); }
+.seo-tag.is-live { border-style: solid; border-color: var(--brand); color: var(--ink); }
+
+/* A table that scrolls inside its own box, reachable by keyboard, with its header kept in view. */
+.seo-scroll { max-width: 100%; max-height: min(520px, 70vh); overflow: auto; border: 1px solid var(--line-soft); border-radius: var(--r); }
+.seo-scroll thead th { position: sticky; top: 0; z-index: 1; }
+.seo-scroll tbody th { font-weight: 400; }
+.seo-scroll td { max-width: 46ch; overflow: hidden; text-overflow: ellipsis; }
+.seo-cvl td:nth-child(2) { white-space: normal; min-width: 24ch; }
+
+.seo-raw summary, .seo-fields summary { cursor: pointer; color: var(--mute); font-size: 0.8125rem; font-weight: 600; }
+.seo-raw pre { max-height: 420px; margin: 8px 0 0; padding: 10px; overflow: auto; border: 1px solid var(--line-soft); border-radius: var(--r); background: var(--inset); font-size: 0.6875rem; line-height: 1.5; }
+.seo-fields dl { display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 1fr); gap: 6px 16px; margin: 10px 0 0; font-size: 0.8125rem; }
+.seo-fields dt { overflow-wrap: anywhere; }
+.seo-fields dd { margin: 0; color: var(--mute); }
+.seo-find { max-width: 420px; }
+.seo-books { display: grid; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+.seo-books p { margin: 2px 0 0; max-width: 90ch; color: var(--mute); font-size: 0.8125rem; }
+
+@container (max-width: 859px) {
+  .seo-dfs { grid-template-columns: minmax(0, 1fr); }
+  .seo-side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
+  .seo-eps { max-height: 260px; }
+  .seo-fields dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .seo-fields dd { margin-bottom: 8px; }
+  .seo-day { margin-left: 0; padding-bottom: 6px; }
+}
+
+/* CVL-1001: the Pages view (pages-view.js) reuses the SEO view's head, tabs and table box. */
+.pg-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; color: var(--mute); }
+.pg-pick select { max-width: min(42ch, 60vw); }
+.pg-body { padding: 12px 16px 24px; max-width: 1100px; }
+.pg-table { border-collapse: collapse; width: 100%; font-size: 0.8125rem; }
+.pg-table th, .pg-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.pg-table th { color: var(--mute); font-weight: 600; white-space: nowrap; }
+.pg-table .n { text-align: right; white-space: nowrap; }
+.pg-table code { font-size: 0.75rem; overflow-wrap: anywhere; }
+.pg-note { margin-top: 10px; font-size: 0.75rem; }
+.pg-problem { padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; }
+.linkish { border: 0; background: none; padding: 0; color: var(--brand-ink); text-decoration: underline; cursor: pointer; font: inherit; }

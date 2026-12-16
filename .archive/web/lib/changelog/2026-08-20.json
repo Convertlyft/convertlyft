@@ -1,0 +1,10 @@
+{
+  "version": "2026-08-20",
+  "fingerprint": "96b5daf866e12ac2",
+  "changes": [
+    "GET /api/memory is new: the decision ledger for this workspace — prior findings with the receipt behind each, decisions, preferences, and questions nobody answered. Read it before deriving any of it again. Scope memory:read, no time range.",
+    "Two scopes are new: memory:read and memory:write. A token minted before today holds neither, so re-mint one to reach the ledger.",
+    "This API is no longer read-only in the literal sense, and llms.txt now says so: POST /api/memory appends to that ledger and needs memory:write plus an owner behind the credential. Nothing else in the API changes anything, and nothing about your site, tracking, funnels or data is writable through it."
+  ],
+  "note": "The probe above found 2026-08-19 served before this entry shipped; it was appended then, and it has since been served itself (measured 2026-08-20)."
+}

@@ -1,0 +1,9 @@
+{
+  "version": "2026-10-28",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_issues_list and cvl_issue_detail: each error carries lane (yours_to_fix, tell_app_maker, cant_see; not_a_problem on detail) and how_sure (exact_spot, which_app, cant_see). An error the browser sent with no stack is cant_see, never tell_app_maker, unless the owner said whose it is. not_yours_to_fix now holds exactly the tell_app_maker lane.",
+    "Errors wording: \"set aside\" is now \"not a problem\" in every note and refusal; the set_aside keys and codes are unchanged."
+  ],
+  "note": "CVL-388 S20-1 (#993), its own entry: 2026-10-27 is on master (#977), so this is the next free date. No route moved."
+}

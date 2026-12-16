@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2474",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_site_context (new, read, reports:read): what the site’s owner wrote about the site in SEO › Settings: overview, market, goal, positioning, writing and rivals, as saved. A field left empty is null and is named in empty; saved is false when nothing was ever saved. Every value is text, true/false or null, so the answer carries no figure to check. Also POST /api/tools/cvl_site_context."
+  ],
+  "note": "CVL-878 (#2474), versioned above master's newest so it sorts last. The tool is appended at the end of the published list. No PAT route moved, so the fingerprint is unchanged."
+}

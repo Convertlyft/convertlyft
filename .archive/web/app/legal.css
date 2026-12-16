@@ -1,0 +1,97 @@
+/* The legal documents' reading layer. Tokens only — no colour is defined
+   here, same rule v9.css follows. One measure-limited column, generous line
+   height, and tables that scroll instead of pushing the page sideways. */
+
+.cvl-legal {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 6rem;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.cvl-legal h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 0 0 1.5rem;
+}
+
+.cvl-legal h2 {
+  font-size: 1.25rem;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.cvl-legal h3 {
+  font-size: 1rem;
+  margin: 1.75rem 0 0.5rem;
+  color: var(--text);
+}
+
+.cvl-legal h4 {
+  font-size: 0.9375rem;
+  margin: 1.25rem 0 0.5rem;
+  color: var(--muted);
+}
+
+.cvl-legal p,
+.cvl-legal li {
+  color: var(--text);
+}
+
+.cvl-legal p {
+  margin: 0 0 1rem;
+}
+
+.cvl-legal ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.cvl-legal li {
+  margin: 0 0 0.375rem;
+}
+
+.cvl-legal a {
+  color: var(--accent);
+}
+
+.cvl-legal hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.cvl-legal blockquote {
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  background: var(--card);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  color: var(--muted);
+}
+
+/* Wide tables scroll inside their own box; the page never scrolls sideways. */
+.cvl-legal table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.cvl-legal th,
+.cvl-legal td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cvl-legal th {
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+}

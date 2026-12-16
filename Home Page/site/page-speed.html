@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Speed Monitoring: Core Web Vitals From Real Visits</title>
+<meta name="description" content="Page speed from real visits: Core Web Vitals for every page, the slowest pages first, and a to-do when a page gets slower. Free up to 5,000 visits a month.">
+<link rel="canonical" href="https://convertlyft.example/page-speed">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page Speed Monitoring: Core Web Vitals From Real Visits">
+<meta property="og:description" content="Page speed from real visits: Core Web Vitals for every page, the slowest pages first, and a to-do when a page gets slower. Free up to 5,000 visits a month.">
+<meta property="og:site_name" content="Convertlyft">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://convertlyft.example/assets/og/page-speed.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Convertlyft — Page speed: Core Web Vitals from real visits, page by page">
+<meta property="og:url" content="https://convertlyft.example/page-speed">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Page Speed Monitoring: Core Web Vitals From Real Visits">
+<meta name="twitter:description" content="Page speed from real visits: Core Web Vitals for every page, the slowest pages first, and a to-do when a page gets slower. Free up to 5,000 visits a month.">
+<meta name="twitter:image" content="https://convertlyft.example/assets/og/page-speed.png">
+<meta name="twitter:image:alt" content="Convertlyft — Page speed: Core Web Vitals from real visits, page by page">
+<link rel="preload" href="/fonts/SchibstedGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/global.css">
+<link rel="stylesheet" href="/hand.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Page speed",
+  "url": "https://convertlyft.example/page-speed",
+  "description": "Page speed from real visits: Core Web Vitals for every page, the slowest pages first, and a to-do when a page gets slower. Free up to 5,000 visits a month.",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://convertlyft.example/#org",
+    "name": "Convertlyft",
+    "url": "https://convertlyft.example",
+    "sameAs": [
+      "https://wordpress.org/plugins/convertlyft/",
+      "https://apps.shopify.com/convertlyft",
+      "https://github.com/Convertlyft",
+      "https://www.instagram.com/convertlyft/",
+      "https://www.npmjs.com/package/convertlyft",
+      "https://glama.ai/mcp/connectors/com.convertlyft/convertlyft",
+      "https://www.crunchbase.com/organization/convertlyft",
+      "https://www.producthunt.com/products/convertlyft",
+      "https://www.saashub.com/convertlyft",
+      "https://sourceforge.net/software/product/Convertlyft/",
+      "https://www.reddit.com/user/Convertlyft/",
+      "https://www.linkedin.com/company/convertlyft/",
+      "https://www.g2.com/sellers/convertlyft"
+    ]
+  },
+  "isPartOf": {
+    "@id": "https://convertlyft.example/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://convertlyft.example/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Page speed",
+      "item": "https://convertlyft.example/page-speed"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are Core Web Vitals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google’s measures of how a page feels to the people loading it: how fast it loads for most visitors (LCP), how quickly it reacts to a tap (INP) and how much the page jumps (CLS). Convertlyft shows them with when something first shows (FCP) and how fast the server answers (TTFB)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the numbers come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From real visits: each one is measured in the browser of the person visiting your site, not in a lab test. Your own visits are left out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which number does Google judge a page by?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For each measure, the value 3 in 4 page loads beat. Site health shows that reading for the typical visitor, against Google’s good and poor lines, and the share of loads in each."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does PageSpeed say my Core Web Vitals assessment failed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At least one of the three measures is not Good for the value 3 in 4 page loads beat, over the past 28 days of real Chrome visits: loading within 2.5 seconds (LCP), reacting to a tap within 200 milliseconds (INP), or jumping by 0.1 or less (CLS)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find my slowest pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Site health lists the pages with poor loads, ranked by how many loads were poor, so the page that held up the most visits comes first. A load is poor when any measure crossed Google’s poor line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when a page gets slower?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When a page loads in 1.6 times its usual time for the slowest quarter of visits, with at least 20 readings today and before, What to do adds a to-do under Broken that names the page and both times: how long it took for the slowest quarter of visits today, and how long it usually takes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Convertlyft cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Free up to 5,000 visits a month, with every feature. The plans above that are on the pricing page."
+      }
+    }
+  ]
+}
+</script>
+<script src="/webmcp-trial.js"></script>
+<script src="/site-webmcp.js" defer></script>
+<script src="/signed-in.js" defer></script>
+<script src="/nav-menu.js" defer></script>
+</head>
+<body data-page="/page-speed" data-segment="plp">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewbox="0 0 16 16"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="chev" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="menu" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></symbol><symbol id="mark" viewbox="0 0 24 24"><path d="M17.75 16.82 A7.5 7.5 0 1 1 17.75 7.18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M19.34 3.29 L21.64 3.29 L21.64 5.59" fill="none" stroke="#0B7A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></symbol><symbol id="logo-wp" viewbox="0 0 24 24"><path fill="currentColor" d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"></path></symbol><symbol id="logo-shopify" viewbox="0 0 24 24"><path fill="currentColor" d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"></path></symbol></svg><a class="skip" href="#main">Skip to main content</a><header class="nav">
+<a class="wordmark" href="/"><svg class="markicon" aria-hidden="true"><use href="#mark"></use></svg>convertlyft</a>
+<details class="nav-toggle"><summary aria-label="Menu"><svg class="i24" aria-hidden="true"><use href="#menu"></use></svg></summary></details>
+<nav class="nav-links" aria-label="Main">
+<details class="drop" name="site-nav"><summary>Product <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/product">Product overview</a><a href="/how-it-works">How it works</a><a href="/session-replay">Visit recordings</a><a href="/heatmaps">Heatmaps</a><a href="/funnel-analysis">Funnel analysis</a><a href="/error-tracking">Error tracking</a><a href="/page-speed" class="cur" aria-current="page">Page speed</a><a href="/pricing#seo-reports">SEO reports</a><a href="/rank-tracking">Rank tracking</a><a href="/search-console">Search Console</a><a href="/seo-content-brief">SEO content briefs</a>
+</div></details>
+<a href="/seo-audit">Free SEO audit</a>
+<details class="drop" name="site-nav"><summary>Free tools <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/agent-readiness">AI agent readiness check</a><a href="/webmcp">WebMCP checker</a><a href="/free-tools">All free SEO tools</a>
+</div></details>
+<a href="/plugins">Plugins</a>
+<a href="/developers">Developers</a>
+<details class="drop" name="site-nav"><summary>Resources <svg aria-hidden="true" class="i16"><use href="#chev"></use></svg></summary><div class="drop-panel">
+<a href="/blog">Blog</a><a href="/conversion-rate-optimization-tools">CRO tools</a><a href="/what-is-an-seo-audit">What is an SEO audit?</a><a href="/web-analytics-platforms">Web analytics platforms</a><a href="/product-analytics-tools">Product analytics tools</a><a href="/free-website-analytics">Free website analytics</a><a href="/ga4-terms">GA4 terms</a><a href="/research/platform-seo-benchmark">Platform SEO benchmark</a>
+</div></details>
+<a href="/pricing">Pricing</a>
+<a href="/try">Demo</a>
+<form class="signin" action="/app" method="get"><button type="submit">Sign in</button></form>
+<a class="btn brand small" href="/start">Start free</a>
+</nav>
+</header>
+
+<!-- ============ HEADER ============ -->
+
+<main id="main"><section class="wrap replay-head hiw-hero plp1-hero">
+<div class="replay-act">
+<h1>Page speed: Core Web Vitals from real visits, page by page</h1>
+<p class="lede">See which pages load slowly, and for whom.</p>
+<div class="cta-row">
+<a class="btn brand" href="/start">Start free</a>
+<a class="btn ghost" href="/try">Open the demo</a>
+</div>
+<p class="risk">Start free. No card needed. Plans and limits are on the <a href="/pricing">pricing page</a>.</p>
+</div>
+<figure class="shot">
+<figcaption><span class="flag demo">Demo data</span> What to fix first, and the five measures for the typical visitor.</figcaption>
+<picture><source media="(max-width: 760px)" srcset="/img/app-speed-crop-phone.webp" width="780" height="466" type="image/webp"><img srcset="/img/app-speed-crop-800.webp 800w, /img/app-speed-crop.png 2530w" sizes="(max-width:760px) 100vw, 1000px" src="/img/app-speed-crop.png" width="2530" height="1513" alt="Site health on demo data: what to fix first, and the five speed measures for the typical visitor."></picture>
+</figure>
+</section>
+<section class="wrap fits">
+<h2>What Site health shows for speed</h2>
+<p class="plp1-lead">Convertlyft measures page speed in the browsers of the people visiting your site, not in a lab test. Site health rates how fast it loads for most visitors (LCP), how quickly it reacts to a tap (INP) and how much the page jumps (CLS), with when something first shows (FCP) and how fast the server answers (TTFB) alongside, for the typical visitor against Google’s thresholds, and lists the slowest pages.</p>
+<ul class="three-lines plp1-two">
+<li><strong>What to fix first.</strong> The page whose poor loads held up the most visits, how many of its loads were poor, and the measure that crossed the line most often.</li>
+<li><strong>Five measures for the typical visitor.</strong> Each is the value 3 in 4 page loads beat, the reading Google judges a site by, shown against Google’s good and poor lines, with the share of loads in each and the period before.</li>
+<li><strong>Pages with poor loads.</strong> A load is poor when any measure crossed Google’s poor line. Pages are ranked by how many loads were poor.</li>
+<li><strong>Who it hit.</strong> Open a page to see what crossed the line, and the visits, devices and countries behind its poor loads.</li>
+</ul>
+</section>
+<section class="band-paper to-change">
+<div class="wrap split">
+<div class="split-t">
+<h2>From a slow page to what crossed the line</h2>
+<p>Pages with poor loads puts the page that held up the most visits first. Open it for which measure crossed Google’s poor line and how often, then add a to-do for it. Files that didn’t load and code that broke are in Errors, sorted by whose code they are.</p>
+</div>
+<figure class="shot">
+<figcaption><span class="flag demo">Demo data</span> The page that held up the most visits, opened.</figcaption>
+<picture><source media="(max-width: 760px)" srcset="/img/app-speed-pages-crop-phone.webp" width="780" height="402" type="image/webp"><img srcset="/img/app-speed-pages-crop-800.webp 800w, /img/app-speed-pages-crop.png 2496w" sizes="(max-width:760px) 100vw, 1000px" src="/img/app-speed-pages-crop.png" width="2496" height="1287" loading="lazy" alt="Pages with poor loads on demo data: /collections/linen first, opened to what crossed the line."></picture>
+</figure>
+</div>
+</section>
+<section class="wrap split">
+<div class="split-t">
+<h2>From a slowdown to the change to make</h2>
+<p>What to do lists to-dos, each with the measurement behind it and one change to make where there is one. When a page loads in 1.6 times its usual time for the slowest quarter of visits, with at least 20 readings today and before, it adds a to-do under Broken that names the page and both times: how long it took for the slowest quarter of visits today, and how long it usually takes. When you have made the change, press I fixed it; the next check marks it Confirmed fixed or Came back.</p>
+</div>
+<figure class="shot">
+<figcaption><span class="flag demo">Demo data</span></figcaption>
+<picture><source media="(max-width: 760px)" srcset="/previews/app-todo-crop-phone.webp" width="720" height="413" type="image/webp"><img srcset="/img/app-todo-crop-800.webp 800w, /img/app-todo-crop-2000.webp 2000w, /img/app-todo-crop.png 2532w" sizes="(max-width:760px) 100vw, 1000px" src="/img/app-todo-crop.png" width="2532" height="2004" loading="lazy" alt="What to do on demo data: to-dos, such as people click Checkout on /cart again and again."></picture>
+</figure>
+</section>
+<div class="wrap read-grid">
+<nav class="rail" aria-label="On this page">
+<p>On this page</p>
+<a href="#measured">What is measured, and what is left out</a>
+<a href="#assessment">When the Core Web Vitals assessment fails</a>
+<a href="#ai">Your AI tools can read page speed too</a>
+<a href="#steps">How to check your page speed, step by step</a>
+<a href="#cost">What it costs</a>
+</nav>
+<div class="read">
+<h2 id="measured">What is measured, and what is left out</h2>
+<p>Every reading comes from a real visit, phones and desktops both counted. Your own visits are left out. How much the page jumps (CLS) is measured only in browsers that report it: Safari and Firefox don’t. How quickly it reacts to a tap (INP) counts only the loads where someone tapped, clicked or typed.</p>
+<h2 id="assessment">When PageSpeed says the Core Web Vitals assessment failed</h2>
+<p>Google’s PageSpeed test (PageSpeed Insights) reads real visits from Chrome’s user experience report (CrUX) over the previous 28 days. A page passes the Core Web Vitals assessment when the value 3 in 4 page loads beat (the 75th percentile) is Good for all three measures: it loads within 2.5 seconds (LCP), reacts to a tap within 200 milliseconds (INP), and jumps by 0.1 or less (CLS). If any one is not Good, the page does not pass. With too little INP data, LCP and CLS decide on their own; with too little LCP or CLS data, the page cannot be assessed. A page with too few real visits is judged on the whole site’s visits instead.</p>
+<p>The lab score below it is a different test: one simulated load on one device. Google says a green score (90 or more) does not mean real visits will pass. To fix a failed assessment, find the measure that is not Good and the pages whose loads crossed the line: Site health shows the same three measures from your own visitors, against Google’s lines, with the pages whose loads were poor.</p>
+<p>Sources: Google, <a href="https://developers.google.com/speed/docs/insights/v5/about">About PageSpeed</a> (its title: About PageSpeed Insights), last updated 21 October 2024, and web.dev, <a href="https://web.dev/articles/vitals">Web Vitals</a>, last updated 31 October 2024, both checked 8 November 2026.</p>
+<h2 id="ai">Your AI tools can read page speed too</h2>
+<p>Convertlyft is an MCP server at <code>https://mcp.convertlyft.example/mcp</code>. A connected AI app can read your site’s page speed with the rest of its data. <a class="tlink" href="/developers">Connect your AI →</a></p>
+<h2 id="steps">How to check your page speed, step by step</h2>
+<ol>
+<li><a class="tlink" href="/start">Start free</a>. No card needed.</li>
+<li>Add the line of code. We spot Shopify, WordPress, Wix, Squarespace, Webflow, Framer, Next.js or a tag manager and show the steps.</li>
+<li>Mark your own devices once: visits from devices you’ve marked as yours are left out.</li>
+<li>Open Site health: what to fix first, the five measures for the typical visitor, and the pages with poor loads.</li>
+<li>Add a to-do from a slow page, and press I fixed it once you have made the change.</li>
+</ol>
+<h2 id="cost">What it costs</h2>
+<p>Convertlyft is free up to 5,000 visits a month, with recordings, heatmaps, funnels and errors on every plan. The full table of plans is on the <a href="/pricing">pricing page</a>. Your new account starts on Pro at 10,000 visits a month, free for 14 days. No card needed. <a class="tlink" href="/try">See Site health on demo data →</a></p>
+<div class="read-audit">
+<p>Check your site free first: an SEO audit of up to 25 pages, no account.</p>
+<form class="again" action="/seo-audit" method="get" toolname="run_free_seo_audit" tooltitle="Run a free SEO audit" tooldescription="Runs a free SEO audit of one website: a real crawl of up to 25 pages that reads robots.txt and the sitemap and audits each page it opens. Opens the audit page, which gives a link where the result appears when the scan finishes. The person presses the button to start it.">
+<input inputmode="url" autocapitalize="none" aria-label="Your website address" class="field" type="text" name="url" placeholder="yoursite.com" autocomplete="url" required toolparamdescription="The website address to audit, for example example.com">
+<button type="submit" class="btn ghost">Audit my site</button>
+</form>
+</div>
+</div>
+</div>
+<section class="faq wrap" id="faq">
+<h2>Questions</h2>
+<div class="faq-acc">
+<details open><summary>What are Core Web Vitals?<svg class="i16" aria-hidden="true"><use href="#chev"></use></svg></summary><p class="body nofact">Google’s measures of how a page feels to the people loading it: how fast it loads for most visitors (LCP), how quickly it reacts to a tap (INP) and how much the page jumps (CLS). Convertlyft shows them with when something first shows (FCP) and how fast the server answers (TTFB).</p></details>
+<details><summary>Where do the numbers come from?<svg class="i16" aria-hidden="true"><use href="#chev"></use></svg></summary><p class="body nofact">From real visits: each one is measured in the browser of the person visiting your site, not in a lab test. Your own visits are left out.</p></details>
+<details><summary>Which number does Google judge a page by?<svg class="i16" aria-hidden="true"><use href="#chev"></use></svg></summary><p class="body nofact">For each measure, the value 3 in 4 page loads beat. Site health shows that reading for the typical visitor, against Google’s good and poor lines, and the share of loads in each.</p></details>
+<details><summary>Why does PageSpeed say my Core Web Vitals assessment failed?<svg class="i16" aria-hidden="true"><use href="#chev"></use></svg></summary><p class="body nofact">At least one of the three measures is not Good for the value 3 in 4 page loads beat, over the past 28 days of real Chrome visits: loading within 2.5 seconds (LCP), reacting to a tap within 200 milliseconds (INP), or jumping by 0.1 or less (CLS).</p></details>
+<details><summary>How do I find my slowest pages?<svg class="i16" aria-hidden="true"><use href="#chev"></use></svg></summary><p class="body nofact">Site health lists the pages with poor loads, ranked by how many loads were poor, so the page that held up the most visits comes first. A load is poor when any measure crossed Google’s poor line.</p></details>
+<details><summary>What happens when a page gets slower?<svg class="i16" aria-hidden="true"><use href="#chev"></use></svg></summary><p class="body nofact">When a page loads in 1.6 times its usual time for the slowest quarter of visits, with at least 20 readings today and before, What to do adds a to-do under Broken that names the page and both times: how long it took for the slowest quarter of visits today, and how long it usually takes.</p></details>
+<details><summary>How much does Convertlyft cost?<svg class="i16" aria-hidden="true"><use href="#chev"></use></svg></summary><p class="body nofact">Free up to 5,000 visits a month, with every feature. The plans above that are on the pricing page.</p></details>
+</div>
+</section>
+<section class="close" id="start-end">
+<div class="wrap">
+<h2>Start on Pro, free for 14 days</h2>
+<p>Your new account gets 10,000 visits a month, no card needed. After 14 days it moves to Free, up to 5,000 visits a month with every feature, unless you choose Pro.</p>
+<div class="cta-row"><a class="btn brand" href="/start">Start free</a></div>
+</div>
+</section>
+
+<div class="stick-cta" id="stick-cta" data-after="main > section" hidden><span>Start free. No card needed.</span><a class="btn brand" href="/start">Start free</a></div>
+<script src="/compare-cta.js" defer></script>
+</main><footer class="foot wrap">
+<div class="foot-cols">
+<div><h2>Product</h2><a href="/product">Product</a><a href="/session-replay">Visit recordings</a><a href="/heatmaps">Heatmaps</a><a href="/funnel-analysis">Funnel analysis</a><a href="/error-tracking">Error tracking</a><a href="/page-speed" class="cur" aria-current="page">Page speed</a><a href="/rank-tracking">Rank tracking</a><a href="/search-console">Search Console</a><a href="/seo-content-brief">SEO content briefs</a><a href="/pricing#seo-reports">SEO reports</a><a href="/how-it-works">How it works</a><a href="/plugins">Plugins</a><a href="/pricing">Pricing</a><a href="/try">Demo</a><a href="/developers">Developers</a></div>
+<div><h2>Free tools</h2><a href="/seo-audit">Free SEO audit</a><a href="/agent-readiness">AI agent readiness check</a><a href="/webmcp">WebMCP checker</a><a href="/roas-calculator">ROAS calculator</a><a href="/free-tools">All free SEO tools</a></div>
+<div><h2>Compare</h2><a href="/hotjar-alternative">Hotjar alternative</a><a href="/google-analytics-alternative">Google Analytics alternative</a><a href="/microsoft-clarity-alternative">Microsoft Clarity alternative</a><a href="/mixpanel-alternative">Mixpanel alternative</a><a href="/posthog-alternative">PostHog alternative</a><a href="/mouseflow-alternative">Mouseflow alternative</a><a href="/amplitude-alternative">Amplitude alternative</a><a href="/hotjar-vs-microsoft-clarity">Hotjar vs Microsoft Clarity</a><a href="/cro-consultant-alternative">CRO consultant alternative</a></div>
+<div><h2>Resources</h2><a href="/blog">Blog</a><a href="/conversion-rate-optimization-tools">CRO tools</a><a href="/what-is-an-seo-audit">What is an SEO audit?</a><a href="/web-analytics-platforms">Web analytics platforms</a><a href="/product-analytics-tools">Product analytics tools</a><a href="/free-website-analytics">Free website analytics</a><a href="/ga4-terms">GA4 terms</a><a href="/research/platform-seo-benchmark">Platform SEO benchmark</a></div>
+<div><h2>Company and legal</h2><a href="/about">About</a><a href="/affiliates">Affiliates</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/subprocessors">Subprocessors</a><a href="/featured">Featured on</a><a href="mailto:support@convertlyft.example">support@convertlyft.example</a></div>
+</div>
+<p class="foot-ai">For AI tools: <a href="/llms.txt">llms.txt</a> · <a href="/bot">ConvertlyftBot</a> · <a href="https://www.google.com/preferences/source?q=convertlyft.example" target="_blank" rel="noopener">Add us on Google (preferred source)</a></p>
+<div class="foot-base"><a class="wordmark" href="/"><svg aria-hidden="true" class="markicon"><use href="#mark"></use></svg>convertlyft</a><span>© 2026 Convertlyft</span><span>Convertlyft LLC · Dubai, UAE</span><a href="/subprocessors">Hosted on Vercel (application servers in Germany); database on Supabase (Germany)</a></div>
+</footer>
+<!-- ============ FOOTER ============ -->
+</body>
+</html>

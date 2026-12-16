@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Opt-in (`npm run hooks`): the full typecheck before every push, CI's `checks` job locally (CVL-388, 2026-10-19:
+# three reds in one day on a skipped typecheck). Skip once with `git push --no-verify`.
+# `npm run hooks` is per worktree (git config --worktree), which needs extensions.worktreeConfig=true in the
+# repository's SHARED config: the first run sets it, and every worktree then also reads its own config.worktree.
+exec npm run --silent typecheck

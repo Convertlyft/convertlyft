@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-05",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_funnel_report and GET /api/reports/funnel: on a site whose report zone is UTC, a window’s closed days can be read from the days stored once a day (today counted live); the answer then carries counted_from, and its medians are null (time between steps is not kept per day). A big site’s window is answered this way instead of window_too_large when its days are stored."
+  ],
+  "note": "CVL-388 S17 (#1045). Version assigned by the Orchestrator (2026-11-05). No route moved."
+}

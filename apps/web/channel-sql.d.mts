@@ -1,0 +1,25 @@
+// Hand-written declarations for channel-sql.mjs (see explore-sql.d.mts): SQL text a reader composes.
+export declare const AI_SOURCE_HOSTS: string[];
+export declare const CAME_BACK: string;
+export declare const ENTRY_CHANNEL: string;
+export declare const CAME_BACK_COLS: string;
+export declare const NOT_SIGN_IN: string;
+export declare const NOT_CARRIED: string;
+export declare const STORED_CHANNEL: string;
+export declare const CLICK_SEEN: string;
+export declare function aliasOf(sql: string, alias: string): string;
+export declare function eventChannelOf(e: string): string;
+export declare function eventChannelCol(e: string): string;
+export declare const CHANNEL_CODES: string[];
+export declare const DEVICE_CODES: string[];
+export declare function deviceClass(col: string): string;
+export declare function sumEach(col: string, codes: string[], prefix: string, weight?: string): string;
+export declare function jsonEach(alias: string, codes: string[], prefix: string): string;
+export declare const TRAFFIC_CHANNEL: string;
+export declare const TRAFFIC_SOURCES: string[];
+export declare const TRAFFIC_SOURCE: string;
+export declare function trafficChannelOf(alias: string): string;
+export declare function shoppingSplitCtes(from: string, to: string): string;
+export declare function cameBackCte(dayOf: (ts: string) => string, visit: string, from: string, to: string): string;
+export declare const CAME_BACK_DAILY: string;
+export declare const CAME_BACK_JOIN: string;

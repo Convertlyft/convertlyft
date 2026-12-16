@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1430",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_whoami: skills_blocked_by_scope (new, object) — each skill (cvl_skills_list) that names a tool needing a scope this credential does not hold, mapped to those scopes; for a token with only reports:read and seo:write, planning-improvements lists board:read and workspaces:read among them. Every tool a skill names counts, its optional and preview steps included, so a listed write scope may only block an optional step. A skill naming no such tool is not listed. It reads the same tool scopes as tools_blocked_by_scope. Other field names and types are unchanged."
+  ],
+  "note": "CVL-446 #2 (#1430). No route moved, so the fingerprint is unchanged."
+}

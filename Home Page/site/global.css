@@ -1,0 +1,211 @@
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url('fonts/JetBrainsMono-400.woff2') format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/SchibstedGrotesk-400.woff2') format('woff2')}
+@font-face{font-family:'Schibsted Grotesk Fallback';font-weight:400;src:local('Arial'),local('Liberation Sans'),local('ArialMT');size-adjust:103.92%;ascent-override:94.31%;descent-override:25.02%;line-gap-override:0%;}
+@font-face{font-family:'Schibsted Grotesk Fallback';font-weight:500;src:local('Arial'),local('Liberation Sans'),local('ArialMT');size-adjust:105.31%;ascent-override:93.06%;descent-override:24.69%;line-gap-override:0%;}
+@font-face{font-family:'Schibsted Grotesk Fallback';font-weight:600;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Arial-BoldMT');size-adjust:99.45%;ascent-override:98.54%;descent-override:26.14%;line-gap-override:0%;}
+@font-face{font-family:'Schibsted Grotesk Fallback';font-weight:650;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Arial-BoldMT');size-adjust:100.38%;ascent-override:97.63%;descent-override:25.9%;line-gap-override:0%;}
+@font-face{font-family:'Schibsted Grotesk Fallback';font-weight:700;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Arial-BoldMT');size-adjust:101.29%;ascent-override:96.75%;descent-override:25.67%;line-gap-override:0%;}
+@font-face{font-family:'JetBrains Mono Fallback';font-weight:400;src:local('Courier New'),local('Liberation Mono'),local('CourierNewPSMT');size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%;}
+@font-face{font-family:'JetBrains Mono Fallback';font-weight:600;src:local('Courier New Bold'),local('Liberation Mono Bold'),local('CourierNewPS-BoldMT');size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%;}
+
+/* Tokens copied from the live site.css */
+:root{
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;
+  -- [removed when published: a note that named a real site or a private business detail]
+  --ink:hsl(220,30%,10%);--mute:hsl(220,12%,36%);--faint:hsl(220,10%,46%);--line:hsl(220,15%,86%);--line-soft:hsl(220,15%,92%);
+  --bg:hsl(210,20%,99%);--paper:hsl(220,35%,97%);--white:#fff;
+  --win:hsl(120,59%,30%);--win-bg:hsl(120,45%,93%);--leak:hsl(45,91%,25%);--leak-bg:hsl(45,95%,92%);--leak-bar:hsl(45,90%,45%);--broken:hsl(0,90%,30%);--broken-bg:hsl(0,80%,95%);
+  --sans:"Schibsted Grotesk","Schibsted Grotesk Fallback",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono","JetBrains Mono Fallback",ui-monospace,"SF Mono",monospace;
+  --r:6px;--r-sm:4px;--gut:clamp(16px,2.2vw,32px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;font-weight:700}
+h2{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.04;letter-spacing:-.03em}
+h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.015em}
+h3 a,h2 a{text-decoration:none}h3 a:hover,h2 a:hover{color:var(--brand-500)}
+p{max-width:41.5em;text-wrap:pretty}
+code{font-family:var(--mono);font-size:.88em;font-variant-ligatures:none}main code{font-size:max(12px,.88em)}
+:focus-visible{outline:2px solid var(--brand-500);outline-offset:2px;border-radius:2px}.close :focus-visible{outline-color:#fff}
+.wrap{padding-inline:var(--gut);max-width:1440px;margin-inline:auto}
+.i16{width:16px;height:16px;flex:none}.i24{width:24px;height:24px;flex:none}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:var(--r);z-index:30}.skip:focus{left:8px}
+
+/* Buttons and links */
+.btn,.btn.brand{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:1px solid var(--brand-500);border-radius:var(--r);background:var(--brand-500);color:#fff;font:600 1.0625rem/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn:hover,.btn.brand:hover{background:var(--brand-600);border-color:var(--brand-600)}
+.btn.small{min-height:38px;padding:0 16px;font-size:.9375rem}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.close .btn.brand{background:#fff;color:var(--brand-600);border-color:#fff}.close .btn.brand:hover{background:var(--brand-100);border-color:var(--brand-100)}
+.close .btn.ghost{background:transparent;color:#fff;border-color:#fff}.close .btn.ghost:hover{background:#fff;color:var(--brand-600);border-color:#fff}
+/* A form's action button is blue everywhere; GitHub keeps its white door. On the blue close band it takes that band's white. */
+main form .btn.ghost:not(form[action*="/github/"] *){background:var(--brand-500);color:#fff;border-color:var(--brand-500)}main form .btn.ghost:not(form[action*="/github/"] *):hover{background:var(--brand-600);color:#fff;border-color:var(--brand-600)}
+main .close form .btn.ghost:not(form[action*="/github/"] *){background:#fff;color:var(--brand-600);border-color:#fff}main .close form .btn.ghost:not(form[action*="/github/"] *):hover{background:var(--brand-100);color:var(--brand-600);border-color:var(--brand-100)}
+.tlink{display:inline-flex;align-items:center;gap:6px;color:var(--brand-500);font-weight:600;text-decoration:none}
+.tlink:hover{text-decoration:underline;text-underline-offset:3px}.tlink svg{transition:transform .2s cubic-bezier(.16,1,.3,1)}.tlink:hover svg{transform:translateX(3px)}
+.tlink-inv{color:#fff}
+.chip{display:inline-block;padding:2px 7px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white);color:var(--mute);font:500 .75rem/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.leak-tag{display:inline-block;padding:1px 7px;border-radius:var(--r-sm);background:var(--leak-bar);color:var(--ink);font:600 .75rem/1.6 var(--sans);vertical-align:.12em;white-space:nowrap}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding-inline:var(--gut);background:var(--bg);border-bottom:1px solid var(--line-soft)}
+.wordmark{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.1875rem;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.markicon{width:24px;height:24px}
+.nav-links{display:flex;align-items:center;gap:clamp(10px,1.5vw,22px);font-size:.9375rem;color:var(--mute)}
+.nav-links>a:not(.btn),.drop summary{color:var(--mute);text-decoration:none;cursor:pointer}
+.nav-links>a:not(.btn):hover,.drop summary:hover,.drop[open] summary{color:var(--ink)}
+.nav-links .signin{margin:0;display:flex}.nav-links .signin button{font:inherit;color:var(--mute);background:none;border:0;padding:0;cursor:pointer}.nav-links .signin button:hover{color:var(--ink)}
+.drop{position:relative}.drop summary{display:inline-flex;align-items:center;gap:2px;list-style:none}.drop summary::-webkit-details-marker,.nav-toggle summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+.drop[open] summary svg{transform:rotate(180deg)}
+.drop-panel{position:absolute;top:calc(100% + 14px);left:-14px;display:grid;min-width:230px;padding:8px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 2px 4px rgba(16,24,40,.05),0 16px 32px rgba(16,24,40,.10)}
+.drop-panel a{padding:7px 8px;border-radius:var(--r-sm);color:var(--ink);text-decoration:none}.drop-panel a:hover{background:var(--paper)}
+.nav-toggle{display:none}.nav-toggle summary{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;list-style:none}.nav-toggle[open] summary svg{display:none}.nav-toggle[open] summary::before{content:"×";font-size:1.75rem;line-height:1}
+
+
+h1{font-size:clamp(2.25rem,min(6.1vw,9.5svh),6rem);line-height:1;letter-spacing:-.038em;text-wrap:wrap}
+.lede{font-size:clamp(1.0625rem,1.45vw,1.25rem);line-height:1.45;color:var(--mute);max-width:28em}
+.note{margin-top:10px;font-size:.875rem;line-height:1.4;color:var(--mute);max-width:31.5em}
+.offer{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:10px;padding:8px 14px;background:var(--brand-50);border-radius:var(--r);font-size:.9375rem;line-height:1.3;max-width:none}
+.offer b{color:var(--brand-600);font-size:1.25rem;letter-spacing:-.02em}
+
+/* Stats: figures come from /api/public/platform-stats; the last known ones ship in the HTML */
+.stats{position:relative;order:3;overflow:hidden;padding:12px var(--gut);background:var(--ink);color:#fff}
+.stats-card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px clamp(16px,3vw,48px)}
+.stats-card li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.stats-card b{font-size:clamp(1.5rem,2.4vw,2.125rem);line-height:1.15;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats-card span{color:hsl(220,20%,78%);font-size:.875rem;line-height:1.25}
+.stats-note{margin-top:4px;max-width:none;color:hsl(220,20%,78%);font-size:.75rem;font-variant-numeric:tabular-nums}
+.stats-note::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--flash);vertical-align:.08em}
+/* Green flash: runs when a read of the live figures succeeds, and sweeps across the band (CVL-820: home.js) */
+.stats{--flash:hsl(142,72%,58%)}
+.stats.flash::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--flash);transform-origin:left;animation:sweep 1.5s cubic-bezier(.16,1,.3,1) both}
+.stats.flash b{animation:statflash 1.1s ease-out both}
+.stats.flash li:nth-child(2) b{animation-delay:.14s}.stats.flash li:nth-child(3) b{animation-delay:.28s}.stats.flash li:nth-child(4) b{animation-delay:.42s}
+.stats.flash .stats-note::before{animation:dotflash 1.1s ease-out both}
+@keyframes statflash{0%,100%{color:#fff;text-shadow:none}25%{color:var(--flash);text-shadow:0 0 18px hsla(142,72%,58%,.55)}}
+@keyframes sweep{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes dotflash{0%,100%{box-shadow:none}25%{box-shadow:0 0 0 5px hsla(142,72%,58%,.3)}}
+@media (min-width:861px){
+  .stats{display:flex;align-items:center;gap:clamp(16px,3vw,48px)}
+  .stats-card{flex:1;display:flex;justify-content:space-between;gap:clamp(16px,3vw,48px)}
+  .stats-card b{min-width:var(--room,0)}
+  .stats-note{flex:none;margin:0;padding-left:calc(clamp(16px,2vw,28px) + 14px);text-indent:-14px;white-space:nowrap;border-left:1px solid hsla(220,20%,78%,.3);line-height:1.4}
+}
+
+/* Official listings */
+.listings{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line-soft)}
+.listing{display:flex;align-items:center;gap:14px;padding:20px var(--gut);font-weight:600;font-size:1.125rem;line-height:1.25;text-decoration:none}
+.listing+.listing{border-left:1px solid var(--line-soft)}
+.listing:hover{background:var(--paper)}
+.logo{width:40px;height:40px;flex:none}.logo-wp{color:#21759B}.logo-shopify{color:#5E8E3E}.logo-chrome{color:#4285F4}
+
+.band-paper{background:var(--paper);border-block:1px solid var(--line-soft)}
+.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,96px);padding-block:clamp(48px,6vw,96px);border-top:1px solid var(--line)}
+.faq h2{font-size:clamp(1.75rem,3vw,2.625rem);line-height:1.08}
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;min-height:44px;font-size:1.125rem;font-weight:600;letter-spacing:-.01em;cursor:pointer;list-style:none}
+.faq summary:hover{color:var(--brand-500)}.faq summary svg{transition:transform .2s}.faq details[open] summary svg{transform:rotate(180deg)}
+.faq details p{padding-bottom:20px;color:var(--mute)}.faq details a{color:var(--brand-600)}
+/* Close */
+.close-edge{display:block;width:100%;height:clamp(110px,16vw,240px);margin-bottom:-1px}.e-b{fill:var(--brand-500)}.e-w{fill:var(--brand-100)}.e-l{fill:var(--leak-bar)}
+.close{background:var(--brand-500);color:#fff;padding-block:clamp(72px,11vw,168px)}
+.close h2{font-size:clamp(2.75rem,8vw,6rem);line-height:.98;letter-spacing:-.038em;max-width:13em}
+.close p{margin:clamp(16px,2vw,28px) 0 clamp(20px,2.4vw,32px);font-size:clamp(1.0625rem,1.5vw,1.3125rem);line-height:1.4}
+
+/* Footer */
+.foot{padding-block:clamp(40px,5vw,72px) 28px;font-size:.9375rem}
+.foot-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 20px}
+.foot h2{font-size:.875rem;line-height:1.3;letter-spacing:0;font-weight:600;margin-bottom:10px}
+.foot-cols a{display:block;padding:3px 0;color:var(--mute);text-decoration:none}.foot-cols a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.foot-ai{margin-top:32px;color:var(--mute);max-width:none}.foot-ai a{text-underline-offset:2px}
+.foot-base{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:.875rem}
+.foot-base a:not(.wordmark){text-underline-offset:2px}
+@media (max-width:1120px){
+  .nav-toggle{display:block;margin-left:auto}
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gut) 16px;max-height:calc(100svh - 64px);overflow:auto;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav-toggle[open]~.nav-links{display:flex}
+  /* CVL-920: menu closed, "Start free" stays in the bar, left of the menu button (a phone had no sign-up button after the first screen). */
+  .nav-toggle{order:1}
+  .nav-toggle:not([open]){margin-left:0}
+  .nav-toggle:not([open])~.nav-links{display:contents}
+  .nav-toggle:not([open])~.nav-links>:not(.btn){display:none}
+  .nav-toggle:not([open])~.nav-links>.btn{min-height:44px;margin:0 0 0 auto}
+  /* While a bar with its own sign-up button is at the foot of the screen, the top one steps aside: one blue button a screen. */
+  body:has(.stick-cta:not([hidden]),.stickybar:not(.hidden)) .nav-toggle:not([open])~.nav-links>.btn{display:none}
+  .nav-links>a,.drop summary,.nav-links .signin button{display:flex;align-items:center;min-height:44px}
+  .nav-links .btn{margin-top:8px}
+  .drop-panel{position:static;border:0;box-shadow:none;padding:0 0 6px 12px;background:none}
+}
+@media (max-width:860px){
+  .faq{grid-template-columns:minmax(0,1fr)}
+  .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats-card{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-cols>div:last-child{grid-column:1/-1}
+  .stats-card li{display:block}.stats-card b{display:block}.stats-card span{display:block;font-size:.75rem}
+}
+/* The "Start free" bar that stays on screen (compare-cta.js). Here, not in hand.css, since CVL-920: the home page has it too. */
+.stick-cta{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:8px var(--gut);background:var(--bg);border-top:1px solid var(--line)}
+.stick-cta[hidden]{display:none}.stick-cta .btn{min-height:42px}.stick-cta span{color:var(--mute);font-size:.9375rem}
+@media (max-width:640px){.stick-cta span{display:none}.stick-cta .btn{flex:1}}
+@media (max-width:359px){.nav{gap:8px}.nav-toggle:not([open])~.nav-links>.btn{padding-inline:12px}}
+@media (max-width:520px){
+  .listings{grid-template-columns:minmax(0,1fr)}.listing+.listing{border-left:0;border-top:1px solid var(--line-soft)}
+  .cta-row .btn{flex:1 1 auto;padding-inline:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* CVL-795 global components: every page below the header is built from these */
+.page,main{max-width:none;margin:0;padding:0}
+.page-hero{padding:clamp(24px,4svh,48px) var(--gut) clamp(32px,5vw,64px);max-width:1440px;margin-inline:auto}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,96px);margin-top:clamp(16px,2.4svh,28px);align-items:start}
+.hero-act>.cta-row{margin:0}.hero-act .risk{margin-top:12px}
+.hero-media img{max-width:100%;height:auto}
+.page-hero .lede{max-width:31.5em}
+.body,.row-t p,.row-v p,.sec p{color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,96px);padding-block:clamp(32px,4.5vw,64px);border-top:1px solid var(--line);align-items:start}
+.row-wide{grid-column:1/-1;min-width:0}
+.row-t>*+*,.row-v>*+*,.row-wide>*+*{margin-top:16px}
+.row-t,.row-v{min-width:0}
+.row-t h2+*{margin-top:24px}
+.row-v ul,.row-v ol,.row-t ul,.row-t ol{list-style:revert;padding-left:1.2em}
+.row-v .pts,.row-v .move{padding-left:0;list-style:none}
+.row img,.sec img{max-width:100%;height:auto}
+.sec{padding-block:clamp(32px,4.5vw,64px)}
+.sec.wrap>*+*{margin-top:16px}
+.doc{padding-bottom:clamp(48px,6vw,96px)}
+.doc article{max-width:46.5em}.doc article h2{font-size:clamp(1.5rem,2.4vw,2.125rem);line-height:1.1;letter-spacing:-.025em;margin:40px 0 12px}.doc article h3{margin:24px 0 8px}.doc article p,.doc article li{color:var(--mute)}.doc article p+p{margin-top:12px}.doc article ul,.doc article ol{list-style:revert;padding-left:1.2em;margin-top:12px}
+.proof-band{margin-bottom:0}
+@media (max-width:860px){
+  .hero-grid,.row{grid-template-columns:minmax(0,1fr)}
+  .still:not(.still-replay){overflow-x:auto}.still:not(.still-replay) img{width:760px;max-width:none}
+}
+
+/* Every first screen starts on the same left edge at the same scale, whatever the page's own rule says */
+body .page-hero.page-hero{text-align:left;max-width:1440px;margin-inline:auto;padding:clamp(24px,4svh,48px) var(--gut) clamp(32px,5vw,64px)}
+.page-hero.page-hero h1{font-size:clamp(2.25rem,min(4.4vw,7.5svh),4.25rem);line-height:1.03;margin-inline:0;max-width:none}
+.page-hero.page-hero .lede,.page-hero.page-hero .inputrow,.page-hero.page-hero p{margin-inline:0;text-align:left}
+.page-hero .cta-row,.page-hero .audit-col{justify-content:flex-start;margin-inline:0}
+.hero-act>*+*,.hero-copy>*+*{margin-top:16px}
+.hero-grid .dc,.hero-grid .still{margin-inline:0;max-width:100%}
+.doc article,.doc .legal-doc,.doc .post-layout{margin-inline:0}
+.doc{padding-top:0}
+.close .cta-row{justify-content:flex-start}.close p{max-width:36.5em}.close .risk{color:#fff;margin:14px 0 0;font-size:.875rem}.close a:not(.btn){color:#fff}
+.close{margin-top:clamp(32px,4.5vw,64px)}
+
+/* Sections keep one left edge; page-local widths and a same-named .row from older CSS must not move it */
+body main section.row-sec.row-sec{max-width:1440px;margin-inline:auto;padding-inline:var(--gut)}
+body main .row-sec>.row.row{width:auto;max-width:none;margin-inline:0;padding-inline:0}
+body[data-segment] main .doc>*{margin-inline:0}
+main details.faq{display:block;padding:0;gap:0}
+.row-t .chip,.row-v .chip{white-space:normal}
+body .close p{color:#fff}
+body main .row-sec>.row.row{font-family:var(--sans,inherit);font-size:inherit;color:inherit;line-height:inherit}
+body[data-page] .page-hero.page-hero>*{margin-inline:0}
+body[data-segment] main .sec.wrap>*{margin-inline:0}
+body main .hiw-guar .chip{white-space:normal}
+/* Phone taps: every footer link 44px tall. */
+@media (max-width:760px){.foot-cols a{display:flex;align-items:center;min-height:44px;padding:5px 0}.foot-ai a,.foot-base a{display:inline-flex;align-items:center;min-height:44px}body .demo-bar .btn,body .addr .copy-btn{min-height:44px}.nav .wordmark{min-height:44px}}

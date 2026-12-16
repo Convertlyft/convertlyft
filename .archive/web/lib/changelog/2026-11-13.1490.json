@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1490",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_ai: failedReads (new) lists this UTC month's failed automatic AI-visibility reads (YYYY-MM-DD, oldest first), and cooldown (new) says what they mean: null when none counts, else { failedOn, waiting, nextTryOn, sentence }. After a failed read the automatic check tries once more within 7 days; once that retry is used or its 7 days have passed, waiting is true and nextTryOn is the 1st of next month. GET /api/seo/ai carries failedReads too. Before, a failed read was bought again every Monday."
+  ],
+  "note": "CVL-446 #16c (#1490), migration 0461. No PAT route moved, so the fingerprint is unchanged."
+}

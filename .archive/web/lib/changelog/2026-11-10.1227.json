@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-10.1227",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_keyword_metrics: up to 1000 searches are accepted; limit (1-200, default 200) answers one page and the answer carries remaining and next for the rest, instead of refusing a list over 200.",
+    "cvl_seo_keyword_metrics: every search asked gets a row; one the provider holds nothing for has null volume, difficulty and intent, monthly [] and a reason.",
+    "cvl_seo_keyword_metrics: monthly is the most recent 12 months, oldest first; history: false leaves it out, so monthly is no longer a required field."
+  ],
+  "note": "S-B (#1227). No route moved, so the fingerprint is unchanged."
+}

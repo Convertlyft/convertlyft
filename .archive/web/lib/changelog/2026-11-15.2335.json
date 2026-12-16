@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2335",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_funnel_report and cvl_funnels_list: each step carries path_match, \"contains\" (the address contains path_contains, every step saved before) or \"section\" (that page, or any page under it, read lower case without query, fragment or trailing slash). Null on a step with no page filter, and on a stage-model stage. Additive: no key was removed or renamed, and a saved funnel's counts are the Funnels page's."
+  ],
+  "note": "CVL-821 (#2335), versioned above master's newest so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

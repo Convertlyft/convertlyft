@@ -1,0 +1,316 @@
+/* The chooser's own skin — deliberately NEUTRAL.
+
+   This page must not compete with the three candidates it is comparing, and it
+   must not flatter any one of them. So it is a plain dark instrument panel in
+   system type, using none of the three type systems and none of the three
+   palettes: no Instrument Serif, no Space Grotesk, no Schibsted Grotesk, no
+   newsprint cream, no lime, no forest. Each candidate's colours appear ONLY as
+   swatches and inside its own screenshots.
+
+   Scoped under .cvl-choose: Next 16 keeps global stylesheets mounted across
+   client navigation, so unscoped rules here would bleed into /preview/a|b|c and
+   corrupt the very thing being judged. */
+
+.cvl-choose {
+  --bg: #0b0c0d;
+  --panel: #121415;
+  --panel-2: #171a1c;
+  --line: #23262a;
+  --ink: #ececec;
+  --ink-2: #a3a8ad;
+  --ink-3: #74797e;
+  --good: #7fc79c;
+  --bad: #d9a75a;
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 44px 0 72px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cvl-choose *,
+.cvl-choose *::before,
+.cvl-choose *::after {
+  box-sizing: border-box;
+}
+.cvl-choose h1,
+.cvl-choose h2,
+.cvl-choose p,
+.cvl-choose dl,
+.cvl-choose dd,
+.cvl-choose dt,
+.cvl-choose figure {
+  margin: 0;
+  padding: 0;
+}
+.cvl-choose a {
+  color: inherit;
+}
+.cvl-choose code,
+.cvl-choose .mono,
+.cvl-choose .kick,
+.cvl-choose .tag {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.cvl-choose .hold {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3vw, 40px);
+}
+
+.cvl-choose .kick {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.cvl-choose h1 {
+  font-size: clamp(30px, 4.6vw, 50px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  margin-top: 14px;
+}
+.cvl-choose .intro {
+  color: var(--ink-2);
+  max-width: 74ch;
+  margin-top: 16px;
+}
+.cvl-choose .intro code {
+  font-size: 0.9em;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.cvl-choose .gate {
+  margin-top: 20px;
+  max-width: 92ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  border-radius: 8px;
+  padding: 13px 15px;
+}
+.cvl-choose .gate.open {
+  background: #12261c;
+  border: 1px solid #2b6146;
+  color: #8fd8b2;
+}
+.cvl-choose .gate.shut {
+  background: #241d09;
+  border: 1px solid #59481a;
+  color: #e0b356;
+}
+
+/* ── the three cards ── */
+
+.cvl-choose .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+.cvl-choose .card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+.cvl-choose .card header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+.cvl-choose .tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.cvl-choose .card h2 {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  margin-top: 10px;
+}
+.cvl-choose .card .line {
+  color: var(--ink-3);
+  font-size: 14.5px;
+  margin-top: 3px;
+}
+
+.cvl-choose .swatches {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.cvl-choose .sw {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+.cvl-choose .sw > span {
+  width: 34px;
+  height: 26px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: block;
+}
+.cvl-choose .sw em {
+  font-family: ui-monospace, monospace;
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+
+.cvl-choose .thesis {
+  color: var(--ink-2);
+  font-size: 15px;
+  margin-top: 16px;
+}
+
+.cvl-choose dl {
+  margin-top: 18px;
+  display: grid;
+  gap: 3px 0;
+  flex: 1;
+}
+.cvl-choose dt {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-top: 13px;
+}
+.cvl-choose dt.good {
+  color: var(--good);
+}
+.cvl-choose dt.bad {
+  color: var(--bad);
+}
+.cvl-choose dd {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.cvl-choose dd.mono {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.cvl-choose .open {
+  margin-top: 22px;
+  display: block;
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--bg);
+  background: var(--ink);
+  border-radius: 9px;
+  padding: 11px 14px;
+  transition: background 0.15s;
+}
+.cvl-choose .open:hover {
+  background: #ffffff;
+}
+
+/* ── matched crops ── */
+
+.cvl-choose .moment {
+  margin-top: 56px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+.cvl-choose .moment-head h2 {
+  font-size: clamp(21px, 2.4vw, 29px);
+  font-weight: 600;
+  letter-spacing: -0.026em;
+}
+.cvl-choose .moment-head p {
+  color: var(--ink-3);
+  font-size: 14.5px;
+  max-width: 82ch;
+  margin-top: 7px;
+}
+
+/* Three across so the comparison is genuinely simultaneous. Below 1080px the
+   crops become unreadable side by side, so they stack — and stacked, they are
+   still in the same order, which is the point. */
+.cvl-choose .row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+  align-items: start;
+}
+.cvl-choose .row figure {
+  min-width: 0;
+}
+.cvl-choose .row a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel-2);
+  transition: border-color 0.15s;
+}
+.cvl-choose .row a:hover {
+  border-color: #3d4348;
+}
+.cvl-choose .row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cvl-choose figcaption {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cvl-choose footer {
+  margin-top: 56px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 14.5px;
+}
+.cvl-choose footer a {
+  color: var(--good);
+}
+.cvl-choose footer code {
+  font-size: 0.9em;
+}
+
+@media (max-width: 1080px) {
+  .cvl-choose .row {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cvl-choose * {
+    transition: none !important;
+  }
+}

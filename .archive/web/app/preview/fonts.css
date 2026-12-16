@@ -1,0 +1,64 @@
+/* Self-hosted type for the three brand-direction previews (the overhaul
+   comparison, 2026-08-14). Every family here is OFL / free for commercial use
+   and served from our own origin — no CDN link, no third-party request, same
+   [removed when published: a note that named a real site or a private business detail]
+
+   Subset: latin only. Each file is the VARIABLE font, so one request covers
+   the whole weight range a direction uses.
+
+   A · Briefing   Instrument Serif (display) · Newsreader (text) · JetBrains Mono (figures)
+   B · Instrument Space Grotesk (display + text) · JetBrains Mono (figures)
+   C · Operator   Schibsted Grotesk (display + text) · Fraunces Italic (accents) · JetBrains Mono (figures)
+
+   Only ONE direction's families load per page: each preview page imports this
+   file, but the preload hints in its own layout name just its own faces. */
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/InstrumentSerif-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/InstrumentSerifItalic-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/Newsreader-latin.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/SpaceGrotesk-latin.woff2') format('woff2-variations');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('/fonts/SchibstedGrotesk-latin.woff2') format('woff2-variations');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/FrauncesItalic-latin.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-latin.woff2') format('woff2-variations');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}

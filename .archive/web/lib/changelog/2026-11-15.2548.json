@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2548",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_rank: a page of rows is now cut short of limit when the full page would pass the 25,000-token answer ceiling, where the whole answer was refused (the default call, 50 rows, was refused on a site tracking a few dozen searches on two devices). A cut page says so as a page cut by limit does: truncated is true and next_cursor continues after its last row; positions and history cover the cut page’s searches. The size is counted on the keys asked for with fields, so fields: [\"rows\"] still returns up to 50. An answer that is over the ceiling with one row is still refused whole. No field was renamed or retyped."
+  ],
+  "note": "CVL-900 (#2548), stacked on #2543, versioned above it so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

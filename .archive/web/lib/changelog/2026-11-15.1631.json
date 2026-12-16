@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.1631",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Crawl API jobs (REST /api/crawl and /api/crawl/{id}, cvl_crawl_start, and cvl_crawl_status with or without a crawl_id): queued_seconds is new and append-only — the seconds the crawl waited for a crawler slot before it started, as the crawler reported it. Absent until it is known; never removed once it is."
+  ],
+  "note": "CVL-461 S16 follow-up (#1588), versioned above master's newest (.1629) and #1584's .1630 so it sorts last. No PAT route moved, so the fingerprint is unchanged."
+}

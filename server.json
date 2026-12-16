@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.convertlyft/convertlyft",
+  "title": "Convertlyft",
+  "description": "Web analytics that shows why visitors don't buy and what to change: funnels, recordings and SEO.",
+  "version": "1.0.0",
+  "websiteUrl": "https://convertlyft.example",
+  "icons": [
+    {
+      "src": "https://convertlyft.example/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.convertlyft.example/mcp"
+    }
+  ]
+}

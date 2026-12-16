@@ -1,0 +1,18 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://convertlyft.example",
+      "service-desc": [{ "href": "https://convertlyft.example/openapi.json", "type": "application/vnd.oai.openapi+json" }],
+      "service-doc": [
+        { "href": "https://convertlyft.example/developers", "type": "text/html" },
+        { "href": "https://convertlyft.example/llms-full.txt", "type": "text/plain" }
+      ],
+      "service-meta": [{ "href": "https://convertlyft.example/.well-known/convertlyft-capabilities.json", "type": "application/json" }]
+    },
+    {
+      "anchor": "https://mcp.convertlyft.example/mcp",
+      "service-desc": [{ "href": "https://convertlyft.example/.well-known/mcp/server-card.json", "type": "application/mcp-server-card+json" }],
+      "service-doc": [{ "href": "https://convertlyft.example/developers", "type": "text/html" }]
+    }
+  ]
+}

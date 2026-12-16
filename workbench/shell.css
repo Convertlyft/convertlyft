@@ -1,0 +1,181 @@
+/* Tokens, base and the admin shell. Colours, type and corners are the app's
+   Daylight tokens (apps/web/src/shared-theme/themePrimitives.jsx and lookC.js on
+   master). Three values have no token there and are derived here: --line-soft in
+   dark (the app has one dark hairline), --veil (the dimmer behind the visits
+   sheet) and the chart series (the app charts one series at a time). */
+
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/SchibstedGrotesk-var.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('fonts/JetBrainsMono-var.woff2') format('woff2'); }
+
+:root {
+  color-scheme: light dark; /* the theme switch (app.js) sets data-theme: light or dark; none follows the device */
+  --bg: light-dark(hsl(210 20% 99%), hsl(220 25% 7%));
+  --paper: light-dark(#fff, hsl(220 20% 10%));
+  --inset: light-dark(hsl(220 35% 97%), hsl(220 30% 5%));
+  --line: light-dark(hsl(220 15% 86%), hsl(220 12% 20%));
+  --line-soft: light-dark(hsl(220 15% 92%), hsl(220 12% 15%));
+  --ink: light-dark(hsl(220 30% 10%), hsl(220 30% 94%));
+  --mute: light-dark(hsl(220 12% 36%), hsl(220 15% 72%));
+  --faint: light-dark(hsl(220 10% 46%), hsl(220 12% 60%));
+  --brand: light-dark(hsl(210 98% 42%), hsl(210 98% 55%));
+  --brand-ink: light-dark(hsl(210 98% 34%), hsl(210 100% 65%));
+  --brand-bright: light-dark(hsl(210 98% 48%), hsl(210 98% 55%));
+  --brand-wash: light-dark(hsl(210 100% 95%), hsl(210 55% 14%));
+  --brand-line: light-dark(hsl(210 100% 90%), hsl(210 45% 26%));
+  --win: light-dark(hsl(120 59% 30%), hsl(120 44% 53%));
+  --leak: light-dark(hsl(45 91% 25%), hsl(45 90% 55%));
+  --broken: light-dark(hsl(0 90% 30%), hsl(0 90% 60%));
+  --hover: light-dark(hsl(220 15% 86% / 0.2), hsl(220 12% 36% / 0.2));
+  --veil: light-dark(hsl(220 30% 10% / 0.3), hsl(220 40% 2% / 0.6));
+  --lift: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px rgb(16 24 40 / 0.06);
+  /* Chart series: blue, copper, violet, magenta. No green, amber or red, because
+     those mean passed, warning and broken here (the old teal read as green).
+     Checked with the dataviz palette validator, all pairs, on white and on the
+     dark paper: every pair separates for colour-blind readers (worst deutan
+     ΔE 9.9 light, 8.1 dark), every colour is at least 3:1 on its surface, and
+     copper stays at least ΔE 15 from the green, amber and red of each mode. */
+  --s1: light-dark(#2a78d6, #3987e5); --s2: light-dark(#d2652a, #a85f2c); --s3: light-dark(#5f24cb, #8347cf); --s4: light-dark(#9a4c95, #c1008c);
+  --s-other: light-dark(hsl(220 10% 56%), hsl(220 10% 52%));
+  --sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, 'Segoe UI', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
+  --r: 6px;
+  --r-sm: 4px;
+  --bar-h: 52px;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; --lift: 0 1px 2px hsl(220 40% 2% / 0.55), 0 8px 24px hsl(220 40% 2% / 0.45); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lift: 0 1px 2px hsl(220 40% 2% / 0.55), 0 8px 24px hsl(220 40% 2% / 0.45); } }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+html { -webkit-text-size-adjust: 100%; }
+/* The page is its own size container: with the side pane open, the layout follows the width left, not the window's. */
+body { container-type: inline-size; margin: 0; background: var(--bg); color: var(--ink); font: 400 0.875rem/1.5 var(--sans); caret-color: var(--brand); }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+[hidden] { display: none !important; }
+::selection { background: var(--brand-line); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; border-radius: var(--r-sm); }
+
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.faint { color: var(--faint); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- controls shared by the shell and the workbench ---- */
+.ctl { height: 32px; padding: 0 10px; border: 1px solid var(--faint); border-radius: var(--r); background: var(--paper); color: var(--ink); font-size: 0.8125rem; transition: border-color 0.15s; }
+.ctl:hover { border-color: var(--mute); }
+select.ctl { appearance: none; padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8194' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; background-size: 14px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); color: var(--mute); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+.btn:hover:not(:disabled) { color: var(--ink); border-color: var(--faint); }
+.btn:active:not(:disabled) { background: var(--inset); }
+.btn:disabled { opacity: 0.5; }
+.btn-quiet { border-color: transparent; background: transparent; }
+.btn-quiet:hover:not(:disabled) { border-color: transparent; background: var(--hover); }
+.iconbtn { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border: 0; border-radius: var(--r); background: transparent; color: var(--mute); transition: background-color 0.15s, color 0.15s; }
+.iconbtn:hover { background: var(--hover); color: var(--ink); }
+.linkbtn { padding: 0; border: 0; background: transparent; color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.linkbtn:hover { color: var(--brand-ink); }
+
+/* ---- the showcase note: outside the product, dashed like every demo label ---- */
+.note { border-bottom: 1px dashed var(--faint); background: var(--inset); font-size: 0.8125rem; color: var(--mute); }
+.note summary { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 16px; cursor: pointer; list-style: none; }
+.note summary::-webkit-details-marker { display: none; }
+.flag-draft { display: inline-block; margin-right: 6px; padding: 0 5px; border: 1px dashed var(--faint); border-radius: var(--r-sm); color: var(--mute); font: 600 0.6875rem/1.45 var(--mono); }
+/* Live data wears a solid brand edge: it is the real thing, not a demo. Not green: green means passed. */
+.pill-sample.is-live { border-style: solid; border-color: var(--brand); color: var(--ink); }
+.pill-sample { flex: none; padding: 4px 8px; border: 1px dashed var(--faint); border-radius: 999px; background: var(--paper); color: var(--mute); font: 600 0.6875rem/1 var(--mono); white-space: nowrap; }
+.note-more { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--brand); font-weight: 600; white-space: nowrap; }
+.note-more .i { transition: transform 0.15s; }
+.note[open] .note-more .i { transform: rotate(90deg); }
+.note-wrap { position: relative; }
+.note-wrap .note summary { padding-right: 48px; }
+.note-x { position: absolute; top: 2px; right: 8px; }
+.note-wrap .note-x { width: 32px; height: 32px; }
+.help-btn { border: 1px solid var(--line); font-weight: 600; }
+.note-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px 40px; max-width: 1080px; padding: 10px 16px 20px; }
+.note-body h2 { margin-bottom: 8px; color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+.note-body ol { display: grid; gap: 6px; counter-reset: step; }
+.note-body ol li { position: relative; max-width: 70ch; padding-left: 24px; counter-increment: step; }
+.note-body ol li::before { content: counter(step); position: absolute; left: 0; color: var(--faint); font: 600 0.75rem/1.75 var(--mono); }
+.note-body strong { color: var(--ink); font-weight: 600; }
+.note-body kbd { padding: 0 5px; border: 1px solid var(--faint); border-radius: var(--r-sm); background: var(--paper); color: var(--ink); font: 0.75rem var(--mono); }
+.skip { position: absolute; top: -100px; left: 8px; z-index: 60; }
+.skip:focus { top: 8px; }
+.note-body code { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--paper); color: var(--ink); font: 0.75rem var(--mono); white-space: nowrap; }
+.note-foot { max-width: 70ch; margin-top: 10px; color: var(--faint); }
+.presets { display: grid; gap: 6px; }
+.presets a { color: var(--brand); font-weight: 600; text-underline-offset: 3px; }
+.presets a:hover { color: var(--brand-ink); }
+
+/* ---- the bar ---- */
+.appbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 8px; min-width: 0; height: var(--bar-h); padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.appbar-title { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+.appbar-right { display: flex; flex: none; align-items: center; gap: 16px; margin-left: auto; }
+/* What is on screen and how it was read: "Fernhill Bikes · 14 to 20 Nov · 1.1 s", or "Reading…". */
+.readstate { flex: 1; min-width: 0; overflow: hidden; color: var(--mute); font-size: 0.75rem; text-overflow: ellipsis; white-space: nowrap; }
+.zone { display: flex; align-items: center; gap: 8px; color: var(--mute); font-size: 0.8125rem; white-space: nowrap; }
+
+/* ---- the terminal link: a bar button and the panel under it ---- */
+.link-btn { gap: 8px; }
+.link-btn.is-on { color: var(--ink); }
+.link-dot { flex: none; width: 8px; height: 8px; border: 1.5px solid var(--faint); border-radius: 50%; }
+.link-btn.is-on .link-dot, .link-dot.is-on { border-color: var(--win); background: var(--win); }
+.linkpop { position: fixed; inset: auto; width: min(440px, calc(100vw - 16px)); max-height: min(560px, calc(100dvh - 80px)); margin: 0; padding: 14px 16px 16px; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); color: var(--ink); box-shadow: var(--lift); font-size: 0.8125rem; }
+.linkpop h2 { margin-bottom: 6px; font-size: 0.875rem; font-weight: 600; }
+.linkpop h3 { margin: 16px 0 6px; font-size: 0.75rem; font-weight: 600; color: var(--mute); }
+.linkpop p { max-width: 60ch; color: var(--mute); }
+.link-state { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--ink); font-weight: 600; }
+.cmd { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; }
+.cmd code { flex: 1; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--inset); font: 0.75rem/1.5 var(--mono); overflow-wrap: anywhere; user-select: all; }
+.log { display: grid; gap: 1px; }
+.log button { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 5px 8px; border: 0; border-radius: var(--r-sm); background: transparent; font-size: 0.8125rem; text-align: left; }
+.log button:hover, .log button:focus-visible { outline: none; background: var(--brand-wash); color: var(--brand-ink); }
+.log .num { flex: none; color: var(--faint); font-size: 0.6875rem; }
+.log span:last-child { overflow-wrap: anywhere; }
+.log li { display: flex; align-items: baseline; gap: 4px; }
+.log .log-who { flex: none; color: var(--mute); font-size: 0.6875rem; }
+.log .log-save { flex: none; width: auto; color: var(--mute); font-size: 0.75rem; }
+.link-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+/* Half a laptop screen (or the width left beside the side pane): the labels that only repeat a control go first. */
+@container (max-width: 1099px) {
+  .zone span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .appbar-right { gap: 8px; }
+}
+@container (max-width: 899px) {
+  .appbar-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* With Ask, Terminal and Notebook in the bar, the time zone takes what is left, so the bar never runs past the screen. */
+  .appbar-right { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+  .zone { flex: 0 1 auto; min-width: 72px; }
+  .zone .ctl { width: 100%; min-width: 0; }
+}
+/* A phone: the bar takes two rows, the buttons on the second. */
+@container (max-width: 719px) {
+  .appbar { flex-wrap: wrap; row-gap: 6px; height: auto; min-height: var(--bar-h); padding: 6px 12px; }
+  .note-line { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .note-body { grid-template-columns: minmax(0, 1fr); }
+  #link-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .link-btn { padding: 0 10px; }
+  .ctl, .btn { height: 40px; }
+  .iconbtn { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Key tips (keys.js): badges over the screen after a tap of Alt, and the numbered lists S, R and G open. */
+.tips { position: fixed; inset: 0; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; pointer-events: none; }
+.keytip { position: fixed; padding: 2px 5px; border-radius: var(--r-sm); background: var(--ink); color: var(--paper); font: 600 0.6875rem/1.2 var(--mono); box-shadow: var(--lift); }
+.tips-bar, .tips-list { position: fixed; left: 50%; transform: translateX(-50%); border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); box-shadow: var(--lift); }
+.tips-bar { bottom: 40px; padding: 4px 12px; color: var(--mute); font-size: 0.8125rem; }
+.tips-list { top: 64px; width: min(360px, 92vw); max-height: 70vh; overflow: auto; padding: 4px; pointer-events: auto; }
+.tips-head { padding: 6px 8px; color: var(--mute); font-size: 0.8125rem; }
+.tips-row { display: flex; gap: 10px; align-items: center; width: 100%; padding: 5px 8px; border: 0; border-radius: var(--r-sm); background: none; text-align: left; }
+.tips-row:hover { background: var(--hover); }
+.tips-row[aria-current] { font-weight: 600; color: var(--brand-ink); }
+.tips-row kbd { min-width: 20px; padding: 0 5px; border: 1px solid var(--faint); border-radius: var(--r-sm); font: 0.75rem var(--mono); text-align: center; }

@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1415",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Paid tools' dry runs (dry_run: true): today.used_percent (new, number 0–100) — the share of today's paid-data limit this site has used. Sent under both pricing models; under Pricing v2, where every credit field is null, it is the one figure that says how much of today is used. The same value cvl_whoami already sends. Field names and types are otherwise unchanged."
+  ],
+  "note": "CVL-401 D22 (#1415). No route moved, so the fingerprint is unchanged."
+}

@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2477",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_set_site_context (new, write, seo:write): changes what the site’s owner wrote about the site in SEO › Settings: overview, market, goal, positioning, writing and rivals. Without confirm it is a preview: nothing is saved, and each changed field is answered as it is (before) and as it would be (after). With confirm: true it saves, and only for a seat allowed to change SEO settings. Only the fields given change; an empty string clears one; a field holds up to 2,000 characters. Show the owner the preview and save only after they agree. Also POST /api/tools/cvl_set_site_context."
+  ],
+  "note": "CVL-878 slice B (#2477), versioned above the newest so it sorts last. The tool is appended at the end of the published list. No PAT route moved, so the fingerprint is unchanged."
+}

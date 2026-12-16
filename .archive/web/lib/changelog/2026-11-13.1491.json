@@ -1,0 +1,11 @@
+{
+  "version": "2026-11-13.1491",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_crawl_start: balance and balance_after_max are now always null. max_credits, pages_left_this_month and pages_today are unchanged.",
+    "Pricing v2, every tool on REST (/api/tools/<name>): credit- and dollar-named keys are null, as on MCP (the archived tools, cvl_whoami among them, sent them unscrubbed on REST). A refusal's details are scrubbed the same way.",
+    "Pricing v2, all tools on every door: keys ending in usd (costUsd, cost_usd, capUsd, spentTodayUsd, ...) and a key named cost are now null too, beside the credit keys (owner: no dollar figure reaches an owner under v2).",
+    "Research tools (cvl_seo_keyword_metrics and the rest): a budget_exceeded refusal for a lookup that would only go past today's limit now says so (\"This lookup would go past today's limit for paid search data, so nothing was bought. A smaller one may fit, or it comes back at midnight, site time.\"); \"This site has used today's limit\" is kept for when it is used."
+  ],
+  "note": "CVL-446 #7b (#1491), stacked on #1485: under Pricing v2 no credit or dollar figure reaches an owner or agent on any door (MCP, REST, Ask, the SEO room's server); CVL-448 (a) (#1471) already keeps credits off the screens in both modes. No PAT route moved, so the fingerprint is unchanged."
+}

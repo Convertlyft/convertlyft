@@ -1,0 +1,53 @@
+# Source is source, whatever a stray byte says.
+#
+# CVL-96: one control character inside a string literal made
+# packages/db/src/seo-rank.ts a BINARY file to git — `git show --stat`
+# reported "Bin 0 -> 8111 bytes" and `git diff` printed nothing, so a module
+# holding a spend ceiling and an idempotency pattern went through review with
+# its contents invisible. The byte is gone, but the class of failure is not:
+# any file git's heuristic misjudges silently opts itself out of every
+# diff-based review this repo runs.
+#
+# `diff` alone (no `text`) is deliberate: it forces a TEXTUAL diff without
+# turning on end-of-line normalisation, which on a Windows checkout would
+# rewrite every file in the tree.
+*.ts   diff
+*.tsx  diff
+*.js   diff
+*.mjs  diff
+*.sql  diff
+*.md   diff
+*.json diff
+*.css  diff
+*.py   diff
+
+# CVL-214: the three committed tracker artifacts are build OUTPUT, byte-compared
+# against a fresh esbuild run by CI and by 306-artifact-drift-gate. esbuild
+# writes LF; with core.autocrlf a Windows checkout rewrites them to CRLF and the
+# comparison then fails on every line of a file nobody touched.
+#
+# `-text` opts these three OUT of end-of-line translation specifically — the
+# narrow version of what the note above declines to do repo-wide. What is
+# committed is what is checked out is what the build produces, on every platform.
+apps/web/public/tracker.js -text
+apps/web/public/heatmap.js -text
+
+# [removed when published: a note that named a real site or a private business detail]
+# fail on Linux with `bad interpreter: ...^M` — and these two are the update path
+# and the cron wrapper, so that failure would take every scheduled job with it.
+# `eol=lf` pins the checkout regardless of core.autocrlf.
+
+# CVL-99: score.py's golden-file test compares committed bytes and a
+# pre-computed sha256 against what it reads at test time. Same failure shape
+# as CVL-214's tracker artifacts above — a Windows checkout with
+# core.autocrlf rewrites these to CRLF and the byte/hash comparison then
+# fails on a file nobody touched.
+.claude/skills/cvl-seo-operator/tools/tests/fixtures/score-golden.json -text
+.claude/skills/cvl-seo-operator/tools/tests/fixtures/score-golden.expected.json -text
+
+# CVL-148: the verdict-mode regression gate compares committed payload BYTES.
+# Same failure shape as the score golden above - a Windows checkout with
+# core.autocrlf rewrites these and the byte comparison then fails on files
+# nobody touched.
+.claude/skills/cvl-seo-operator/tools/tests/fixtures/verdict-modes/cases.json -text
+.claude/skills/cvl-seo-operator/tools/tests/fixtures/verdict-modes/golden.json -text

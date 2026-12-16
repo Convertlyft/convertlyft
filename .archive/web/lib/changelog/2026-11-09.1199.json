@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-09.1199",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_overview is new (read; reports:read): how Google search is doing, as the SEO room's Overview shows it. answer (one sentence), site_type, search_console (connected, waiting, no_property, reconnect, not_connected), window {from, to, days, basis: search_console | last_28_days}, search {from, to, clicks, impressions, prev_clicks, prev_impressions} or null, from_search {visits, results, prev_visits, prev_results, tracked, result_word}, pages {measure: clicks | impressions} or null, up and down (top 3 each: {page, now, before, change}). Measured from Search Console and the site's own tag; no arguments; buys nothing.",
+    "cvl_seo_overview also returns moves: the next 3 moves, one per page, ranked by measured numbers only (Google views x how often the page converts; no modelled click gain). Each: {kind: snippet | push | recover | indexed, page, query or null, position or null, views, clicks or null, lost or null, rate {results, visits, estimated}, ranked_by: google_views_x_page_conversion | google_views (too few results recorded), lever, facts, action}. lever, facts and action are the room's own words; facts carry their denominators."
+  ],
+  "note": "CVL-388 S25 (grill Q27). Versioned above every served pin (2026-11-07.1141 served). Appended to route-lock."
+}

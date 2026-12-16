@@ -1,0 +1,1160 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   DIRECTION B · "THE INSTRUMENT"
+   Candidate identity for the 2026-08-14 brand overhaul.
+
+   THE ARGUMENT. Keep dark — the owner's 2026-08-12 decision that dark is THE
+   brand look was not wrong, it was under-executed. The incumbent's problem is
+   not darkness, it is that #0d1520 navy with a #35b287 mint accent is the most
+   copied palette in developer tooling, so the site reads as the eleventh
+   entrant in a category the pitch deck argues we are not in.
+
+   So: go colder and denser than the neighbourhood instead of warmer than it.
+   True near-black rather than navy. A visible measurement rail down the page.
+   Hairlines as structure rather than as card borders. Every figure in tabular
+   mono with tick marks under the bars. One high-chroma signal accent — lime,
+   which nobody in analytics owns, and which reads as instrumentation rather
+   than as money.
+
+   THE ONE BIG MOVE: the receipts section renders as a passing test report.
+   Those guarantees genuinely are enforced by tests and code paths, so showing
+   them the way a test runner shows them is both the most honest and the most
+   unusual presentation available — and it is a form no competitor can copy
+   without having the tests.
+
+   SCOPING. Global stylesheets stay mounted across client navigation in Next 16
+   (node_modules/next/dist/docs/01-app/01-getting-started/11-css.md), so every
+   rule here is scoped under .cvl-inst or it would bleed into candidates A / C.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.cvl-inst {
+  /* Near-black, not navy. #08090A has no hue to date it. */
+  --void: #08090a;
+  --pane: #0f1113;
+  --pane-2: #15181b;
+  --pane-3: #1c2023;
+  --hair: #22262a;
+  --hair-2: #2f3439;
+  --ink: #f2f4f5;
+  --ink-2: #949a9f;
+  --ink-3: #61686d;
+
+  /* The signal. Lime is the accent AND the "lift" semantic — in an instrument
+     the accent IS the reading, so splitting them would be incoherent. Ink on
+     lime must be the void: white fails badly on this chroma. */
+  --signal: #c3f24a;
+  --signal-dim: #8fb534;
+  --signal-ink: #0a0f02;
+  --signal-wash: #1b2109;
+
+  --leak: #f2a83b;
+  --leak-wash: #2a1f08;
+  --broken: #ff6b5e;
+  --broken-wash: #2b1210;
+
+  --sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --rail: 58px;
+  --gutter: clamp(18px, 3.4vw, 44px);
+  --max: 1440px;
+
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.cvl-inst *,
+.cvl-inst *::before,
+.cvl-inst *::after {
+  box-sizing: border-box;
+}
+.cvl-inst p,
+.cvl-inst h1,
+.cvl-inst h2,
+.cvl-inst h3,
+.cvl-inst ul,
+.cvl-inst ol,
+.cvl-inst figure {
+  margin: 0;
+  padding: 0;
+}
+.cvl-inst ul,
+.cvl-inst ol {
+  list-style: none;
+}
+.cvl-inst a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Every numeral on this page is tabular. An instrument whose digits shift
+   width when the value changes is a broken instrument. */
+.cvl-inst .mono,
+.cvl-inst .m,
+.cvl-inst .big,
+.cvl-inst code {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.cvl-inst .m {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 1;
+}
+.cvl-inst .m-sig {
+  color: var(--signal);
+}
+.cvl-inst .m-ink {
+  color: var(--ink);
+}
+
+/* ═════════════════════ THE RAIL ═════════════════════
+   A hairline runs the full height of the page with each section's index
+   pinned to it. This is the identity device: it makes the page read as one
+   continuous instrument scale rather than as the incumbent's stack of
+   equally-weighted cards. */
+
+.cvl-inst .wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.cvl-inst section.blk {
+  position: relative;
+  border-top: 1px solid var(--hair);
+  padding: clamp(40px, 5.5vw, 84px) 0;
+}
+.cvl-inst .blk-in {
+  padding-left: var(--rail);
+  position: relative;
+}
+/* The rail itself, and the index sitting on it. */
+.cvl-inst .blk-in::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 0;
+  width: 1px;
+  background: var(--hair);
+}
+.cvl-inst .idx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--signal);
+  background: var(--void);
+  padding: 0 8px 8px 0;
+}
+.cvl-inst .idx::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 14px;
+  height: 1px;
+  background: var(--signal);
+}
+
+.cvl-inst .blk h2 {
+  font-size: clamp(28px, 3.7vw, 46px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.cvl-inst .lead {
+  font-size: clamp(16.5px, 1.2vw, 18.5px);
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 66ch;
+  margin-top: 16px;
+}
+
+/* ═════════════════════ CHROME ═════════════════════ */
+
+.cvl-inst .chrome {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(8, 9, 10, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hair);
+}
+.cvl-inst .chrome-in {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 60px;
+}
+.cvl-inst .brandmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.cvl-inst .brandmark svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex: none;
+}
+.cvl-inst .brandmark .word {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.cvl-inst .chrome .spacer {
+  flex: 1;
+}
+.cvl-inst .navlink {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.cvl-inst .navlink:hover {
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+/* ═════════════════════ HERO ═════════════════════ */
+
+.cvl-inst .hero {
+  position: relative;
+  padding: clamp(48px, 7vw, 108px) 0 clamp(36px, 4.6vw, 66px);
+}
+/* A measurement grid, barely there. Depth without decoration — the incumbent
+   page is completely flat, which is why nothing on it reads as engineered. */
+.cvl-inst .hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, var(--hair) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hair) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(120% 80% at 18% 0%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(120% 80% at 18% 0%, #000 0%, transparent 72%);
+  opacity: 0.65;
+}
+.cvl-inst .hero-in {
+  position: relative;
+}
+.cvl-inst .hero h1 {
+  font-size: clamp(38px, 6.6vw, 88px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.042em;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.cvl-inst .hero h1 span {
+  color: var(--signal);
+}
+.cvl-inst .hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 3.4vw, 60px);
+  margin-top: clamp(26px, 3.2vw, 44px);
+  align-items: start;
+}
+.cvl-inst .sub {
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+.cvl-inst .sub strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.cvl-inst .kv {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.cvl-inst .pill {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border: 1px solid var(--hair-2);
+  padding: 5px 9px;
+  border-radius: 2px;
+}
+
+/* ── capture ── */
+.cvl-inst .capture {
+  border: 1px solid var(--hair-2);
+  background: var(--pane);
+  padding: clamp(16px, 1.8vw, 24px);
+  border-radius: 3px;
+}
+.cvl-inst .capture > .m {
+  display: block;
+  margin-bottom: 11px;
+}
+.cvl-inst .caprow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cvl-inst input[type='email'] {
+  flex: 1 1 190px;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--void);
+  border: 1px solid var(--hair-2);
+  border-radius: 2px;
+  padding: 11px 13px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.cvl-inst input[type='email']::placeholder {
+  color: var(--ink-3);
+}
+.cvl-inst input[type='email']:focus {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px var(--signal-wash);
+}
+.cvl-inst input[type='email']:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 40px var(--void) inset;
+}
+.cvl-inst button.go {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--signal-ink);
+  background: var(--signal);
+  border: 1px solid var(--signal);
+  border-radius: 2px;
+  padding: 11px 18px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.cvl-inst button.go:hover:not(:disabled) {
+  background: #d3ff62;
+  box-shadow: 0 0 24px -6px var(--signal-dim);
+}
+.cvl-inst button.go:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.cvl-inst .fine {
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+  color: var(--ink-3);
+  margin-top: 11px;
+}
+.cvl-inst .msg {
+  font-family: var(--mono);
+  font-size: 11px;
+  margin-top: 9px;
+  color: var(--signal);
+}
+.cvl-inst .msg.bad {
+  color: var(--broken);
+}
+
+/* ═════════════════════ THE READOUT (specimen briefing) ═════════════════════ */
+
+.cvl-inst .readout {
+  margin-top: clamp(30px, 3.6vw, 52px);
+  border: 1px solid var(--hair-2);
+  border-radius: 3px;
+  background: var(--pane);
+  overflow: hidden;
+}
+.cvl-inst .readout-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  background: var(--pane-2);
+  border-bottom: 1px solid var(--hair-2);
+}
+.cvl-inst .readout-head .spacer {
+  flex: 1;
+}
+.cvl-inst .tag {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 7px;
+  border-radius: 2px;
+  border: 1px solid var(--hair-2);
+  color: var(--ink-3);
+}
+.cvl-inst .rows {
+  display: grid;
+}
+.cvl-inst .row {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--hair);
+  align-items: start;
+}
+.cvl-inst .row:last-child {
+  border-bottom: 0;
+}
+.cvl-inst .kind {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cvl-inst .kind::before {
+  content: '';
+  width: 3px;
+  height: 12px;
+  flex: none;
+  background: currentColor;
+}
+.cvl-inst .kind.lift {
+  color: var(--signal);
+}
+.cvl-inst .kind.leak {
+  color: var(--leak);
+}
+.cvl-inst .kind.broken {
+  color: var(--broken);
+}
+.cvl-inst .kind.quiet {
+  color: var(--ink-3);
+}
+.cvl-inst .row p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.cvl-inst .row code {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+.cvl-inst .readout-foot {
+  padding: 13px 16px;
+  background: var(--pane-2);
+  border-top: 1px solid var(--hair-2);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* ═════════════════════ GAUGES ═════════════════════ */
+
+/* Hairline grids draw their rules on the CHILDREN, never as a container
+   background showing through 1px gaps. With `auto-fit` the gap technique fills
+   every unoccupied track with the rule colour, so a 6-item row of 4 columns
+   renders two large empty panels — which is exactly what it did before this
+   was fixed. Child borders simply do not exist where there is no child. */
+.cvl-inst .gauges,
+.cvl-inst .grid-s,
+.cvl-inst .steps,
+.cvl-inst .hz {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--hair);
+  border-left: 1px solid var(--hair);
+  margin-top: clamp(22px, 2.6vw, 34px);
+}
+.cvl-inst .gauge,
+.cvl-inst .surf,
+.cvl-inst .stp,
+.cvl-inst .hz > div {
+  background: var(--void);
+  border-right: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.cvl-inst .gauges {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.cvl-inst .gauge {
+  padding: 20px 20px 18px;
+}
+.cvl-inst .big {
+  display: block;
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.cvl-inst .big u {
+  text-decoration: none;
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  margin-left: 3px;
+}
+.cvl-inst .gauge.sig .big {
+  color: var(--signal);
+}
+.cvl-inst .gauge p {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin-top: 12px;
+}
+.cvl-inst .src {
+  display: block;
+  margin-top: 9px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.65;
+  letter-spacing: 0.03em;
+  color: var(--ink-3);
+  overflow-wrap: break-word;
+}
+.cvl-inst .cls {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 3px 6px;
+  border-radius: 2px;
+  margin-bottom: 11px;
+}
+.cvl-inst .cls.measured {
+  color: var(--signal);
+  background: var(--signal-wash);
+}
+.cvl-inst .cls.indexed {
+  color: var(--leak);
+  background: var(--leak-wash);
+}
+
+/* ═════════════════════ TEST REPORT (receipts) ═════════════════════
+   The identity move. These guarantees are enforced by code and tests, so they
+   are shown the way a runner shows them. Monospaced, fixed gutters, a PASS
+   token in signal lime, the enforcing file as the subject line. */
+
+.cvl-inst .report {
+  margin-top: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--hair-2);
+  border-radius: 3px;
+  background: var(--pane);
+  overflow: hidden;
+}
+.cvl-inst .report-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--pane-2);
+  border-bottom: 1px solid var(--hair-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.cvl-inst .report-head .spacer {
+  flex: 1;
+}
+.cvl-inst .report-head b {
+  color: var(--signal);
+  font-weight: 700;
+}
+.cvl-inst .tline {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 14px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--hair);
+}
+.cvl-inst .tline:last-child {
+  border-bottom: 0;
+}
+.cvl-inst .tline:hover {
+  background: var(--pane-2);
+}
+.cvl-inst .pass {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--signal-ink);
+  background: var(--signal);
+  border-radius: 2px;
+  padding: 3px 0;
+  text-align: center;
+  height: 19px;
+  margin-top: 2px;
+}
+.cvl-inst .tfile {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+}
+.cvl-inst .tclaim {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-top: 6px;
+}
+
+/* ═════════════════════ SURFACES ═════════════════════ */
+
+.cvl-inst .grid-s {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.cvl-inst .surf {
+  padding: 22px 22px 24px;
+}
+.cvl-inst .surf-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.cvl-inst .surf h3 {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.cvl-inst .surf code {
+  font-size: 10.5px;
+  color: var(--ink-3);
+  letter-spacing: 0.03em;
+}
+.cvl-inst .surf p {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+/* A limitation is a spec line, not fine print. */
+.cvl-inst .lim {
+  margin-top: 12px;
+  border-top: 1px solid var(--hair);
+  padding-top: 11px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.cvl-inst .lim b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--leak);
+  margin-bottom: 5px;
+}
+.cvl-inst .grp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(26px, 3vw, 38px) 0 0;
+}
+.cvl-inst .grp::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--hair);
+}
+
+/* ═════════════════════ LEDGER ═════════════════════ */
+
+.cvl-inst .cmp {
+  margin-top: clamp(22px, 2.6vw, 34px);
+  border: 1px solid var(--hair);
+}
+.cvl-inst .crow {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.62fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(12px, 2vw, 32px);
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--hair);
+  align-items: baseline;
+}
+.cvl-inst .crow:last-child {
+  border-bottom: 0;
+}
+.cvl-inst .crow.head {
+  background: var(--pane-2);
+  padding: 11px 20px;
+}
+.cvl-inst .cstage {
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.cvl-inst .cusual {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.cvl-inst .cours {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.cvl-inst .soon {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--leak);
+  border: 1px solid var(--leak);
+  border-radius: 2px;
+  padding: 2px 5px;
+  margin-left: 7px;
+  white-space: nowrap;
+}
+
+/* ═════════════════════ STEPS ═════════════════════ */
+
+.cvl-inst .steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.cvl-inst .stp {
+  padding: 22px;
+}
+.cvl-inst .stp-n {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--signal);
+  display: block;
+  margin-bottom: 14px;
+}
+.cvl-inst .stp h3 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 9px;
+}
+.cvl-inst .stp h3 code {
+  font-size: 0.78em;
+  color: var(--ink-2);
+}
+.cvl-inst .stp p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.cvl-inst .snip {
+  margin-top: clamp(20px, 2.4vw, 30px);
+  background: var(--pane);
+  border: 1px solid var(--hair-2);
+  border-radius: 3px;
+  padding: 15px 17px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  white-space: pre;
+  overflow-x: auto;
+  color: var(--ink-2);
+}
+.cvl-inst .snip .t {
+  color: var(--signal);
+}
+.cvl-inst .snip .a {
+  color: var(--leak);
+}
+.cvl-inst .snip-note {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+  margin-top: 10px;
+}
+
+/* ═════════════════════ FUNNEL ═════════════════════
+   Tick marks under every track. An instrument shows its scale. */
+
+.cvl-inst .fun {
+  margin-top: clamp(22px, 2.6vw, 34px);
+  border: 1px solid var(--hair-2);
+  border-radius: 3px;
+  background: var(--pane);
+  overflow: hidden;
+}
+.cvl-inst .fun-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  background: var(--pane-2);
+  border-bottom: 1px solid var(--hair-2);
+}
+.cvl-inst .fun-head h3 {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.cvl-inst .fun-head .spacer {
+  flex: 1;
+}
+.cvl-inst .fun-body {
+  padding: 18px 16px 8px;
+}
+.cvl-inst .fr {
+  display: grid;
+  grid-template-columns: minmax(92px, 148px) minmax(0, 1fr) minmax(70px, auto);
+  gap: 14px;
+  align-items: center;
+  padding: 7px 0;
+}
+.cvl-inst .fname {
+  font-size: 15px;
+  color: var(--ink);
+}
+.cvl-inst .ftrack {
+  position: relative;
+  height: 20px;
+  background: var(--pane-3);
+  border-radius: 1px;
+}
+.cvl-inst .ftrack::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 4px;
+  background-image: linear-gradient(to right, var(--hair-2) 1px, transparent 1px);
+  background-size: 10% 100%;
+}
+.cvl-inst .fbar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--signal);
+  border-radius: 1px;
+}
+.cvl-inst .fval {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  text-align: right;
+}
+.cvl-inst .fconv {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 4px 0 8px 162px;
+}
+.cvl-inst .fun-note {
+  padding: 12px 16px;
+  border-top: 1px solid var(--hair-2);
+  background: var(--pane-2);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  color: var(--ink-3);
+}
+/* Closed gate: state it, never hide it. */
+.cvl-inst .nodata {
+  margin-top: clamp(22px, 2.6vw, 34px);
+  border: 1px solid var(--hair-2);
+  border-left: 3px solid var(--leak);
+  border-radius: 3px;
+  background: var(--leak-wash);
+  padding: clamp(20px, 2.4vw, 30px);
+}
+.cvl-inst .nodata p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 64ch;
+}
+.cvl-inst .nodata p + p {
+  margin-top: 12px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+/* ═════════════════════ PLATES ═════════════════════ */
+
+.cvl-inst .plates {
+  display: grid;
+  gap: clamp(24px, 3vw, 42px);
+  margin-top: clamp(22px, 2.6vw, 34px);
+}
+.cvl-inst figure.plate {
+  margin: 0;
+}
+.cvl-inst .frame {
+  border: 1px solid var(--hair-2);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--pane);
+}
+.cvl-inst .frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cvl-inst figcaption {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-top: 11px;
+}
+.cvl-inst figcaption p {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  flex: 1 1 380px;
+}
+
+/* ═════════════════════ HORIZON ═════════════════════ */
+
+.cvl-inst .hz {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.cvl-inst .hz > div {
+  padding: 24px;
+}
+.cvl-inst .hz h3 {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cvl-inst .hz li {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  padding: 9px 0 9px 18px;
+  border-bottom: 1px solid var(--hair);
+  position: relative;
+}
+.cvl-inst .hz li::before {
+  content: '+';
+  position: absolute;
+  left: 0;
+  color: var(--ink-3);
+}
+.cvl-inst .hz p.note {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  margin-top: 14px;
+}
+
+/* ═════════════════════ FAQ ═════════════════════ */
+
+.cvl-inst .qa {
+  margin-top: clamp(22px, 2.6vw, 34px);
+  border-top: 1px solid var(--hair);
+}
+.cvl-inst .qa > div {
+  border-bottom: 1px solid var(--hair);
+  padding: 20px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(16px, 3vw, 48px);
+}
+.cvl-inst .qa h3 {
+  font-size: 17.5px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.cvl-inst .qa p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ═════════════════════ CTA ═════════════════════ */
+
+.cvl-inst .cta {
+  border-top: 1px solid var(--hair);
+  position: relative;
+  overflow: hidden;
+}
+.cvl-inst .cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 140% at 50% 100%, var(--signal-wash) 0%, transparent 68%);
+  pointer-events: none;
+}
+.cvl-inst .cta-in {
+  position: relative;
+  padding: clamp(46px, 6vw, 92px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(26px, 4vw, 64px);
+  align-items: end;
+}
+.cvl-inst .cta h2 {
+  font-size: clamp(30px, 4.4vw, 54px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  max-width: 19ch;
+}
+.cvl-inst .cta .lead {
+  max-width: 44ch;
+}
+.cvl-inst .cta-demo {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal);
+  border-bottom: 1px solid var(--signal-dim);
+  padding-bottom: 3px;
+  margin-top: 18px;
+}
+
+/* ═════════════════════ FOOT ═════════════════════ */
+
+.cvl-inst .foot {
+  border-top: 1px solid var(--hair);
+  padding: 24px 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.cvl-inst .foot .spacer {
+  flex: 1;
+}
+
+/* ═════════════════════ RESPONSIVE ═════════════════════ */
+
+@media (max-width: 900px) {
+  .cvl-inst {
+    --rail: 34px;
+  }
+  .cvl-inst .hero-grid,
+  .cvl-inst .cta-in,
+  .cvl-inst .qa > div {
+    grid-template-columns: 1fr;
+  }
+  .cvl-inst .crow {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .cvl-inst .crow.head {
+    display: none;
+  }
+  .cvl-inst .cusual::before,
+  .cvl-inst .cours::before {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    color: var(--ink-3);
+  }
+  .cvl-inst .cusual::before {
+    content: 'Usual stack';
+  }
+  .cvl-inst .cours::before {
+    content: 'Convertlyft';
+    color: var(--signal);
+  }
+  .cvl-inst .row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .cvl-inst .fconv {
+    padding-left: 0;
+  }
+  .cvl-inst .fr {
+    grid-template-columns: minmax(80px, 106px) minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 620px) {
+  .cvl-inst {
+    font-size: 16px;
+  }
+  .cvl-inst .chrome-in {
+    gap: 12px;
+  }
+  .cvl-inst .navlink:not(.keep) {
+    display: none;
+  }
+  .cvl-inst .tline {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .cvl-inst .pass {
+    width: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cvl-inst * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-14.1579",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_server_logs is new (read, reports:read; REST GET /api/tools/cvl_seo_server_logs): what the access logs the owner uploaded in the SEO room (Pages › Server logs) say, the same read the screen shows. answer (one sentence), site, window {from, to, days, time_zone: UTC} (null with nothing uploaded), coverage, requests {googlebot, google_other} each {verified, unverified, fake} (Google's reverse-and-forward DNS check), status_mix (verified Googlebot), waste {total, hits, share, buckets: error | redirect | non-indexable | parameter, each assessed with a why when not}, orphans (pages Google asks for that no page of the latest crawl links to; assessed or why), crawl {run_id, finished_at}. With seo_log_bots on: bots (Googlebot, Bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ClaudeBot: verified, unverified, fake, and from verified requests only urls, status_mix, days, not_in_crawl), never_hit and no_page_served (indexable pages the latest crawl got that no verified Googlebot or Bingbot request asked for, and those asked for but answered only with errors or redirects, with the codes; assessed or why). No client address or raw line is stored or returned. evidence: measured."
+  ],
+  "note": "CVL-461 S49 (#1579). No PAT route moved, so the fingerprint is unchanged."
+}

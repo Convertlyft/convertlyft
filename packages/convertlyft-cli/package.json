@@ -1,0 +1,19 @@
+{
+  "name": "convertlyft",
+  "version": "0.1.0",
+  "description": "Connect your AI clients to Convertlyft: npx convertlyft init",
+  "type": "module",
+  "bin": {
+    "convertlyft": "bin/convertlyft.mjs"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Convertlyft LLC",
+  "homepage": "https://convertlyft.example/developers",
+  "license": "MIT"
+}

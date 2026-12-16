@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-13.1500",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_ai: each item in mentions gains kind (new): \"cited\" when the answer links the site's own domain (or a subdomain), \"named\" when it names the site without a link, \"neither\" otherwise. One answer each, never a ranking.",
+    "cvl_seo_ai: the monthly automatic read now asks the assistants live on the site's top 10 money searches in its own market, so mentions may carry platform \"chat_gpt\" (ChatGPT's own answer) and \"chat_gpt_web\" (GPT-5 mini with web search) with their sources. The provider's tracked prompt panel is read only for United States / English."
+  ],
+  "note": "CVL-446 #16d (#1500). No PAT route moved, so the fingerprint is unchanged."
+}

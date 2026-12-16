@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1443",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_flow steps[]: behind (new, string or null) on the search_console step — why the keyword list's Search Console data is more than 3 days old, read from the search capture that feeds it: the capture holds newer days the list takes on the next chain run; or its last run failed (with Google's error token only, when there is one); or it is current and Google publishes late. Null when the data is within 3 days, Search Console is not connected, or the search capture has never run. Other field names and types are unchanged."
+  ],
+  "note": "CVL-446 #23 (#1443). No PAT route moved, so the fingerprint is unchanged."
+}

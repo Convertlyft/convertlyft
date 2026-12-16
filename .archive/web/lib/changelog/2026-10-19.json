@@ -1,0 +1,8 @@
+{
+  "version": "2026-10-19",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "GET /api/seo/sitemaps and POST /api/seo/brief-keywords, /api/seo/issue-on-purpose and /api/seo/submit-sitemap answer a token with a 307 to /api/tools/<name>, as the other SEO mirrors do. They answered 401."
+  ],
+  "note": "CVL-388 S0b-1 (QA-008, QA-009). No route moved; the fingerprint is the 2026-10-18 one."
+}

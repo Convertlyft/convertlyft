@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1559",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todo_mark: with mark fix_claimed on a crawl to-do, while seo_todo_confirm_from_recheck and seo_recheck_v2 are on, the answer adds recheck. That is the re-check of the to-do's pages, run now. With a verdict, recheck is { taskId, counts, pageCount, checkedAt, outcome }. outcome.state is confirmed_fixed only when every page was re-read and none still shows the issue. It is fix_claimed (with fixed, of and why) when some pages still show it, were not reached, or were not all read. It is unchanged (with why) when nothing moved. With no verdict (the re-check did not finish), recheck is { taskId, outcome: { state: 'unchanged', why: 'no_verdict' }, reason }. Off, the key does not appear. Additive: no key was removed or renamed."
+  ],
+  "note": "CVL-461 S10 (#1559). No PAT route moved, so the fingerprint is unchanged."
+}

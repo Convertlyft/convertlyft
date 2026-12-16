@@ -1,0 +1,144 @@
+#!/usr/bin/env node
+// Compiles skills/*/SKILL.md (+ references) into one generated TypeScript
+// module the connect server imports.
+//
+// WHY GENERATED, NOT READ AT RUNTIME. The connect service deploys as an
+// esbuild bundle inside a Vercel function; a runtime fs.readFile of a repo
+// path reads nothing there. And locally the service runs under tsx, which
+// does not import .md. A committed .gen.ts is the one shape both runtimes
+// load — and `apps/connect-server/tests/ask-skills.test.ts` regenerates it
+// and diffs, so the commit cannot drift from the markdown it was built from.
+//
+//   node scripts/build-skills.mjs          # write the module
+//   node scripts/build-skills.mjs --check  # exit 1 if it would change
+import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const SKILLS_DIR = join(ROOT, 'skills');
+const OUT = join(ROOT, 'apps', 'connect-server', 'lib', 'ask-skills.gen.ts');
+const SOURCE = join(ROOT, 'skills-source.json');
+
+/** EOL-INVARIANT. core.autocrlf=true makes skills/** CRLF on a Windows
+ *  checkout while CI reads LF; every read is normalised so the module this
+ *  writes — and the --check byte compare — is the same on both. */
+const readLf = (file) => readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+
+/** The frontmatter block, or a loud failure naming the file. */
+function frontmatter(text, file) {
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) throw new Error(`${file}: no frontmatter block`);
+  const fields = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = line.match(/^([a-z_-]+):\s*(.*)$/i);
+    if (kv) fields[kv[1]] = kv[2].replace(/^['"]|['"]$/g, '').trim();
+  }
+  if (!fields.name) throw new Error(`${file}: frontmatter has no name`);
+  if (!fields.description) throw new Error(`${file}: frontmatter has no description`);
+  return { fields, body: m[2].trim() };
+}
+
+/**
+ * Routing phrases for the PINNED packs. Those are vendored byte for byte from
+ * Convertlyft/skills, whose frontmatter is name + description only, so the
+ * phrases Ask matches live beside the pin in skills-source.json instead.
+ */
+function pinnedRouting() {
+  if (!existsSync(SOURCE)) return {};
+  return JSON.parse(readLf(SOURCE)).routing ?? {};
+}
+
+/**
+ * Every pack Ask compiles is either PINNED (skills-source.json `packs`) or
+ * marked INTERNAL there (`internal`, with its reason — owner decision Q3-A:
+ * product-guide is Ask's own and not published). Anything else is a pack
+ * nobody declared, and it would reach production as the assistant's own
+ * instructions, so the build refuses it.
+ */
+function declaredPacks() {
+  if (!existsSync(SOURCE)) return null;
+  const manifest = JSON.parse(readLf(SOURCE));
+  return new Set([...(manifest.packs ?? []), ...Object.keys(manifest.internal ?? {})]);
+}
+
+function loadSkills() {
+  if (!existsSync(SKILLS_DIR)) return [];
+  const pinned = pinnedRouting();
+  const declared = declaredPacks();
+  const skills = [];
+  for (const entry of readdirSync(SKILLS_DIR, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const skillFile = join(SKILLS_DIR, entry.name, 'SKILL.md');
+    if (!existsSync(skillFile)) continue;
+    if (declared && !declared.has(entry.name)) {
+      throw new Error(`skills/${entry.name}: neither pinned nor marked internal in skills-source.json`);
+    }
+    const { fields, body } = frontmatter(readLf(skillFile), skillFile);
+    const references = {};
+    const refDir = join(SKILLS_DIR, entry.name, 'references');
+    if (existsSync(refDir)) {
+      for (const ref of readdirSync(refDir).filter((f) => f.endsWith('.md')).sort()) {
+        references[ref] = readLf(join(refDir, ref)).trim();
+      }
+    }
+    /**
+     * ROUTING GUIDANCE IS SERVER-SIDE SELECTION, NEVER PROMPT (T5.4).
+     *
+     * A comma-separated `routing:` line naming phrases that should select this
+     * pack. It is matched in the OWNER'S message by `skillsFromMessage` and is
+     * deliberately kept out of `skillMenu()` — the menu is a prompt, and a
+     * prompt is a request rather than a rule.
+     *
+     * Flat, like every other key here: the parser above is one regex per line,
+     * which is also why nested `metadata:` keys are discarded (side ticket S4).
+     * Nothing in this field needs nesting, so it does not wait on that fix.
+     */
+    const routing = (fields.routing ?? (pinned[fields.name] ?? []).join(','))
+      .split(',')
+      .map((phrase) => phrase.trim().toLowerCase())
+      .filter((phrase) => phrase !== '');
+    skills.push({ name: fields.name, description: fields.description, routing, body, references });
+  }
+  skills.sort((a, b) => a.name.localeCompare(b.name));
+  return skills;
+}
+
+function render(skills) {
+  return [
+    '// GENERATED by scripts/build-skills.mjs from skills/*/SKILL.md — do not edit.',
+    '// Regenerate with: node scripts/build-skills.mjs',
+    '// apps/connect-server/tests/ask-skills.test.ts fails if this drifts from the markdown.',
+    '',
+    'export interface AskSkill {',
+    '  name: string;',
+    '  /** When to load it — what the router reads. */',
+    '  description: string;',
+    '  /** Phrases that select this pack SERVER-SIDE, matched only in the',
+    '   *  message the OWNER typed. Never sent to the model — see T5.4. */',
+    '  routing: string[];',
+    '  /** The expertise itself — what the narration reads when selected. */',
+    '  body: string;',
+    '  references: Record<string, string>;',
+    '}',
+    '',
+    // CVL-651: each pack's routing list on ONE line (every pack the hand-off table names carries phrases now), so the
+    // compiled file stays under the lane's 500-line limit (ask-routes.test.ts). A placeholder swapped in after stringify: no phrase text is parsed.
+    `export const ASK_SKILLS: readonly AskSkill[] = ${JSON.stringify(skills.map((s, i) => ({ ...s, routing: `\u0000routing${i}` })), null, 2)
+      .replace(/"\\u0000routing(\d+)"/g, (_, i) => JSON.stringify(skills[Number(i)].routing))};`,
+    '',
+  ].join('\n');
+}
+
+const content = render(loadSkills());
+if (process.argv.includes('--check')) {
+  const current = existsSync(OUT) ? readLf(OUT) : '';
+  if (current !== content) {
+    console.error('ask-skills.gen.ts is stale — run: node scripts/build-skills.mjs');
+    process.exit(1);
+  }
+  console.log('ask-skills.gen.ts is in sync');
+} else {
+  writeFileSync(OUT, content);
+  console.log(`wrote ${OUT}`);
+}

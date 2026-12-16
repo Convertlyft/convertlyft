@@ -1,0 +1,19 @@
+{
+  "_comment": "Crawler issue ids Convertlyft knows about and has deliberately left without words. HAND-MAINTAINED, and deliberately independent of crawler-issues.json: the contract test compares the two lists, so a crawler release that adds an id goes red here until somebody writes copy for it or acknowledges it. Never generate this file.",
+  "blank": [
+    "ai-access-undetermined",
+    "ai-crawler-blocked-in-practice",
+    "blocked-by-directive",
+    "commoncrawl-coverage-gap",
+    "content-behind-scroll",
+    "crawl-documents-missing",
+    "crawl-missed-declared-families",
+    "crawl-rate-limited",
+    "js-dependent-content",
+    "missing-canonical",
+    "multiple-robots-tags",
+    "noindex-in-sitemap",
+    "page-capture-incomplete",
+    "robots-outside-head"
+  ]
+}

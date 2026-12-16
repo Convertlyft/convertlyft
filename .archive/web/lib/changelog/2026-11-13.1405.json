@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1405",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "MCP, workspace-scoped endpoint (/mcp/w/{workspaceId}): cvl_workspaces_list is now listed and answers there too (it was hidden). It is the read of funnel_wiring, and the skills call it first. Its answer is unchanged; no other tool or field changes."
+  ],
+  "note": "CVL-401 C14 (#1405). No route moved, so the fingerprint is unchanged."
+}

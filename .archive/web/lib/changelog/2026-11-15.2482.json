@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.2482",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "MCP: cvl_recall is now in the default tools/list (it was found only through cvl_search_tools). It reads what was already found and decided for this site: the notes Ask and the site’s owner keep. The server instructions gain one line: before advice or copy, read cvl_site_context and cvl_recall. The tool, its arguments, its answer and its scope (memory:read) are unchanged; no other tool or field changes."
+  ],
+  "note": "CVL-878 slice C (#2482), versioned above the newest so it sorts last. A listing change only: no tool added, no schema moved. No PAT route moved, so the fingerprint is unchanged."
+}

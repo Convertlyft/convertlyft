@@ -1,0 +1,9 @@
+{
+  "version": "2026-10-22",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_attribution and GET /api/reports/attribution: any of the six models in one call (models=first,last,… on the REST route; the MCP models list takes up to 6, each once), all credited from one read of the conversions and their visits. model= still answers one.",
+    "GET /api/reports/attribution answers carry a Server-Timing header (auth, read, total), so a slow report says where its time went."
+  ],
+  "note": "CVL-388 QA-012. 2026-10-21 is served (S5 deployed); other unserved lines fold in here. No route moved."
+}

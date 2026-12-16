@@ -1,0 +1,13 @@
+{
+  "version": "2026-11-13.1407",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_opportunities: a search that starts with a rival's registered name (the label before the domain suffix: hotjar.com → \"hotjar\", clarity.microsoft.com → \"microsoft\"), or with one of its subdomain words beside that name (\"clarity microsoft\"), now ranks after every other row, and its reason says so — only when that rival ranks in the top 3 for that exact search in the stored competitor data (no rank data, no move). Never moved: a search with a comparison word (alternative, vs, competitor …), a search the site tracks, lists or gets Search Console impressions for, and a rival name that is a word the site itself uses. \"microsoft clarity alternative\" keeps its score; \"visitors count\" next to visitors.now is not moved. A gap reason says how deep the check that missed the site read (\"you are not in the top 10\"), not \"the top 100\"; with no check, \"no check has found you for it\". Field names and types are unchanged.",
+    "cvl_seo_rank rows and cvl_seo_keywords rows: notFoundInTop (new, integer) — the depth of the newest check that did not find the search, 10 for a daily check and 100 for a deep one. It is the one \"not found\" field both tools share: position keeps its old value (null on cvl_seo_rank and on tracked keyword rows, 101 on untracked keyword rows).",
+    "cvl_seo_rank rows: unconfirmed (new, true when present) — the position was seen on this check only and the check before it read that deep and did not find it; the next check confirms it. checkedToOn (new, YYYY-MM-DD) — beside checkedTo: 100, the day of the depth-100 check it comes from (a daily miss carries the last deep one).",
+    "cvl_seo_rank history[].points[]: unconfirmed (new, true when present) on a position seen on one check only, missed by the check before it and by the check after it when there is one.",
+    "cvl_seo_rank positions[]: tracked (new, boolean) — whether the search is still tracked in its market. Readings of a search outlive its tracking, so the length of positions is not the tracked count.",
+    "Friction to-dos (cvl_todos_list, cvl_todo_detail, insights): a dead click on plain heading or paragraph text the tracker did not mark interactive is information, not a warning, and its body says it is most likely text selection, not a broken control. Field names and types are unchanged."
+  ],
+  "note": "CVL-399 C items 8, 9, 10 (+ CVL-401 A9 d–g); review rounds 1–2: brand demotion needs the rival in the top 3 for the exact search, no daily deep check. No route moved, so the fingerprint is unchanged."
+}

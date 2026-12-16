@@ -1,0 +1,8 @@
+[
+  {"run_id": "run-a", "scripts": ["https://cdn.shopify.com/extensions/0a1b2c/standard-actions-1.2.3.min.js", "https://cdn.shopify.com/shopifycloud/web-pixels-manager/2a3f9c/web-pixels.js", "https://shop-a.example/assets/theme.js"]},
+  {"run_id": "run-b", "scripts": ["https://cdn.shopify.com/extensions/9f8e7d/standard-actions-1.2.4.js", "https://cdn.shopify.com/shopifycloud/web-pixels-manager/11bb22/web-pixels.js", "https://shop-b.example/assets/theme.js"]},
+  {"run_id": "run-c", "scripts": ["https://cdn.shopify.com/extensions/77aa11/standard-actions-1.2.3.js", "https://www.googletagmanager.com/gtm.js"]},
+  {"run_id": "run-d", "scripts": ["https://cdn.shopify.com/extensions/33cc44/standard-actions-1.2.3.js", "https://cdn.shopify.com/shopifycloud/web-pixels-manager/9d9d9d/web-pixels.js", "//cdn.polyfill.io/v3/polyfill.min.js"]},
+  {"run_id": "run-e", "scripts": ["https://staq-cdn.com/static/js/staq-2.1.0.js", "https://cdn.polyfill.io/v3/polyfill.min.js", "https://www.googletagmanager.com/gtm.js"]},
+  {"run_id": "run-f", "scripts": ["https://staq-cdn.com/static/js/staq-2.2.0.js", "https://www.googletagmanager.com/gtm.js"]}
+]

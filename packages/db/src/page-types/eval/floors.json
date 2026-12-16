@@ -1,0 +1,41 @@
+{
+ "margin": 0.01,
+ "measuredOn": "2026-10-14",
+ "defaultFloor": 0.9,
+ "notes": {
+  "rules.booking": "measured 0/5: a known gap, not a target — the floor can only rise",
+  "search": "CVL-388 R-S5-08 (2026-10-21): measured 3/3 on the frozen snapshot after the 3 real search pages were relabelled from other (the type did not exist); floor = measured − margin"
+ },
+ "rules": {
+  "home": 0.99,
+  "category_listing": 0.899,
+  "product": 0.99,
+  "cart": 0.99,
+  "pricing": 0.99,
+  "signup": 0.99,
+  "contact": 0.323,
+  "booking": 0,
+  "service": 0.94,
+  "blog_post": 0.923,
+  "blog_index": 0.99,
+  "about": 0.99,
+  "legal": 0.79,
+  "search": 0.99
+ },
+ "combined": {
+  "home": 0.99,
+  "category_listing": 0.933,
+  "product": 0.957,
+  "cart": 0.99,
+  "pricing": 0.99,
+  "signup": 0.99,
+  "contact": 0.99,
+  "service": 0.865,
+  "blog_post": 0.99,
+  "blog_index": 0.99,
+  "about": 0.775,
+  "legal": 0.813,
+  "other": 0.99,
+  "search": 0.99
+ }
+}

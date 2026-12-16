@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "module": "esnext",
+    "target": "es2019",
+    "lib": ["es2019", "dom", "dom.iterable"],
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": [],
+    "baseUrl": ".",
+    "paths": {
+      "@src/*": ["src/*"],
+      "@clarity-types/*": ["types/*"],
+      "clarity-js": ["../clarity-js/types/runtime.ts"],
+      "clarity-js/types/*": ["../clarity-js/types/*"],
+      "clarity-decode": ["../clarity-decode/src/index.ts"],
+      "clarity-decode/types/*": ["../clarity-decode/types/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "types/**/*.ts"]
+}

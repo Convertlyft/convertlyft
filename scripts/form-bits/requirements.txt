@@ -1,0 +1,5 @@
+# CVL-403: exact versions that trained the shipped tree (packages/db/src/page-types/form-tree.ts). Python 3.12.3.
+scikit-learn==1.9.1
+numpy==2.5.4
+warcio==1.8.1
+lxml==6.1.0  # CVL-462: was 5.2.1 (training run); bumped for an XML-parser CVE this tool never calls (it uses lxml.html only). describe() output checked identical on sample forms, 2026-10-23.

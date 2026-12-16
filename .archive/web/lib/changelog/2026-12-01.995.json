@@ -1,0 +1,9 @@
+{
+  "version": "2026-12-01.995",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_outbound_links (changed): the days are the site’s own where it counts its own days and they begin on a whole hour of UTC, else whole UTC days; it counted whole UTC days on every site. window.time_zone names the zone that was counted. A day that is still being counted in the site’s zone is answered through the last one that is over, as in cvl_breakdown, and note says so; note also says when a site’s days do not begin on a whole hour of UTC and the clicks were counted by whole UTC days.",
+    "cvl_visitors_list (changed): with replays:read, a visitor’s recordings are looked up in the days of the list itself, the site’s own where it counts its own days; they were looked up by UTC days. No argument and no answer key changed."
+  ],
+  "note": "CVL-994 C8 R1 (#2754): the workbench reads moved to the lab's a225b1973, where the page reads follow the site's own days. This entry corrects two sentences of 2026-12-01.994, which stays as it was served. No tool, argument or answer key was added or removed, and no PAT route moved, so the fingerprint is unchanged."
+}

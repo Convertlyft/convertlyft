@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-15.1629",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_public_seo_scan and cvl_public_seo_scan_result: new field not_a_problem_pages { pages, examples } (up to 3 example pages), or null. The free scan's noindex login, cart and account pages, read by the crawler from their address: being kept out of search is normal for them, so that warning is not in issue_counts or top_issues (their other issues still are). Null until the crawler sends the list (site-crawler, SPIDER_FREE_LEARNED_RULES, default off). Additive: no field moved or changed meaning."
+  ],
+  "note": "CVL-461 S53 (#1629). PAT routes unchanged, fingerprint unchanged; versioned one above master's newest."
+}

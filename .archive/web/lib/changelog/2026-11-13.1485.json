@@ -1,0 +1,13 @@
+{
+  "version": "2026-11-13.1485",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_usage, GET /connect/usage, cvl_whoami and every paid tool's dry run (today): today's limit for paid search data is ROUNDED, never exact, on purpose. used_percent is now one of 0, 5, 10, 25, 50, 75, 90, 100 (it was a whole percent). New: used_step (under_1, about_5, about_10, about_25, about_50, about_75, nearly_all, used_up), used_words (the step in the app's own words) and near_limit (from about 75%).",
+    "On every plan, the day's credit figures are null: daily_limit.limit_credits, daily_limit.used_credits, today.left_credits and paid_today[].credits (paid_today still says what each call was and when). Names and types are kept (integer or null).",
+    "Dry runs: fits_today (new) says whether the call fits today, from the rounded state only (never from the call's size against what is left): no when paused or used up, unsure from about 75% used, yes otherwise.",
+    "Pricing v2: confirm_cost is accepted and no longer compared (nothing is charged per call), so it never refuses with over_confirm_cost. Pricing v1 is unchanged.",
+    "Refusals and run sentences name today's limit for paid search data and never a dollar cost, headroom, cap, balance or charge. The room's at-limit reason is now \"New search data comes back tomorrow, or move up a plan step for a higher daily limit.\" (it was \"Search data refreshes tomorrow.\"); the MCP limit_reached refusal reads \"Today's limit for paid search data is used up, so nothing was bought.\" followed by when it comes back.",
+    "cvl_operator_run: cap_usd and spend_usd are null (kept, type number or null); its budget_cap_reached refusal names today's limit, not the operator budget. The SEO room's paid presses answer 402 budget_exceeded with spentTodayUsd and capUsd null and a reason that names today's limit. Ask's refusal at the limit names no dollar figure. The MCP room limit_reached fallback (a plan cap or the day's limit) reads \"That would go past a limit on this site's plan, so nothing was changed. cvl_usage shows the limits.\""
+  ],
+  "note": "CVL-446 #7 (#1485), owner decisions 2026-10-22 (a, b, c). No PAT route moved, so the fingerprint is unchanged."
+}

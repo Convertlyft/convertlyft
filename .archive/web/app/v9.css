@@ -1,0 +1,1357 @@
+/* The v9 framework layer (CVL-202).
+ *
+ * This is the app's component vocabulary, ported from the approved prototype at
+ * `.pixel-harness/v9-kiss/` (committed to `docs/design/v9-kiss/` by PR #14). Read docs/design/V9.md before adding to it — the laws
+ * there are the contract, and the section "What to port, and what never to
+ * port" is the one that bites.
+ *
+ * SHAPE FROM THE PROTOTYPE, COLOUR FROM THE BRAND. Every rule below takes its
+ * structure, spacing and type scale from `_kiss.css` and every colour from a
+ * token already defined in globals.css or from docs/BRAND.md's dark ramp. The
+ * prototype's own palette is NOT ported and must never be:
+ *
+ *   prototype            here            why
+ *   --accent #3B82F6     --accent        green is the brand's one accent, and
+ *                        #35b287         84-dark-primary-theme.test.ts pins it
+ *   --warn   #B45309     --amber         #B45309 is the RETIRED light amber and
+ *                        #e8a33d         is on that test's forbidden list
+ *   --warn-fill #F59E0B  (not used here) same — it survives only in the scoped
+ *                                        re-pins in dashboard-draft.css
+ *   light :root          (none)          one palette, dark. Owner 2026-08-14.
+ * [removed when published: a note that named a real site or a private business detail]
+ *
+ * NO NEW HUES. The four tokens defined below that globals.css did not already
+ * carry (--bad, --bad-bg, --tip-bg, --tip-text) are all existing values from
+ * BRAND.md's dark ramp, not new colours: red `#f2837c`, red-soft `#3a1512`, and
+ * the tooltip pair is simply ink-on-paper inverted. There is deliberately no
+ * `--faint`: the prototype has a third grey and the brand ramp does not, so
+ * everything that would have used it uses --muted. Adding a colour outside the
+ * ramp is the failure this layer exists to prevent.
+ *
+ * [removed when published: a note that named a real site or a private business detail]
+ * [removed when published: a note that named a real site or a private business detail]
+ * is a tuning pass inside CVL-202 — not a reason to reopen a palette decision.
+ *
+ * WHY EVERY SELECTOR REPEATS `.v9.v9`. It is not a typo and collapsing it to a
+ * single `.v9` silently un-ships this file. The framework renders INSIDE a page
+ * scope — `app/app/layout.tsx` wraps every dashboard page in `.cvl-app` — so
+ * `.v9 .note` and `.cvl-app .note` are both specificity (0,2,0). A tie is broken
+ * by load order, and the built page links the root layout's sheet before the
+ * nested layout's, so the legacy rule won and `/app/perf` shipped seam 2 with
+ * the legacy footer treatment. Repeating the class costs one token and makes
+ * every framework rule exactly one class stronger than any page-scoped rule
+ * with the same trailing selector, which is the whole of the fix.
+ *
+ * `203-v9-cascade.test.ts` holds this. It compares each rule here against every
+ * other rule in `apps/web` that could match the same element and fails on a tie
+ * as well as a loss — a tie is what shipped the bug. When the legacy sheets
+ * retire, this becomes a cascade layer and the doubling goes.
+ */
+
+.v9.v9 {
+  /* Semantic pairs, aliased onto the brand tokens globals.css already defines
+     so there is ONE definition of each colour and this file adds none. */
+  --good: var(--green);
+  --good-bg: var(--accent-tint);
+  --warn: var(--amber);
+  --warn-bg: var(--amber-soft);
+
+  /* BRAND.md dark ramp: red = broken. */
+  --bad: #f2837c;
+  --bad-bg: #3a1512;
+
+  /* Tooltip is ink-on-paper inverted — aliased, not restated. */
+  --tip-bg: var(--text);
+  --tip-text: var(--bg);
+
+  /* Shape scale, ported. */
+  --r: 8px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ---------- page head: title + one freshness line per data source ---------- */
+
+.v9.v9 .pagehead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.v9.v9 .pagehead h1 {
+  margin-right: auto;
+}
+.v9.v9 .updated {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Freshness states its actual cadence rather than a blanket "updated N ago",
+   because the sources on one page refresh at different speeds (V9.md law 2). */
+.v9.v9 .fresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.v9.v9 .fresh::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--muted);
+}
+.v9.v9 .fresh.f-live::before {
+  background: var(--green);
+}
+.v9.v9 .fresh.f-hourly::before {
+  background: transparent;
+  border: 1px solid var(--muted);
+}
+.v9.v9 .fresh.f-nightly::before {
+  background: var(--muted);
+}
+
+/* The stat-card group (`.stats`, `.stat`, `.lbl`, `.val`, `.sub`) is NOT here.
+   It was, and nothing used it: `/app/perf` is the only v9 surface and it renders
+   a table, not stat cards. A primitive with no surface is an orphan layer and
+   fails review like any other — the rule this framework is held to and the rule
+   V9.md states. It comes back with the first surface that needs it, the
+   dashboard, and the prototype's shape for it is in `_kiss.css`.
+
+   The badge and freshness vocabularies are the deliberate exception and stay
+   whole even where a tone or cadence is unused. A vocabulary is the unit: a
+   `.badge.bad` that only exists once a red surface ships would mean the first
+   red state renders colourless, which is precisely the defect seam 2 shipped.
+   Four tones, three cadences, all defined, all pinned by tests/77. */
+
+/* ---------- card ----------
+   Plain `.card`, and safe to name that only because every rule in this file is
+   scoped `.v9.v9`. globals.css:104 defines a legacy unscoped `.card` at 12px
+   radius that live surfaces use; the scope is what keeps this from repainting
+   all of them the moment the file is imported. It was `.v9card` while the
+   framework was unscoped, and that rename is what stranded the perf page for a
+   commit: the stylesheet was renamed and the TSX was not. */
+
+.v9.v9 .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.v9.v9 .card .cardhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* The legacy `.panel-h` this replaces carried both of these. Without them the
+     player's transport row — clock, URL badge, four-button control — is one
+     non-wrapping flex line and runs past the card at 390. */
+  flex-wrap: wrap;
+  row-gap: 8px;
+  margin-bottom: 12px;
+}
+.v9.v9 .card .cardhead h2 {
+  margin-right: auto;
+  /* `.cvl-app .panel-h h2` and `.cvl-auth .panel-h h2` both set this and the
+     framework did not, so a ported card title fell to the UA's 1.5em — 22.5px
+     on the dashboard and 24px in the wizard, two different sizes for the same
+     component. */
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+/* ---------- the ⓘ gloss: source · window · sample ----------
+   Jargon is glossed inline (V9.md law 5). A number a reader cannot source is a
+   number they cannot trust. Focusable so it is reachable by keyboard (law 8). */
+
+.v9.v9 .info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 10px;
+  font-style: normal;
+  cursor: help;
+  background: var(--card);
+  vertical-align: 1px;
+  /* This is a <button> so it is reachable by keyboard, and no stylesheet in
+     apps/web resets buttons — globals.css defines no `button` rule at all. Left
+     to the UA, Chrome's default padding leaves a ~1px content box inside the
+     [removed when published: a note that named a real site or a private business detail] */
+  padding: 0;
+  font-family: inherit;
+  line-height: 1;
+}
+.v9.v9 .info .tip {
+  display: none;
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  width: 230px;
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  font-size: 12px;
+  line-height: 1.5;
+  border-radius: 6px;
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 400;
+}
+.v9.v9 .info:hover .tip,
+.v9.v9 .info:focus .tip,
+.v9.v9 .info:focus-visible .tip {
+  display: block;
+}
+
+/* ---------- badges: green worked · amber warning/thin · red broken · gray
+   neutral. Never decorative (V9.md law 3). ---------- */
+
+.v9.v9 .badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid transparent;
+}
+.v9.v9 .badge.good {
+  color: var(--good);
+  background: var(--good-bg);
+}
+.v9.v9 .badge.warn {
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+.v9.v9 .badge.bad {
+  color: var(--bad);
+  background: var(--bad-bg);
+}
+.v9.v9 .badge.gray {
+  color: var(--muted);
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+/* ---------- plain table (Stripe event log / Sentry) ---------- */
+
+.v9.v9 .tablewrap {
+  overflow-x: auto;
+}
+.v9.v9 .table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.v9.v9 .table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 0 12px 8px 0;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.v9.v9 .table td {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.v9.v9 .table td.num,
+.v9.v9 .table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding-right: 0;
+}
+.v9.v9 .table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- the honest empty state ----------
+   A first-class screen, not a fallback: name what is missing and give exactly
+   one action. The missing connection IS the content (V9.md law 1). */
+
+.v9.v9 .empty {
+  border: 1px dashed var(--border);
+  border-radius: var(--r);
+  padding: 22px 20px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.v9.v9 .empty svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  stroke: var(--muted);
+  margin: 0 0 10px;
+}
+.v9.v9 .empty h3 {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.v9.v9 .empty p {
+  margin: 0;
+}
+
+/* Loading is not empty (V9.md law 1): a read still in flight is not a verdict
+   that there is nothing to show. Its own primitive because the ported surface
+   was carrying `style={{ margin: 0 }}` to cancel the legacy `.muted` paragraph
+   margin, and an inline style on a framework surface is page-local CSS wearing
+   a different hat. */
+.v9.v9 .loading {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* The measured fact and its limit, in the same breath (V9.md law 1). Its own
+   primitive because the ported surface was still borrowing `.note` from the
+   legacy layer, where it is a full-bleed panel footer and reads as an inset
+   slab inside a v9 card. */
+.v9.v9 .note {
+  margin-top: 14px;
+  /* All four sides and the background are DECLARED, not left to the cascade.
+     `.cvl-app .note`, `.cvl-auth .note` and `.cvl-home .note` each set
+     `padding: 12px 18px; background: var(--paper)`, and a property only one
+     matching rule declares applies however specific the other rule is. Without
+     these the card footer paints a paper slab inset inside the card's own
+     padding — the exact defect this primitive exists to prevent. */
+  padding: 12px 0 0;
+  background: transparent;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+
+
+/* ==========================================================================
+   CVL-202 seam 4 — the primitives `replays` consumes.
+   Built with their first surface, never ahead of one: the modal, tabs,
+   pagination and chart that V9.md still lists as missing are NOT here, because
+   nothing on this page renders one and a primitive with no consumer is an
+   orphan layer.
+   ========================================================================== */
+
+/* ---------- stack: vertical rhythm between siblings ----------
+   `.cvl-app .stack` exists and is a disclosure treatment, an unrelated thing
+   wearing the same word. Scoping keeps them apart; the doubled class keeps this
+   one winning where both could match. */
+
+.v9.v9 .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* globals.css:99 defines an UNSCOPED `.stack > * + * { margin-top: 16px }`.
+   Unscoped means it lands here too, so every child got gap 16 AND margin 16 —
+   32px, and 48px between two cards once `.card`'s own margin-bottom is added.
+   The framework owns its spacing, so the inherited margin is zeroed rather
+   than the gap removed: when the legacy sheet retires, this rule goes and the
+   gap is already correct. */
+.v9.v9 .stack > * + * {
+  margin-top: 0;
+}
+
+/* Two columns at 1440, one at 390 — the only responsive rule the framework
+   needs so far, and it is the ported `.grid2` shape under a name that says
+   what it does rather than how many children it had. */
+.v9.v9 .split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ---------- list and row ----------
+   The recordings list and the player's Moments. `.item` is the row; the whole
+   row is the control, so the button fills it rather than sitting inside it —
+   a row you can only activate by hitting its text is a smaller target than it
+   looks. */
+
+.v9.v9 .list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v9.v9 .item {
+  border-top: 1px solid var(--border);
+  /* Declared, not inherited from the legacy layer. `.cvl-app .list li` sets
+     display:flex, gap and `padding: 9px 0`; leaving those to it stacked its
+     padding on top of `.rowbtn`'s and doubled the row height. The row box is
+     the button's now, and this is only the divider. */
+  display: block;
+  padding: 0;
+  font-size: inherit;
+}
+.v9.v9 .item:first-child {
+  border-top: 0;
+}
+/* A row whose content IS the row, rather than one wrapping a `.rowbtn`. Every
+   declaration `.cvl-app .list li` makes is reproduced here: without it those
+   six properties still arrived from the legacy sheet, and the row would have
+   lost its whole layout the day `.cvl-app` retires. */
+.v9.v9 .item.row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  font-size: 13.5px;
+}
+
+/* `all: unset` was doing this inline on two rows, which also unset the focus
+   ring — the reason it is a primitive and not a shorthand. Everything here is
+   a reset EXCEPT the focus-visible rule, which is the point (V9.md law 8). */
+.v9.v9 .rowbtn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.v9.v9 .rowbtn:hover {
+  /* `--bg` on a `--card` surface is ~1.1:1 and reads as no hover at all. The
+     border tone is the faintest step that is actually visible on the row. */
+  background: var(--border);
+}
+
+/* THE FOCUS RING IS THE FRAMEWORK'S, not the legacy layer's. Until this rule
+   the only ring on any v9 control came from `.cvl-app :focus-visible` in
+   dashboard-draft.css — so the criterion "every interactive element has visible
+   keyboard focus" was being met by the sheet this framework exists to replace,
+   and every control would have lost its ring the day `.cvl-app` retired. */
+.v9.v9 .rowbtn:focus-visible,
+.v9.v9 .seg button:focus-visible,
+.v9.v9 .scrub:focus-visible,
+.v9.v9 .optrow input:focus-visible,
+.v9.v9 .cardhead select:focus-visible,
+.v9.v9 input[type='checkbox']:focus-visible,
+.v9.v9 a:focus-visible,
+.v9.v9 .info:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.v9.v9 .rowbtn[aria-pressed='true'] {
+  font-weight: 600;
+}
+
+/* ---------- row metadata ----------
+   Three words for three different facts, so a reader can tell them apart at a
+   glance: when it happened, where it happened, and the counts. `replays` set
+   all three already and no stylesheet defined any of them for that page — the
+   classes have rendered as nothing since it shipped. */
+
+.v9.v9 .when {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.v9.v9 .path {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+/* `.cvl-app .list .path` is (0,3,0) and ties the rule above, which the legacy
+   sheet then wins on load order. It declares the same two values today so
+   nothing moves — but a tie is exactly what shipped the seam-2 defect, and the
+   framework does not get to rely on the legacy layer agreeing with it. Goes
+   when `.cvl-app .list` does. */
+.v9.v9 .list .path {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+/* NOT `margin-left: auto` here. In a card header `.cardhead h2` already carries
+   `margin-right: auto`, and two competing autos split the free space instead of
+   pushing — which left a card's `.sub` floating in the middle of its header.
+   The auto belongs to the ROW context, where there is no heading to push. */
+.v9.v9 .item .meta,
+.v9.v9 .rowbtn .meta {
+  margin-left: auto;
+}
+.v9.v9 .meta {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- segmented control ----------
+   Playback transport and speed. Ported from `.cvl-app .seg`, which is the
+   drawn shape; the tokens are the framework's. */
+
+.v9.v9 .seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.v9.v9 .seg button {
+  border: 0;
+  padding: 6px 13px;
+  background: var(--card);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.v9.v9 .seg button:hover {
+  color: var(--text);
+}
+.v9.v9 .seg button[aria-pressed='true'] {
+  background: var(--accent-tint);
+  color: var(--green);
+  font-weight: 700;
+}
+/* No control on a framework surface is disabled yet, so by the orphan rule this
+   should not exist. It does, for the same reason the badge tones and freshness
+   cadences do: A STATE VOCABULARY IS THE UNIT, not each state. Without it,
+   `.cvl-app .seg button:disabled` — the legacy sheet — is what would render the
+   first disabled framework control, which is the colourless-badge defect again
+   in a different costume. `issues` brings the consumer: its add-row submit is
+   disabled while the title is empty. */
+.v9.v9 .seg button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- the scrubber ----------
+   A range input is the one control here the UA draws for us. It gets the
+   accent so the filled track reads as the brand's, and full width because a
+   scrubber narrower than its own timeline is a worse control. */
+
+.v9.v9 .scrub {
+  width: 100%;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+/* ---------- bounded scroll region ----------
+   The structure pane and the Moments pane are both taller than the viewport on
+   a long recording. `style={{ maxHeight, overflow }}` was doing this twice
+   inline with two different numbers and no name. */
+
+.v9.v9 .scroll {
+  max-height: 460px;
+  overflow: auto;
+}
+.v9.v9 .scroll.short {
+  max-height: 240px;
+}
+
+/* The recorded DOM outline. Only type here — every box, indent and highlight in
+   the tree is computed from the node's own depth and interaction state, which
+   is geometry a stylesheet cannot know and is correctly inline. */
+.v9.v9 .tree {
+  font-size: 12px;
+  line-height: 1.45;
+}
+/* Was a static `metaStyle` object in replay-player.tsx that also hardcoded a
+   second copy of the mono stack this file already defines as `--mono`. Nothing
+   about it is computed, so it is CSS. */
+.v9.v9 .tree .nodemeta {
+  font-size: 10px;
+  text-transform: lowercase;
+  letter-spacing: 0.4px;
+  opacity: 0.55;
+  font-family: var(--mono);
+}
+
+/* The recorded viewport, and where the visitor clicked inside it. The marker is
+   positioned inline because its coordinates come from the recording. It used to
+   be painted `#e5484d` with a matching halo — a red that is in no ramp AND a
+   misuse of the tone law, which reserves red for broken. A click is not a
+   breakage. It takes the brand's one accent instead, which is what the reader
+   is being pointed at. */
+.v9.v9 .viewport {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.v9.v9 .viewport .cursor {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  /* Neutral, deliberately. The first version of this used red, which the tone
+     law reserves for BROKEN; the second used the brand's green, which says
+     "this worked". A click is neither — it is a location. Ink and a soft ring
+     mark it without claiming anything about it. */
+  background: var(--text);
+  box-shadow: 0 0 0 6px var(--border);
+}
+
+@media (max-width: 800px) {
+  .v9.v9 .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The recorded DOM outline's node box. Layout, spacing and radius are static
+   and belong here; `boxStyle()` in replay-player.tsx now returns ONLY what the
+   recording decides — the node's interaction state and its depth. */
+.v9.v9 .tree .node {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 3px 0;
+  padding: 3px 6px;
+  border-left-width: 2px;
+  border-radius: 3px;
+}
+.v9.v9 .tree .node.skipped {
+  opacity: 0.5;
+  font-style: italic;
+}
+.v9.v9 .tree .nodetext {
+  opacity: 0.85;
+}
+.v9.v9 .faint {
+  opacity: 0.5;
+}
+
+/* ==========================================================================
+   CVL-202 seam 5 — the primitives `channels` consumes.
+   ========================================================================== */
+
+/* ---------- button ----------
+   The bordered style is the base, and until CVL-202's approvals seam every
+   framework surface had exactly one kind of button, so a primary variant sat
+   unported — a primitive with no consumer is an orphan layer. Approvals is
+   the first surface with two: Approve/apply is the emphasized action, No
+   thanks/Undo is not, and the legacy `.pr` markup it replaces already drew
+   that distinction (a bare `<button>` vs `className="ghost"`). `.cvl-app
+   .btn2` is the shape being ported; the tokens are the framework's, and
+   `.btn.primary` below reuses `--accent`/`--accent-ink`/`--accent-hover` —
+   the same "ink on green, not white" pair `globals.css`'s own `.btn` already
+   uses, not a new color. */
+
+.v9.v9 .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  /* `.cvl-auth .btn` and `.cvl-home .btn` are a 50px-tall solid primary, and
+     `globals.css`'s unscoped `.btn` adds more. Specificity does NOT protect
+     against a property only THEY declare — it is a tie-breaker, not a shield —
+     so without these five the same card rendered 50px buttons in the onboarding
+     wizard and 31px ones on /app/channels, and full-width ones under 560px. */
+  height: auto;
+  width: auto;
+  justify-content: center;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: none;
+}
+/* THE STATES ARE DECLARED, NOT INHERITED. `.cvl-auth .btn` and `.cvl-home .btn`
+   already exist and are a PRIMARY button — solid green, `background:
+   var(--green-hover)` on hover, `transform: scale(.98)` on press. The
+   framework's `.btn` is a bordered secondary, and the two meet for real:
+   `(auth)/onboarding/connect-panel.tsx` renders `ChannelCards` inside
+   `.cvl-auth`, so without these three declarations an onboarding card's button
+   would take the legacy sheet's green hover. Same name, different meaning, one
+   of them scoped — the scope is what makes the name safe, and only if the
+   framework declares every property the other one does. */
+.v9.v9 .btn:hover {
+  border-color: var(--green);
+  background: var(--border);
+}
+.v9.v9 .btn:active {
+  transform: scale(0.98);
+}
+.v9.v9 .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.v9.v9 .btn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Emphasized action. Declares its own background/border/color rather than
+   layering on `.btn`'s, for the same reason `.btn` itself repeats properties
+   the legacy sheets also set: a tie is a loss, and only a declared property
+   is a won one. */
+.v9.v9 .btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.v9.v9 .btn.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* A row of them. Replaces `style={{ marginTop: 10 }}` wrapped round every
+   button group in channel-card.tsx. */
+.v9.v9 .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ---------- card body text ----------
+   `style={{ fontSize: 13.5 }}` and `style={{ marginTop: 8 }}` were repeated on
+   roughly twenty paragraphs. A size and a rhythm are not computed from
+   anything, so they are CSS. Explicit rather than `.card p`, which would tie
+   with `.empty p` at the same specificity and be decided by source order. */
+
+.v9.v9 .body {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.v9.v9 .body:first-child {
+  margin-top: 0;
+}
+
+/* The sub-label beside a card's heading — the ported `.panel-h .sub`. */
+.v9.v9 .sub {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+/* The channel cards GRID. This has to live on the component rather than on the
+   page, because the component is what both consumers render — and the first
+   version of this rule was `display: block`, which quietly cost /app/channels
+   its two-column layout: the page's own grid had five direct children before,
+   and one wrapper afterwards.
+
+   `auto-fill` rather than the legacy `1.1fr .9fr`, because the same rule now
+   has to work in a 1440 dashboard column AND in the wizard's ~660px one. */
+.v9.v9.cardlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+/* The picker is a vertical block, and the option list inside it is a vertical
+   list. Both were `.actions`, which is `display: flex` with no direction — so
+   the radio options blockified into a wrapping HORIZONTAL row and `.optrow`'s
+   own `display: block` could not break the line. `.actions` means a row of
+   buttons; it is not a general spacing wrapper. */
+.v9.v9 .picker {
+  margin-top: 8px;
+}
+.v9.v9 .optlist {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+/* One selectable option in the card's picker. Was
+   `style={{ display:'block', fontSize:13.5, marginTop:4 }}` inline.
+   NOT `.choice`: `.cvl-auth .choice` is the auth page's try-list option, a
+   different thing wearing the same word — and these cards RENDER inside
+   `.cvl-auth` in the onboarding wizard, so the two would genuinely meet. */
+.v9.v9 .optrow {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+}
+
+/* ==========================================================================
+   CVL-202 seam 6 — the primitives `cro` consumes: the form-completion bars,
+   the locked state, and the heatmap frame.
+   Every rule below declares the FULL property set of the legacy rule it takes
+   over, not just the ones that differ. Specificity is a tie-breaker, not a
+   shield: anything left undeclared is still supplied by `.cvl-app`.
+   ========================================================================== */
+
+/* ---------- form completion bars — the framework's first chart ----------
+   Label, bar, value. The bar's WIDTH is the measurement and stays inline; its
+   height, radius, floor and colour are not, and are here. */
+
+.v9.v9 .frow {
+  display: grid;
+  grid-template-columns: 130px 1fr 74px;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 0;
+}
+.v9.v9 .frow .fl {
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v9.v9 .frow .bar {
+  height: 22px;
+  border-radius: 5px;
+  /* A rate of zero is still a measurement, and a bar of zero width reads as a
+     missing row rather than a real floor. */
+  min-width: 3px;
+  background: var(--green);
+}
+.v9.v9 .frow .fv {
+  font-size: 13.5px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* ---------- the locked / not-yet state ----------
+   Distinct from `.empty`: `.empty` says a connected source has no rows yet,
+   this says the surface itself is not open to you. Centred, because it is the
+   whole panel rather than a note inside one. */
+
+.v9.v9 .locked {
+  padding: 30px 24px;
+  text-align: center;
+}
+.v9.v9 .locked svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  stroke: var(--muted);
+  margin: 0 auto 10px;
+}
+.v9.v9 .locked h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.v9.v9 .locked p {
+  margin: 8px auto 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+/* ---------- the heatmap frame ----------
+   A captured screenshot with click density over it. The frame is fixed shape;
+   every spot's POSITION and size come from the capture and stay inline. */
+
+.v9.v9 .hm {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.v9.v9 .hm img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.v9.v9 .hm .spot {
+  position: absolute;
+  border-radius: 50%;
+  /* A dot is positioned by its CENTRE, not its corner. */
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  /* `#e8a33d` at three stops — BRAND.md's dark amber, which that ramp assigns
+     to text, chips and DOTS. These are dots. (The graphic-FILL role belongs to
+     `#f59e0b`, which is a different value and is on 84's forbidden list; this
+     is not that.) Density is a warning — where people click most is where the
+     friction is — so amber is the meaning, not the decoration. */
+  background: radial-gradient(
+    circle,
+    rgba(232, 163, 61, 0.45) 0%,
+    rgba(232, 163, 61, 0.18) 45%,
+    transparent 70%
+  );
+}
+.v9.v9 .hm .pointer-spot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--muted);
+  pointer-events: none;
+}
+.v9.v9 .hm-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* A control in a card header. `.cvl-app .panel-h select` styled this and the
+   rename to `.cardhead` orphaned it — the same failure the `h2` sizing hit one
+   seam ago — so the path picker fell back to raw UA chrome with no `max-width`
+   and a long path stretched the header unbounded. Reproduced in full.
+
+   NOTE there is no `margin-left: auto` on the header's controls. `.cardhead h2`
+   already carries `margin-right: auto`, and a second auto does not push — the
+   two split the free space and leave the label stranded mid-header. One auto
+   per header; the heading's. */
+.v9.v9 .cardhead select {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 12.5px;
+  max-width: 220px;
+}
+
+@media (max-width: 800px) {
+  .v9.v9 .frow {
+    grid-template-columns: 104px 1fr 64px;
+  }
+}
+
+/* ==========================================================================
+   CVL-202 seam 8 — the primitives `errors` consumes.
+
+   NOT the prototype's `.stats`/`.stat`/`.lbl`/`.val` group — that name is
+   reserved for the dashboard's simpler stat tile (see the comment at this
+   file's `.card` section). This page's tiles carry a percentage-point delta
+   arrow the prototype's stat never draws, so it is `.kpis`/`.kpi`, the
+   legacy widget's own name, ported rather than reinvented under a name that
+   would collide with the plainer tile once the dashboard ships it.
+   ========================================================================== */
+
+/* One compound selector, not `.kpis` plus a separate `.kpis--3` — no page
+   here renders `.kpis` without the modifier, and a bare-`.kpis` rule with no
+   real consumer is the orphan-primitive defect this framework is held to. */
+.v9.v9 .kpis.kpis--3 {
+  display: grid;
+  gap: 12px;
+  /* Same rhythm `.card` gives itself, so a `.kpis` row followed by a `.card`
+     gets one 16px gap rather than a bare inline `style={{ marginTop: 18 }}`
+     doing a job the framework's own spacing already does everywhere else. */
+  margin-bottom: 16px;
+  grid-template-columns: repeat(3, 1fr);
+}
+.v9.v9 .kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 13px 15px;
+  min-width: 0;
+}
+.v9.v9 .kpi .l {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.v9.v9 .kpi .v {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.v9.v9 .kpi .d {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+/* `.lift`, not `.up` — `.cvl-home .up` is an unrelated eyebrow label with no
+   ancestor requirement of its own, and the two collided the moment this
+   selector's trailing classes were checked against every other stylesheet in
+   the app (203-v9-cascade's whole job). `.lift` is BRAND.md's own word for
+   this colour anyway: green = lift/win, amber = leak/warn, never decorative. */
+.v9.v9 .kpi .d.lift {
+  color: var(--good);
+}
+.v9.v9 .kpi .d.down {
+  color: var(--warn);
+}
+.v9.v9 .kpi .d.warn {
+  color: var(--warn);
+}
+.v9.v9 .kpi .d.mut {
+  color: var(--muted);
+}
+.v9.v9 .kpi .d svg {
+  width: 10px;
+  height: 10px;
+  stroke: currentColor;
+}
+.v9.v9 .kpi .z {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+  white-space: normal;
+}
+
+@media (max-width: 560px) {
+  .v9.v9 .kpis.kpis--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- the resolve toggle: a badge that is also a button ----------
+   Errors is the first surface where a badge IS the control (PRD story 25 —
+   resolve/unresolve), not a status label beside one. `.badge` on a `<button>`
+   inherits the UA's own border, font and cursor unless they are declared, the
+   same class of defect `.btn` exists to prevent for the bordered button. */
+.v9.v9 button.badge {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.v9.v9 button.badge:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- the symbolicated stack, behind its own disclosure ----------
+   `details summary` (globals.css) already sets cursor and colour unscoped;
+   this only narrows the size and swaps the colour for the framework's link
+   tone, and gives the frame list its monospace treatment. */
+.v9.v9 .stack summary {
+  font-size: 12.5px;
+  color: var(--green);
+}
+.v9.v9 .stack ol {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+.v9.v9 .stack .orig {
+  color: var(--green);
+}
+.v9.v9 .stack .min {
+  color: var(--muted);
+}
+/* Why a frame stayed minified (CVL-156 S6) — italic so it reads as an aside
+   rather than part of the frame the browser reported. */
+.v9.v9 .stack .reason {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* A failed write is the product broken — the red state, never a muted aside
+   (BRAND.md: red = broken). */
+.v9.v9 .fail {
+  color: var(--bad);
+}
+
+/* ==========================================================================
+   CVL-202 seam 9 — the `<dialog>` modal, Part 1.3's own framework primitive
+   ("Undo line above Apply"), first consumer: `approvals`' apply step — the
+   one action on that surface that actually touches the owner's ad account.
+   Approve/reject/undo stay single-click (PRD "nothing happens without a
+   click" is already satisfied by them being an explicit decision); this
+   dialog is the review step ahead of the one that executes.
+   ========================================================================== */
+.v9.v9 dialog {
+  border: 0;
+  border-radius: var(--r);
+  box-shadow: 0 20px 60px rgba(16, 24, 40, 0.25);
+  padding: 0;
+  width: min(480px, 92vw);
+  margin: auto;
+  background: var(--card);
+  color: var(--text);
+}
+.v9.v9 dialog::backdrop {
+  background: rgba(17, 24, 39, 0.45);
+}
+.v9.v9 dialog .dhead {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+}
+.v9.v9 dialog .dhead h2 {
+  margin-right: auto;
+  font-size: 15px;
+}
+.v9.v9 dialog .dbody {
+  padding: 16px 20px;
+  font-size: 13.5px;
+}
+.v9.v9 dialog .dfoot {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  background: var(--bg);
+  border-radius: 0 0 var(--r) var(--r);
+}
+/* The law itself: the undo line sits ABOVE the row of buttons, inside
+   `.dbody`, never in the footer beside Apply — that ordering is what makes
+   it read before the click, not as a caption on it. */
+.v9.v9 dialog .undo-line {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 14px;
+}
+
+/* ==========================================================================
+   CVL-202 seam 10 — the primitives `issues` consumes: a text input and a
+   select used as a per-row status control (`.ladder`, distinct from
+   `.cardhead select` — this one sits in a table cell, not a card header),
+   plus the disclosure shape for the overflow table and the add-row form.
+   Not `.stack summary` (seam 8's frame trace) — that discloses a fixed list;
+   this discloses a table and a form, a different shape under the same tag.
+   ========================================================================== */
+
+.v9.v9 .input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 13.5px;
+}
+/* Both states, not only `:focus-visible` — `globals.css`'s unscoped `.input`
+   (every other page's plain text field) rings on bare `:focus`, and leaving
+   that state undeclared here would have it supply the framework's own ring
+   colour on a click as well as a tab. */
+.v9.v9 .input:focus-visible,
+.v9.v9 .input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+  border-color: var(--green);
+}
+
+.v9.v9 .ladder {
+  display: block;
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font: inherit;
+  font-size: 12px;
+  max-width: 150px;
+}
+.v9.v9 .ladder:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+.v9.v9 .ranking {
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.v9.v9 details.overflow {
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  padding-top: 4px;
+}
+.v9.v9 details.overflow > summary {
+  cursor: pointer;
+  padding: 7px 0;
+  font-size: 12.5px;
+  color: var(--green);
+}
+
+.v9.v9 .closed {
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.v9.v9 .closed h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.v9.v9 .addrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+.v9.v9 .addrow .input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+/* Row metadata inside a table cell — the figure a row was ranked by, and the
+   plain-words reason nothing here can act on it yet. Both sit under the cell
+   they annotate, the digest panel's own muted-metadata treatment. */
+.v9.v9 .table td .reading,
+.v9.v9 .table td .next {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.v9.v9 .table td .next {
+  line-height: 1.5;
+  max-width: 44ch;
+  white-space: normal;
+}
+
+/* ==========================================================================
+   CVL-176 — the two things the API-token surface needs and the framework did
+   not carry: a copyable block, and inline code inside a sentence.
+   Both are mono-on-card; neither introduces a colour. `--mono` is already
+   declared in the scope block above.
+   ========================================================================== */
+
+/* A copyable line — a token, or the curl call that uses it. `pre-wrap` because
+   the curl example is deliberately two lines and must survive a 390px column
+   without a horizontal scrollbar; `break-all` because a 64-hex secret has no
+   break opportunity in it at all and would otherwise push the card wider than
+   the viewport. */
+.v9.v9 .snip {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: break-all;
+  user-select: all;
+}
+
+/* Inline code inside body copy. Size only — a background here would make a
+   scope word in a sentence read as a chip, and chips carry meaning. */
+.v9.v9 code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+/* ---------- digest row: a marked change and its verdict ----------
+   CVL-348 — the `.pr` shape ported from dashboard-draft.css:229 so ChangePanel
+   can live inside the framework: title, when-line, one-sentence verdict, quiet
+   next step, the numbers behind a disclosure, status pinned right. Values are
+   the legacy sheet's with tokens translated (--line→--border, --ink→--text,
+   --green→--accent, --paper→--bg) — the shape is ported, never the palette.
+   One deliberate change: the legacy row was full-bleed inside an unpadded
+   .panel (15px 20px of its own); the framework's .card pads itself, so the row
+   pads vertically only and lets the card supply the horizontal. */
+.v9.v9 .pr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+  align-items: center;
+  margin-top: 12px;
+}
+.v9.v9 .pr h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.v9.v9 .pr .when {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.v9.v9 .pr .why {
+  font-size: 13.5px;
+  color: var(--text);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.v9.v9 .pr .next {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.v9.v9 .pr .st {
+  grid-row: span 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+.v9.v9 .pr .deep {
+  margin-top: 8px;
+}
+.v9.v9 .pr .deep summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--accent);
+}
+.v9.v9 .pr .deep summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.v9.v9 .pr .deep ul {
+  margin: 7px 0 0;
+  padding: 9px 12px;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+@media (max-width: 800px) {
+  .v9.v9 .pr {
+    grid-template-columns: 1fr;
+  }
+  .v9.v9 .pr .st {
+    grid-row: auto;
+    margin-top: 8px;
+  }
+}

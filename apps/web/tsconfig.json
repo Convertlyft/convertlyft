@@ -1,0 +1,96 @@
+{
+  // The gate this workspace never had — and the largest hole of the three.
+  //
+  // `npm run typecheck` walks the workspaces with `--if-present`, and this one
+  // carried neither a tsconfig nor a script, so it was silently skipped;
+  // `tsconfig.root.json` includes only `scripts/**` and `vitest.config.ts`.
+  // Nothing checked apps/web AT ALL: 19 `lib` modules, 3 `src` modules, the 12
+  // root `.mjs` services (server.mjs, live-sql.mjs, explore-sql.mjs,
+  // alerts-sql.mjs, seo-*.mjs) and all 80 files under `tests/` were seen by
+  // esbuild's type STRIPPING, which removes annotations without checking them,
+  // and by nothing else.
+  //
+  // It has already cost money. An unexported `cssLinks` in
+  // src/dashboard/internals/replay-parse.ts reached a test RUN instead of
+  // failing a typecheck — the thing that should have caught it is a `.ts` file
+  // importing a name that does not exist, and no `tsc` was compiling that file.
+  // That class of mistake is a compile error again.
+  //
+  // NO STRICTNESS IS RELAXED. Same base every other workspace extends, `strict`
+  // and `noUncheckedIndexedAccess` included. 175 of the errors this project
+  // currently reports come from `noUncheckedIndexedAccess`/`strictNullChecks`
+  // alone, which is the proof they are on. A tsconfig tuned down until it
+  // passes would be worse than no gate, because it would read as coverage.
+  //
+  // DOM — verbatim from packages/tracker/tsconfig.json, and for the same
+  // reason. This is a browser SPA, and the replay/heatmap modules it shares
+  // with the tracker are written against Element/Document. Without it the very
+  // tracker sources that pass their OWN workspace's typecheck report 86 errors
+  // when pulled in here: a gate lying about code that is fine.
+  //
+  // JSX — `react-jsx`, the automatic runtime. Two transforms actually run over
+  // this tree: `@vitejs/plugin-react` in `vite build`, and the
+  // `esbuild: { jsx: 'automatic' }` pinned in vitest.config.ts. Both emit the
+  // automatic runtime, and esbuild READS this field — so any other value here
+  // would quietly change how the app is built and how the tests are compiled.
+  // It matches those two on purpose.
+  //
+  // `allowJs` is not a relaxation (the base never sets it); it is what lets the
+  // gate see anything at all. The tests import fourteen JS specifiers by hand
+  // — `../live-sql.mjs`, `../seo-server.mjs`, `../src/dashboard/internals/
+  // route.js` and friends. MEASURED with `allowJs: false`: 64 of the errors
+  // become "could not find a declaration file for module", and the gate
+  // reports those instead of checking a single call behind them.
+  //
+  // `checkJs` IS LEFT AT ITS DEFAULT (false). This is the one thing this
+  // project does not check, so it is named and costed rather than buried.
+  // MEASURED on this exact include: with `checkJs: true` this project reports
+  // 3,186 errors instead of 411 — 2,574 of them inside `src/**` .js/.jsx and
+  // 201 across the root `.mjs` services (seo-client 66, seo-server 42,
+  // seo-actions-paid 30, server 29, …). It could not be driven to zero either:
+  // `@types/react` is not installed anywhere in this repo, so all 99 `.jsx`
+  // components would be checked with `any` props and untyped hooks, which is
+  // not checking at all. What is
+  // bought instead is the BOUNDARY — those files are program members, tsc
+  // infers their exported shapes, and every `.ts` that imports them is checked
+  // against that inference. That is precisely the class the `cssLinks` bug was
+  // in. What is NOT bought: the bodies of the 12 `.mjs` services and the 143
+  // `src` JS/JSX files remain unchecked.
+  //
+  // BASELINE, stated honestly, measured on the day this file landed:
+  // 411 errors, ALL 411 of them in `tests/`, across 40 of the 80 files there
+  // (77 suites plus 3 shared fixtures). Production source — every one of the 19
+  // `lib/*.ts`, the 3 `src/**/*.ts` and the 12 root `.mjs` program members — is
+  // CLEAN. That is the bar, and it
+  // is the same posture apps/connect-server already runs with (77) and
+  // apps/mcp-server (37). AN ERROR THIS PROJECT REPORTS OUTSIDE `tests/` IS A
+  // REGRESSION, NOT BASELINE. Three root causes, counted by error code:
+  //    175  TS2532/18048/18047/2531/2722 — noUncheckedIndexedAccess and
+  //         strictNullChecks on `rows[0]`, `Map.get()` and regex matches used
+  //         straight in an assertion without a guard
+  //    120  TS7005/7006/7034/7053/7019/2493 — under-typed test doubles: stub
+  //         callbacks and `let` scaffolding with no annotation, plus the
+  //         `spy.mock.calls[0][1]` reads that a zero-arg `vi.fn()` types as `[]`
+  //    116  TS2339/2345/2352/2353/2322/2769/2698/2571/2554 — shapes tsc infers
+  //         from the unchecked JS above: partial fixtures, `Object.fromEntries`
+  //         spreads that drop keys, literal unions
+  // The four heaviest files carry 186 of the 411 on their own: auth.test.ts
+  // (75), live-sql.test.ts (45), taskStore.test.ts (35), insights-sql.test.ts
+  // (31). None of the 411 is a product defect. They are the accumulated cost of
+  // eighty test files that had never been compiled.
+  //
+  // `include` names `src` whole rather than a `**/*.ts` glob so that a new
+  // `.ts`/`.tsx` added there cannot land outside the gate, and names `*.mjs`
+  // so all twelve root services are program members (server.mjs is reached by
+  // no test and would otherwise be absent entirely). `.archive/web` is
+  // deliberately unreachable: it is dead Next.js code, nothing under apps/web
+  // imports it, and it is not listed here.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "jsx": "react-jsx",
+    "allowJs": true
+  },
+  "include": ["*.mjs", "lib", "src", "tests"]
+}

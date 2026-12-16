@@ -1,0 +1,11 @@
+{
+  "name": "@convertlyft/connect-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite-node server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT"
+}

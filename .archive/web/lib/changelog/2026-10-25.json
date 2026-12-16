@@ -1,0 +1,11 @@
+{
+  "version": "2026-10-25",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_todo_add is new (board:write): the owner’s own to-do, added to What to do (area tasks, To do); title at most 300 characters; a preview unless dry_run is false. On MCP and POST /api/tools/cvl_todo_add.",
+    "The Tasks and Alerts screens are gone from the dashboard: #/tasks opens What to do, #/alerts opens Settings › Alerts. These are dashboard addresses, not API routes; no API route moved.",
+    "A site’s own MCP address (https://mcp.convertlyft.example/mcp/w/<site id>) now asks for sign-in on every call without a token, initialize and tools/list included: 401 with the WWW-Authenticate pointer to that site’s protected-resource document. Before, initialize answered without a token there, so some apps showed the server as connected and never offered sign-in. The bare /mcp is unchanged: initialize, the lists and the four public tools still answer without a token.",
+    "A connected AI app missing a permission is told to disconnect it under AI apps and connect again, ticking that permission on the Convertlyft page (remedy); a personal access token is still told to mint one with it."
+  ],
+  "note": "CVL-388 S9-3 (#984), moved here by S9-3-1: 2026-10-24 was served (5be66f0b) before #984 merged, and a served entry is never edited. No GET route moved, so the fingerprint is unchanged. S29 (#987) folds in here."
+}

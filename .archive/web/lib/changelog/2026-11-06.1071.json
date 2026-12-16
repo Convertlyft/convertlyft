@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-06.1071",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Errors: an open error not seen for a week closes overnight only when its pages had enough visits since that it would have been seen again (status resolved; cvl_issue_detail closed_as went_quiet). If it happens again it is Came back."
+  ],
+  "note": "CVL-388 S20-4 (#1071), its own entry (append-only). No route moved."
+}

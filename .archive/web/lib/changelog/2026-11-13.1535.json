@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1535",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "Convertlyft-API-Version is now on every /api response, refusals included (a 401 before you have a credential, a 404 or 500 the API writes, an OPTIONS preflight), as /api/public/llms says. It had been on llms-full.txt, the capabilities manifest, openapi.json, /api/public/llms, /api/skills and the MCP door; a report or a refusal (the 401 from /api/reports/kpi, for one) carried none. The 2026-08-19 entry's \"the report endpoints do not\" no longer holds."
+  ],
+  "note": "CVL-466 (#1535): one vercel.json rule stamped by scripts/build-staging.mjs. No PAT route moved, so the fingerprint is unchanged."
+}

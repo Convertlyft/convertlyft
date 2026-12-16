@@ -1,0 +1,8 @@
+{
+  "version": "2026-11-13.1466",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_seo_drafts and GET /seo/drafts (the list, not one draft by id): each row also carries kind ('fix' or 'brief'), sourceRef (the issue and page a fix was written for, or a brief's search) and fields (which of 'meta' and 'h1' the draft holds), so a draft with no title can be named by what it fixes. Additive: every field that was there is unchanged."
+  ],
+  "note": "CVL-388 (#1466). No PAT route moved, so the fingerprint is unchanged."
+}

@@ -1,0 +1,424 @@
+{
+ "what": "Share of counted sites with each warning or critical finding on at least one audited page; all platforms together",
+ "study": {
+  "wave": "w3",
+  "crawler": "f327dcf29+v2",
+  "rows_written_at": "2026-11-18T21:49:44.735Z",
+  "rows_file": "w3x.jsonl",
+  "rows_sha256": "7d6b9f842089aa9fdda294d1e612b696130fbca055fd9b3bfd583aff287c3e43"
+ },
+ "crawled_sites": 7000,
+ "counted_sites": 5860,
+ "floor_pct": 10,
+ "severity": {
+  "w": "warning",
+  "c": "critical"
+ },
+ "warning_or_critical_findings_seen": 153,
+ "generated_at": "2026-11-24T13:07:45.211Z",
+ "generated_by": "checklist-figs.mjs",
+ "findings": [
+  {
+   "id": "heading-hierarchy-broken",
+   "severity": "w",
+   "sites": 5528,
+   "pct": 94.3
+  },
+  {
+   "id": "missing-meta-description",
+   "severity": "w",
+   "sites": 5155,
+   "pct": 88
+  },
+  {
+   "id": "links-without-anchor-text",
+   "severity": "w",
+   "sites": 5100,
+   "pct": 87
+  },
+  {
+   "id": "unsafe-cross-origin-links",
+   "severity": "w",
+   "sites": 4987,
+   "pct": 85.1
+  },
+  {
+   "id": "duplicate-ids",
+   "severity": "w",
+   "sites": 4985,
+   "pct": 85.1
+  },
+  {
+   "id": "duplicate-social-meta",
+   "severity": "w",
+   "sites": 4873,
+   "pct": 83.2
+  },
+  {
+   "id": "broken-links",
+   "severity": "c",
+   "sites": 4606,
+   "pct": 78.6
+  },
+  {
+   "id": "missing-h1",
+   "severity": "w",
+   "sites": 4589,
+   "pct": 78.3
+  },
+  {
+   "id": "multiple-h1",
+   "severity": "w",
+   "sites": 4510,
+   "pct": 77
+  },
+  {
+   "id": "thin-content",
+   "severity": "w",
+   "sites": 4372,
+   "pct": 74.6
+  },
+  {
+   "id": "canonicalised",
+   "severity": "w",
+   "sites": 4072,
+   "pct": 69.5
+  },
+  {
+   "id": "excessive-dom-size",
+   "severity": "w",
+   "sites": 3962,
+   "pct": 67.6
+  },
+  {
+   "id": "blocked-by-directive",
+   "severity": "w",
+   "sites": 3848,
+   "pct": 65.7
+  },
+  {
+   "id": "broken-page",
+   "severity": "c",
+   "sites": 3694,
+   "pct": 63
+  },
+  {
+   "id": "protocol-relative-links",
+   "severity": "w",
+   "sites": 3640,
+   "pct": 62.1
+  },
+  {
+   "id": "links-to-noindex-urls",
+   "severity": "w",
+   "sites": 3407,
+   "pct": 58.1
+  },
+  {
+   "id": "a11y-no-main-landmark",
+   "severity": "w",
+   "sites": 2991,
+   "pct": 51
+  },
+  {
+   "id": "huge-page",
+   "severity": "w",
+   "sites": 2942,
+   "pct": 50.2
+  },
+  {
+   "id": "a11y-frame-missing-title",
+   "severity": "w",
+   "sites": 2922,
+   "pct": 49.9
+  },
+  {
+   "id": "missing-alt-attribute",
+   "severity": "w",
+   "sites": 2922,
+   "pct": 49.9
+  },
+  {
+   "id": "double-escaped-entities",
+   "severity": "w",
+   "sites": 2917,
+   "pct": 49.8
+  },
+  {
+   "id": "slow-response",
+   "severity": "w",
+   "sites": 2832,
+   "pct": 48.3
+  },
+  {
+   "id": "redirect-chain",
+   "severity": "w",
+   "sites": 2685,
+   "pct": 45.8
+  },
+  {
+   "id": "duplicate-content",
+   "severity": "w",
+   "sites": 2446,
+   "pct": 41.7
+  },
+  {
+   "id": "empty-buttons",
+   "severity": "w",
+   "sites": 2343,
+   "pct": 40
+  },
+  {
+   "id": "indexable-page-not-in-sitemap",
+   "severity": "w",
+   "sites": 2207,
+   "pct": 37.7
+  },
+  {
+   "id": "links-to-robots-blocked-urls",
+   "severity": "w",
+   "sites": 2197,
+   "pct": 37.5
+  },
+  {
+   "id": "near-orphan-page",
+   "severity": "w",
+   "sites": 2083,
+   "pct": 35.5
+  },
+  {
+   "id": "large-page",
+   "severity": "w",
+   "sites": 2041,
+   "pct": 34.8
+  },
+  {
+   "id": "orphan-page",
+   "severity": "w",
+   "sites": 2021,
+   "pct": 34.5
+  },
+  {
+   "id": "missing-hsts",
+   "severity": "w",
+   "sites": 1933,
+   "pct": 33
+  },
+  {
+   "id": "a11y-inputs-without-labels",
+   "severity": "c",
+   "sites": 1806,
+   "pct": 30.8
+  },
+  {
+   "id": "missing-canonical",
+   "severity": "w",
+   "sites": 1722,
+   "pct": 29.4
+  },
+  {
+   "id": "structured-data-microdata-error",
+   "severity": "w",
+   "sites": 1584,
+   "pct": 27
+  },
+  {
+   "id": "non-indexable-inlinks-only",
+   "severity": "w",
+   "sites": 1532,
+   "pct": 26.1
+  },
+  {
+   "id": "rich-result-blocked",
+   "severity": "c",
+   "sites": 1530,
+   "pct": 26.1
+  },
+  {
+   "id": "pagination-sequence-broken",
+   "severity": "w",
+   "sites": 1487,
+   "pct": 25.4
+  },
+  {
+   "id": "url-non-ascii",
+   "severity": "w",
+   "sites": 1479,
+   "pct": 25.2
+  },
+  {
+   "id": "hsts-max-age-too-short",
+   "severity": "w",
+   "sites": 1294,
+   "pct": 22.1
+  },
+  {
+   "id": "render-resources-robots-blocked",
+   "severity": "c",
+   "sites": 1259,
+   "pct": 21.5
+  },
+  {
+   "id": "unreachable-from-start",
+   "severity": "w",
+   "sites": 1050,
+   "pct": 17.9
+  },
+  {
+   "id": "slow-page",
+   "severity": "w",
+   "sites": 1049,
+   "pct": 17.9
+  },
+  {
+   "id": "meta-robots-nofollow",
+   "severity": "w",
+   "sites": 1031,
+   "pct": 17.6
+  },
+  {
+   "id": "uncrawlable-links",
+   "severity": "w",
+   "sites": 977,
+   "pct": 16.7
+  },
+  {
+   "id": "structured-data-vocabulary-error",
+   "severity": "w",
+   "sites": 929,
+   "pct": 15.9
+  },
+  {
+   "id": "declared-language-mismatch",
+   "severity": "w",
+   "sites": 868,
+   "pct": 14.8
+  },
+  {
+   "id": "hreflang-missing-return",
+   "severity": "w",
+   "sites": 850,
+   "pct": 14.5
+  },
+  {
+   "id": "hreflang-no-self-reference",
+   "severity": "w",
+   "sites": 829,
+   "pct": 14.1
+  },
+  {
+   "id": "pagination-non-200",
+   "severity": "w",
+   "sites": 814,
+   "pct": 13.9
+  },
+  {
+   "id": "html-over-2mb",
+   "severity": "w",
+   "sites": 803,
+   "pct": 13.7
+  },
+  {
+   "id": "js-redirect",
+   "severity": "w",
+   "sites": 801,
+   "pct": 13.7
+  },
+  {
+   "id": "h1-has-alt-text",
+   "severity": "w",
+   "sites": 757,
+   "pct": 12.9
+  },
+  {
+   "id": "canonical-unlinked",
+   "severity": "w",
+   "sites": 745,
+   "pct": 12.7
+  },
+  {
+   "id": "lorem-ipsum",
+   "severity": "w",
+   "sites": 732,
+   "pct": 12.5
+  },
+  {
+   "id": "noindex-and-canonical",
+   "severity": "w",
+   "sites": 717,
+   "pct": 12.2
+  },
+  {
+   "id": "mixed-content",
+   "severity": "c",
+   "sites": 715,
+   "pct": 12.2
+  },
+  {
+   "id": "no-internal-outlinks",
+   "severity": "w",
+   "sites": 710,
+   "pct": 12.1
+  },
+  {
+   "id": "viewport-not-scalable",
+   "severity": "w",
+   "sites": 704,
+   "pct": 12
+  },
+  {
+   "id": "missing-title",
+   "severity": "c",
+   "sites": 692,
+   "pct": 11.8
+  },
+  {
+   "id": "multiple-body-tags",
+   "severity": "c",
+   "sites": 682,
+   "pct": 11.6
+  },
+  {
+   "id": "url-ga-tracking",
+   "severity": "w",
+   "sites": 658,
+   "pct": 11.2
+  },
+  {
+   "id": "no-compression",
+   "severity": "w",
+   "sites": 643,
+   "pct": 11
+  },
+  {
+   "id": "multiple-titles",
+   "severity": "w",
+   "sites": 627,
+   "pct": 10.7
+  },
+  {
+   "id": "canonical-conflict",
+   "severity": "w",
+   "sites": 620,
+   "pct": 10.6
+  },
+  {
+   "id": "a11y-multiple-main-landmarks",
+   "severity": "w",
+   "sites": 610,
+   "pct": 10.4
+  },
+  {
+   "id": "structured-data-parse-error",
+   "severity": "c",
+   "sites": 607,
+   "pct": 10.4
+  },
+  {
+   "id": "multiple-head-tags",
+   "severity": "c",
+   "sites": 603,
+   "pct": 10.3
+  }
+ ]
+}

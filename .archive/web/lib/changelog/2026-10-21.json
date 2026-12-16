@@ -1,0 +1,9 @@
+{
+  "version": "2026-10-21",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_kpi and GET /api/reports/kpi: a visit is counted on the day it STARTED (as on Home and Traffic), so a visit that runs past midnight counts on its first day only; before, a visit counted in every window it had an event in. Whole-day windows read the stored daily figures, so they answer on every site, however busy.",
+    "cvl_kpi and GET /api/reports/kpi: the crash-free rate counts visits with an unhandled error (a crash); before, any reported exception counted. A window too large to count from every event in time (a source or campaign filter, or part days, on a busy site) is refused with code window_too_large (HTTP 400), never a 500; revenue that cannot be read in time has state \"unavailable\" with its reason while every other figure is complete."
+  ],
+  "note": "CVL-388 S6-1 (QA-007), carried by S5. 2026-10-18 and 2026-10-20 were served before this merged (a served entry is never edited), so it is the next day. No route moved; the fingerprint is unchanged."
+}

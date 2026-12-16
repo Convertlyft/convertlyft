@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-15.2496",
+  "fingerprint": "41bb4d0166fad39a",
+  "changes": [
+    "cvl_crawl_start: limit goes up to 5,000 pages (it was 500); left out, it is still 100.",
+    "cvl_run_crawl: max_pages goes up to 5,000 pages (it was 500). Left out, the crawl reads the page limit saved for the site in SEO › Settings, else 5,000.",
+    "A crawl over 500 pages stops at 8 hours, and it does not start while 3 crawls over 500 pages are already running on the crawler: cvl_crawl_start answers 429 with code big_crawls_busy and retry_after 900 (seconds), and cvl_run_crawl refuses with code crawl_refused. The message says to try again later or to crawl up to 500 pages now. A crawl of 500 pages or fewer is never held by this."
+  ],
+  "note": "CVL-872 (#2496), versioned above the newest so it sorts last. Owner ruling Q-872cap = 1: every crawl reads up to 5,000 pages. The wait for big crawls is Q-872-big3 A, its sentence a draft until the owner rules; the 3 is SEO_BIG_CRAWLS_AT_ONCE's default. No PAT route moved, so the fingerprint is unchanged."
+}

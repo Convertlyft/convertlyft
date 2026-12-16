@@ -1,0 +1,18 @@
+{
+  "name": "convertlyft-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Operator workbench: events rolled up to users, a screen to slice them (installable as a PWA), and a terminal controller (wb).",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "check": "node scripts/build-skills.mjs --check && node check.mjs && node check-seo.mjs && node check-control.mjs && node check-skills.mjs && node check-days.mjs && node check-window.mjs && node check-step.mjs && node check-target.mjs && node check-client.mjs && node check-pages-range.mjs && node check-asof.mjs && node check-report.mjs && node check-hygiene.mjs && node check-edits.mjs && node check-revenue.mjs && node check-today.mjs && node check-terminal.mjs"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^5.5.0",
+    "node-pty": "^1.1.0",
+    "pg": "^8.23.1"
+  },
+  "license": "MIT"
+}
