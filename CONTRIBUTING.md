@@ -16,6 +16,8 @@ site names, ids and account details with stand-ins. Two things follow from that:
 
 - A pull request is reviewed here, applied to the working copy, and lands in this repository with
   the next export. Your authorship is kept with a `Co-authored-by` line.
+- Dependency updates are made in the working copy too, so there are no automatic update pull
+  requests here. Security alerts for dependencies are on.
 - Site names left in code are stand-ins (`northlaw.example`, `demo-site-07.example` and so on).
   Tests and comments that named a real site were removed. Never add a real customer's name, domain, id or data anywhere. Use `.example` domains.
 
