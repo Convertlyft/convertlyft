@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<!--
+  E6 (SPEED-SCALE-BUILD): the /rec.js replay player. Scripts: this file's one player
+  script and nothing else. The recording is drawn into #stage, sandboxed with
+  allow-same-origin and NO allow-scripts, so nothing a forged recording carries can
+  run. (This page is not sandboxed itself: sandbox flags carry into child frames, and
+  the player could not reach #stage.) The recorded page's own styles, images
+  and fonts may load, directly or through the asset proxy on this page's own
+  origin ('self': a workbench on localhost is http); nothing here can call out
+  (connect-src 'none').
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' 'self' https: data:; img-src 'self' https: data: blob:; font-src 'self' https: data:; media-src 'self' https: blob:; frame-src 'self' blob: about:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Recording</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#eceef1}#stage{border:0;position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;width:100%;height:100%}</style>
+</head>
+<body>
+<iframe id="stage" sandbox="allow-same-origin" title="The recorded page" referrerpolicy="no-referrer"></iframe>
+<script src="rec-player.js"></script>
+</body>
+</html>

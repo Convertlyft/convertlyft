@@ -9,9 +9,11 @@
   allow-same-origin and NO allow-scripts, so nothing a forged recording carries can
   run. (This page is not sandboxed itself: sandbox flags carry into child frames, and
   the player could not reach #stage.) The recorded page's own styles, images
-  and fonts may load; nothing here can call out (connect-src 'none').
+  and fonts may load, directly or through the asset proxy on this page's own
+  origin ('self': a workbench on localhost is http); nothing here can call out
+  (connect-src 'none').
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https: data:; img-src https: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' blob: about:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' 'self' https: data:; img-src 'self' https: data: blob:; font-src 'self' https: data:; media-src 'self' https: blob:; frame-src 'self' blob: about:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Recording</title>
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#eceef1}#stage{border:0;position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;width:100%;height:100%}</style>
 </head>

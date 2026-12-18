@@ -36,6 +36,17 @@ Set `WORKBENCH_READER_DB_URL` to a Postgres address for the `workbench_reader` l
 `0603` in `supabase/migrations` creates that login with read-only access to the visit tables; set
 its password yourself. Without it the workbench stays on sample data.
 
+## Recordings and click maps
+
+With live data the workbench can play a visit's recording (`play.html`) and draw a page's click map
+(the Pages view's Map tab), using a copy of the product's own player. The recording files are read
+from storage by the workbench's server, so two more settings are needed: `SUPABASE_URL` and
+`CONVERTLYFT_SUPABASE_SERVICE_KEY` (the project's service-role key). That key can read everything
+in the project, so set it only on a machine you trust; `rec.mjs` sends it to that project's address
+and nowhere else, and nothing is written. Without the two settings, recording links point at the
+app's player instead (the `PLAYER` address in `heat.js`: change it to your own app's address) and
+the Map tab says it has no storage key.
+
 ## For AI agents
 
 - **MCP endpoint**: `POST /mcp` on the workbench serves its tools (`contract.js` is the list). By

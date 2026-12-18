@@ -17,6 +17,8 @@ import { createAnswers, plain, statusOf } from './answer.js';
 import { createDb, lit } from './db.js';
 import { createLive, ownScreenOnly } from './live.js';
 import { createHeat } from './heat.js';
+import { createRec } from './rec.mjs';
+import { readCred } from './db.js';
 import { createSample } from './sample.js';
 import { describe, move, parse, toHash } from './state.js';
 import { dayIso } from './format.js';
@@ -48,7 +50,9 @@ const types = {
 const dbCheck = process.env.WB_NO_LIVE && /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.WB_CHECK_DB || '') ? process.env.WB_CHECK_DB : null;
 const db = dbCheck ? createDb({ api: dbCheck }) : process.env.WB_NO_LIVE ? null : createDb();
 const live = createLive(db);
-const heat = createHeat(db, live.window, live.windowFor); // CVL-1001 (CVL-994: the site's own days): clicks, scroll, friction, outbound, recordings (0607 views)
+// Replays and click maps played here (rec.mjs): only with a storage key; without one, recordings open in the app as before.
+const rec = createRec(db, { url: readCred('SUPABASE_URL'), key: readCred('CONVERTLYFT_SUPABASE_SERVICE_KEY') });
+const heat = createHeat(db, live.window, live.windowFor, { ownPlayer: rec.available }); // CVL-1001 (CVL-994: the site's own days): clicks, scroll, friction, outbound, recordings (0607 views)
 // CVL-994 B6: a preview can become an edit (edits.mjs). The checks have no editor login: nothing is ever applied there.
 const edits = process.env.WB_NO_LIVE ? createEdits({ url: '' }) : createEdits();
 const preview = createPreview(db, { dry: edits.ready ? edits.dry : null }); // write PREVIEWS: reads only, see preview.js
@@ -66,7 +70,7 @@ const notes = createNotes(process.env.WB_NO_LIVE ? '' : undefined, { fill: (q) =
 // Server-only modules (db.js, live.js, answer.js and the rest) are never sent, whoever asks.
 function browserScripts() {
   const seen = new Set(), todo = [];
-  for (const page of ['index.html', 'term.html']) for (const m of readFileSync(join(root, page), 'utf8').matchAll(/src="\.?\/?([\w.-]+\.js)"/g)) todo.push(m[1]);
+  for (const page of ['index.html', 'term.html', 'play.html', 'rec-player.html']) for (const m of readFileSync(join(root, page), 'utf8').matchAll(/src="\.?\/?([\w.-]+\.js)"/g)) todo.push(m[1]);
   while (todo.length) {
     const f = todo.pop();
     if (seen.has(f)) continue;
@@ -76,6 +80,7 @@ function browserScripts() {
   return seen;
 }
 const BROWSER_JS = browserScripts();
+const PLAYER_PAGES = new Set(['play.html', 'rec-player.html']);
 const VENDOR = { '/vendor/xterm.js': '@xterm/xterm/lib/xterm.js', '/vendor/xterm.css': '@xterm/xterm/css/xterm.css', '/vendor/addon-fit.js': '@xterm/addon-fit/lib/addon-fit.js' };
 // The question on screen right now. The live unit (port 3000) keeps it in a file, so a restart does not drop the owner's
 // window back to sample data under a live analysis; checks and test instances on other ports never read or write it.
@@ -387,7 +392,17 @@ async function api(req, res, url) {
     if (path === '/api/pages/scroll') return named(await heat.scroll(view, { path: where, device }, gone(res)));
     if (path === '/api/pages/outbound') return named(await heat.outbound(view, { path: where }, gone(res)));
     if (path === '/api/pages/friction') return named(await heat.friction(view, { device }, gone(res)));
+    if (path === '/api/pages/map') return named({ ...await heat.map(view, { path: where, device, kind: ask.get('kind') || 'click' }, gone(res)), player: rec.available });
   }
+  // One visit's recording for the player copied from the product (play.html, the Pages map): read fresh, never kept.
+  if (path === '/api/rec' && get) {
+    // CVL-1007: a site read only from its own screen plays only while that screen is the one held (the owner has it open).
+    const s = live.available ? (await live.listSites()).find((x) => x.id === ask.get('ws')) : null;
+    if (s && ownScreenOnly(s, parse(question))) throw oops(403, `${s.name} recordings play only while its own screen is open, by the owner.`);
+    return json(res, 200, await rec.recording(ask.get('ws'), ask.get('session'), gone(res)));
+  }
+  // The recorded page's own stylesheets, images and fonts, for the player (rec.mjs asset(): the product's rules).
+  if (path === '/api/replay/asset' && get) { const a = await rec.asset(ask); return res.writeHead(a.status, a.headers).end(a.body); }
   // The fields the question's source can answer: a fixed list, so no data is read.
   if (path === '/api/fields' && get) return json(res, 200, answers.fields(asked()));
   return json(res, 404, { error: 'No such thing here.' });
@@ -431,7 +446,9 @@ const server = createServer(async (req, res) => {
     if (!file.startsWith(root) || !types[extname(file)] || path.includes('/.') || path.includes('node_modules')) throw new Error('refused');
     if (extname(file) === '.js' && !BROWSER_JS.has(relative(root, file))) throw new Error('refused'); // server-only code
     const body = await readFile(file);
-    res.writeHead(200, { 'content-type': types[extname(file)], 'cache-control': 'no-store' }).end(body);
+    // The player and its page show a visitor's recording: never framed by another site (the product's /app headers).
+    const own = PLAYER_PAGES.has(relative(root, file)) ? { 'x-frame-options': 'SAMEORIGIN', 'content-security-policy': "frame-ancestors 'self'", 'referrer-policy': 'no-referrer' } : {};
+    res.writeHead(200, { 'content-type': types[extname(file)], 'cache-control': 'no-store', ...own }).end(body);
   } catch (err) {
     if (err.name === 'AbortError' || res.destroyed) return res.destroy(); // nobody is waiting for this answer
     if (res.headersSent) return res.end();

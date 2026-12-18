@@ -19,6 +19,9 @@ const HELP = help();
 let BASE;
 try { BASE = wbTarget(); } catch (e) { console.error(e.message); process.exit(2); }
 const PORT = Number(new URL(BASE).port) || 3000;
+/** A recording's link: the workbench's own player is a path here, so it is printed as an address; the app's is already one. */
+const recLink = (link) => (typeof link === 'string' && link.startsWith('/') ? new URL(link, BASE).href : link);
+const recWhere = (link) => (typeof link === 'string' && link.startsWith('/') ? 'in this workbench\'s player' : 'in the app\'s own player (sign in there)');
 console.error(`wb → ${new URL(BASE).host}`);
 const argv = process.argv.slice(2);
 const flags = new Set(argv.filter((a) => a.startsWith('--')));
@@ -248,8 +251,8 @@ const run = {
     if (flags.has('--json')) return console.log(JSON.stringify(rows, null, 2));
     console.log(`${u.looked == null ? `${int(rows.length)} of the ${int(u.users.length)} users listed have a recorded visit` : `${int(rows.length)} users with a recorded visit (the newest, ${int(u.people_cap)} at most), from the newest ${int(u.looked)} recordings`} in the dates on screen   [LIVE data, ${u.site || 'site on screen'}]\n`
       + (u.looked != null && u.looked >= u.look_cap ? `It looks at the newest ${int(u.look_cap)} recordings and no further. For older ones, end the dates earlier: wb fix <YYYY-MM-DD>\n` : '')
-      + 'A link opens the newest recording in the app\'s own player (sign in there).\n\n'
-      + (rows.map((x) => `${x.id}  ${int(x.recorded)} recorded\n  ${x.recording}`).join('\n') || 'None.'));
+      + `A link opens the newest recording ${recWhere(rows[0]?.recording)}.\n\n`
+      + (rows.map((x) => `${x.id}  ${int(x.recorded)} recorded\n  ${recLink(x.recording)}`).join('\n') || 'None.'));
   },
   async user() {
     if (!args[0]) fail('Say which user: wb user <id>   (ids come from wb users)');
@@ -260,7 +263,7 @@ const run = {
     // CVL-1001: the visits that have a recording, each with the app player's link.
     if (s.recordings === 'read') {
       const rec = s.visits.filter((v) => v.recording);
-      console.log(`\nRecordings: ${rec.length ? '' : 'none of these visits was recorded.'}${rec.map((v) => `\n  visit ${v.n} (${when(v.at)}, ${v.device || '?'}, ${v.landing}): ${v.recording}`).join('')}`);
+      console.log(`\nRecordings: ${rec.length ? '' : 'none of these visits was recorded.'}${rec.map((v) => `\n  visit ${v.n} (${when(v.at)}, ${v.device || '?'}, ${v.landing}): ${recLink(v.recording)}`).join('')}`);
     }
   },
   async group() {
@@ -376,10 +379,10 @@ const run = {
       const rec = list.filter((x) => x.recorded > 0);
       if (!list.length) continue;
       console.log(`\nDropped before step ${i + 2} (newest ${list.length}): ${rec.length} have a recorded visit${rec.length ? '' : '.'}`);
-      for (const x of rec) console.log(`  ${x.id}  ${x.recording}`);
+      for (const x of rec) console.log(`  ${x.id}  ${recLink(x.recording)}`);
     }
     if (f.as_of) console.log(`\n${F.asOfLine(f.as_of)}`); // CVL-994 A5
-    if (dropped) console.log('\nRecordings open in the app\'s own player (sign in there). Their stories: wb user <id>');
+    if (dropped) console.log(`\nRecordings open ${recWhere(dropped.flat().find((x) => x.recording)?.recording)}. Their stories: wb user <id>`);
   },
   async delete() {
     const n = await pick(args[0]);

@@ -8,6 +8,13 @@ export interface AssetProxy {
 }
 
 /**
+ * The origins a parent may name for the proxy: an https site (the app), or this machine over http (a workbench on
+ * localhost, whose own /api/replay/asset serves the same answers). Anything else loads the recording's assets directly.
+ */
+export const assetOriginOk = (origin: unknown): origin is string =>
+  typeof origin === 'string' && (/^https:\/\/[\w.-]+$/.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/.test(origin));
+
+/**
  * E12: an image, stylesheet or font of the recorded page, through our proxy (the site may refuse
  * other origins, and a stored stylesheet survives a redesign). data: and blob: stay as they are.
  */

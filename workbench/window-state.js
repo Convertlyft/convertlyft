@@ -3,9 +3,10 @@
 
 /** A Pages read for this window: always names the window's own question, so its site and dates are this window's,
  * never whatever another window or the terminal last put on the shared screen. Page and device only where used. */
-export function pagesUrl(tab, { path = '', device = '', question }) {
+export function pagesUrl(tab, { path = '', device = '', question, kind = '' }) {
   const q = new URLSearchParams({ question });
-  if ((tab === 'clicks' || tab === 'scroll') && path) q.set('path', path);
+  if ((tab === 'clicks' || tab === 'scroll' || tab === 'map') && path) q.set('path', path);
+  if (tab === 'map' && kind) q.set('kind', kind);
   if (tab !== 'outbound' && tab !== 'list' && device) q.set('device', device);
   return `/api/pages/${tab}?${q}`;
 }

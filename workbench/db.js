@@ -26,7 +26,7 @@ export const lit = (v) => `'${String(v).replace(/\u0000/g, '').replace(/'/g, "''
 export const ts = (ms) => `'${new Date(ms).toISOString()}'::timestamptz`;
 export const isUuid = (v) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v));
 
-function readCred(name) {
+export function readCred(name) {
   let v = process.env[name];
   if (v == null) {
     try { v = (readFileSync(join(homedir(), '.ai_credentials.env'), 'utf8').match(new RegExp(`^${name}=(.*)$`, 'm')) || [])[1]; } catch { /* no file: no live data */ }

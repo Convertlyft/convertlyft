@@ -101,7 +101,7 @@ export function renderSheet(ctx) {
       h('dl', { class: 'kv' }, s.facts.map(([k, v, figure]) => h('div', {}, h('dt', {}, k), v === s.id
         ? h('dd', { class: 'kv-id' }, h('span', { class: 'num' }, v), h('button', { class: 'linkbtn', type: 'button', onclick: (e) => copyCommand(e.currentTarget, s.id) }, 'Copy wb user'))
         : h('dd', { class: figure ? 'num' : '' }, typeof v === 'string' && v.startsWith('/') ? F.maskPath(v) : v)))), // CVL-994 A2: a landing page's token is masked
-      // CVL-1001: the visits that have a recording, opened in the app's own player (the owner signs in there).
+      // CVL-1001: the visits that have a recording, opened in this workbench's player (play.html) when it holds a storage key, else in the app's.
       s.recordings === 'read' && h('p', { class: 'story-rec' }, (() => {
         const rec = s.visits.filter((v) => v.recording);
         return rec.length ? ['Recorded visits: ', rec.map((v, i) => [i ? ', ' : '', h('a', { href: v.recording, target: '_blank', rel: 'noopener' }, `visit ${v.n} (${v.device || 'device unknown'})`)])]

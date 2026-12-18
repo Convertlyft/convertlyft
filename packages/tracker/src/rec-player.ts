@@ -19,7 +19,7 @@
 import { decode } from 'clarity-decode';
 import { Visualizer } from '../vendor/clarity-visualize/src/visualizer';
 import { EV, buildTimeline, pageOf, skipIdle, type Timeline } from './rec-timeline';
-import { proxied, type AssetProxy } from './rec-assets';
+import { assetOriginOk, proxied, type AssetProxy } from './rec-assets';
 import { ACTIONS_MAX, ACTION_SELECTOR, actionClicks, actionWords, clickMoment, findEl, firstClick, fitStage, isActionWords, isOverlay, isShown, pickPage, shareAt, tapScore, toActivity, toScrollInfo } from './rec-heat';
 
 interface Page {
@@ -232,7 +232,7 @@ function outlineActions(activity: Array<{ hash: string; alpha?: string; totalcli
 }
 
 const takeAssets = (msg: Record<string, unknown>): AssetProxy | null =>
-  typeof msg.assetOrigin === 'string' && /^https:\/\/[\w.-]+$/.test(msg.assetOrigin) && typeof msg.ws === 'string' && typeof msg.assetToken === 'string'
+  assetOriginOk(msg.assetOrigin) && typeof msg.ws === 'string' && typeof msg.assetToken === 'string'
     ? { origin: msg.assetOrigin, ws: msg.ws, token: msg.assetToken }
     : null;
 
@@ -246,7 +246,7 @@ window.addEventListener('message', (event) => {
     } else if (msg.type === 'load') {
       heat = false;
       if (!looping) { looping = true; requestAnimationFrame(frame); }
-      // E12: only an https origin and a well-formed token are taken; anything else loads assets directly.
+      // E12: only an https origin (or this machine's, a workbench: assetOriginOk) and a well-formed token are taken; anything else loads assets directly.
       assets = takeAssets(msg);
       load(Array.isArray(msg.uploads) ? msg.uploads : []);
       post({ type: 'ready', timeline, counts: pages.map((p) => p.merged.events.reduce((m, e) => ((m[e.event] = (m[e.event] ?? 0) + 1), m), {})) });

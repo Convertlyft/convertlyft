@@ -148,7 +148,7 @@ function funnelResult(key) {
       h('span', { class: 'fn-rate num' }, i === 0 ? '' : i === 1 ? `${pct(s.ofPrevious)} of step 1` : `${pct(s.ofPrevious)} of step ${i} · ${pct(s.ofFirst)} of step 1`),
       // CVL-994 B4 (live): what the people who reached the step bought in the dates, per currency, never added across.
       s.revenue?.length > 0 && h('span', { class: 'fn-rev num' }, s.revenue.map((x) => `${F.money(x.amount, x.currency)} from ${F.int(x.orders)} orders, ${F.money(x.aov, x.currency)} average`).join(' · '))))),
-    // CVL-1001: per step, the newest people who dropped there, and which have a recorded visit (the app's player; sign in there).
+    // CVL-1001: per step, the newest people who dropped there, and which have a recorded visit (this workbench's player, or the app's).
     r.recordings === 'read' && r.dropped.map((list, i) => {
       const rec = list.filter((x) => x.recorded > 0);
       return list.length > 0 && h('details', { class: 'fn-drop' },

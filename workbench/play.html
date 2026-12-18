@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Recording · Workbench</title>
+  <script>try { const t = localStorage.getItem('wb-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* follows the device */ }</script>
+  <link rel="preload" href="fonts/SchibstedGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="seo.css">
+</head>
+<body class="pl-page">
+  <svg hidden>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13"/></symbol>
+  </svg>
+  <header class="pl-head">
+    <h1>Recording</h1>
+    <p class="faint pl-where" id="where">Reading…</p>
+  </header>
+  <main class="pl-stage" id="stage" aria-busy="true"></main>
+  <footer class="pl-controls" id="controls" hidden>
+    <button class="btn pl-play" id="play" type="button" aria-label="Pause"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+    <span class="num pl-time" id="time" aria-live="off">0:00 / 0:00</span>
+    <div class="pl-track">
+      <input class="pl-seek" id="seek" type="range" min="0" max="0" step="100" value="0" aria-label="Moment in the recording">
+      <div class="pl-marks" id="marks" aria-hidden="true"></div>
+    </div>
+    <div class="seg" role="group" aria-label="Speed" id="speed"></div>
+    <button class="btn" id="skip" type="button" aria-pressed="true">Skip quiet stretches</button>
+  </footer>
+  <p class="pl-problem" id="problem" role="alert" hidden></p>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

@@ -31,6 +31,8 @@ const SCROLL_WHY = { max: 'scroll has no stored roll-up yet', time: `this page i
 /** CVL-1024: how many of the newest recordings the recorded-people read looks at, and how many people it lists. */
 export const RECORDED_LOOK = 2000; // ponytail: a fixed bound, forty recordings for each person listed
 const RECORDED_PEOPLE = 50;
+/** How many recent recordings of a page the click map may rebuild it from (the product's room tries five). */
+export const MAP_SNAPSHOTS = 5;
 export const PLAYER = 'https://convertlyft.example/app/#/replays';
 /** The product's distinct-count sketch size (apps/web/rollup-core-sql.mjs SKETCH_K). */
 const SKETCH_K = 4096;
@@ -54,6 +56,8 @@ export function foldPaths(rows, sums, by) {
 
 /** The link that opens one visit's recording in the app's own player. The owner signs in there; nothing is read here. */
 export const playerLink = (ws, session) => `${PLAYER}?session=${encodeURIComponent(session)}&ws=${encodeURIComponent(ws)}`;
+/** The workbench's own player (play.html, rec.mjs): a path on this workbench, used when it holds a storage key. */
+export const ownPlayerLink = (ws, session) => `/play.html?ws=${encodeURIComponent(ws)}&session=${encodeURIComponent(session)}`;
 
 /** The sketch count the product uses: exact below SKETCH_K distinct visits, a KMV estimate once a sketch was cut. */
 const sketch = (h, cut) => `(case when coalesce(bool_or(${cut}), false)
@@ -68,7 +72,8 @@ const oops = (code, message) => Object.assign(new Error(message), { code });
 /** A CSS-like selector for one element, from the typed markup the view keeps: a#cta.btn.btn-lg */
 export const selectorOf = (e) => (e.tag ? `${e.tag}${e.id ? `#${e.id}` : ''}${e.classes ? `.${e.classes.split(' ').join('.')}` : ''}` : null);
 
-export function createHeat(db, window, windowFor = null) { // windowFor: the live source's (live.js), so the site's own days
+export function createHeat(db, window, windowFor = null, { ownPlayer = false } = {}) { // windowFor: the live source's (live.js), so the site's own days; ownPlayer: recordings open here (rec.mjs)
+  const linkFor = ownPlayer ? ownPlayerLink : playerLink;
   const need = (view) => {
     if (!db) throw oops(503, 'This machine has no database credential, so only sample data is available.');
     if (view.src !== 'live' || !isUuid(view.ws)) throw oops(409, 'Page behaviour reads live data: pick a live site first (wb source live, wb site <name>).');
@@ -218,7 +223,7 @@ export function createHeat(db, window, windowFor = null) { // windowFor: the liv
           from sessions s join operator.recordings r on r.workspace_id = s.workspace_id and r.session_id = s.session_id and r.playable
          where s.workspace_id = ${lit(view.ws)} and s.visitor_id in (${ids.map(lit).join(', ')}) and s.started_at >= ${ts(from)} and s.started_at < ${ts(to)}
          group by 1`, signal);
-      return new Map(r.rows.map((x) => [x.v, { recorded: x.n, link: playerLink(view.ws, x.latest) }]));
+      return new Map(r.rows.map((x) => [x.v, { recorded: x.n, link: linkFor(view.ws, x.latest) }]));
     } catch {
       return null; // 0607 not on production yet: the list shows no recording column rather than failing
     }
@@ -232,7 +237,7 @@ export function createHeat(db, window, windowFor = null) { // windowFor: the liv
     try {
       const r = await db.query(`select session_id from operator.recordings where workspace_id = ${lit(view.ws)} and playable
          and session_id in (${ids.map(lit).join(', ')})`, signal);
-      return new Map(r.rows.map((x) => [x.session_id, playerLink(view.ws, x.session_id)]));
+      return new Map(r.rows.map((x) => [x.session_id, linkFor(view.ws, x.session_id)]));
     } catch {
       return null;
     }
@@ -262,5 +267,35 @@ export function createHeat(db, window, windowFor = null) { // windowFor: the liv
     return { from, to, zone, zone_note, ms: r.ms, looked: Number(looked), cap: RECORDED_LOOK, people: RECORDED_PEOPLE, users: ids.map((id) => ({ id, recorded: rec?.get(id)?.recorded ?? 0, recording: rec?.get(id)?.link ?? null })) };
   }
 
-  return { pages, clicks, outbound, scroll, friction, recorded, recordedFor, recordedVisits };
+  /**
+   * The click map of one page, as the product's Heatmaps room reads it (apps/web/heat-sql.mjs HEAT_CLICK_SQL): each element's
+   * clicks of one kind with where on it they landed (bins of 1/64 of its width and height, from the hourly roll-up), and up to
+   * MAP_SNAPSHOTS recent recordings of a real visit that opened the page on this device, for the player to rebuild the page on.
+   */
+  async function map(view, { path, device = null, kind = 'click' }, signal) {
+    need(view);
+    if (!pathOk(path)) throw oops(422, 'A page is a path that starts with /, e.g. /premium.');
+    if (!devOk(device)) throw oops(422, 'Device is desktop or mobile, or leave it out for both.');
+    if (!KINDS.includes(kind)) throw oops(422, 'A map is of clicks, rage clicks or dead clicks.');
+    const { from, to, zone, zone_note } = await bounds(view, signal);
+    const W = lit(view.ws), P = lit(path);
+    const r = await read(`select
+      (select coalesce(json_agg(x order by x.clicks desc, x.el), '[]'::json) from (
+        select el, sum(n)::int clicks, json_agg(json_build_array(bx, by, n) order by n desc, bx, by) bins from (
+          select el, bx, by, sum(n)::int n from operator.heat_hour
+           where workspace_id = ${W} and path = ${P} and kind = ${lit(kind)} and ${devIs('device', device)} and ${hours(from, to)}
+           group by el, bx, by) b
+        group by el order by clicks desc, el limit 200) x) elements,
+      (select coalesce(json_agg(json_build_object('session', c.session_id, 'at', c.started_at) order by c.started_at desc), '[]'::json) from (
+        select r.session_id, r.started_at from operator.recordings r
+          join sessions s on s.workspace_id = r.workspace_id and s.session_id = r.session_id and ${REAL}
+         where r.workspace_id = ${W} and r.playable and r.started_at > now() - interval '30 days'
+           and exists (select 1 from events_v2 e where e.workspace_id = ${W} and e.session_id = r.session_id and e.event_key = 'pageview'
+             and e.path = ${P} and ${devIs('e.device_type', device)} and e.received_at >= r.started_at - interval '1 day')
+         order by r.started_at desc limit ${MAP_SNAPSHOTS}) c) snapshots`, signal);
+    const { elements, snapshots } = r.rows[0];
+    return { ws: view.ws, path, device, kind, from, to, zone, zone_note, ms: r.ms, elements, snapshots, caveat: kind === 'dead' ? DEAD_CAVEAT : null };
+  }
+
+  return { pages, clicks, outbound, scroll, friction, recorded, recordedFor, recordedVisits, map };
 }
